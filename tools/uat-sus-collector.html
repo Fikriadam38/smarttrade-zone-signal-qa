@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kolektor Data Asli UAT & SUS — SmartTrade Zone Signal</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --muted:#94a3b8; --text:#f8fafc; --accent:#10b981; --warn:#f59e0b; --border:#334155; }
+    * { box-sizing:border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    body { margin:0; background:var(--bg); color:var(--text); padding:24px; line-height:1.5; }
+    .wrap { max-width:980px; margin:0 auto; }
+    .banner { background:#78350f; border:1px solid #f59e0b; border-radius:10px; padding:14px 18px; margin-bottom:20px; font-size:14px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; margin-bottom:20px; }
+    h1 { margin:0 0 8px; font-size:22px; color:#38bdf8; }
+    h2 { margin:0 0 12px; font-size:18px; color:var(--accent); }
+    table { width:100%; border-collapse:collapse; margin-top:10px; font-size:13px; }
+    th, td { border:1px solid var(--border); padding:8px; text-align:left; vertical-align:top; }
+    th { background:#0b1220; color:#cbd5e1; }
+    input[type="text"], input[type="email"], select, textarea {
+      width:100%; background:#0f172a; color:var(--text); border:1px solid #475569; border-radius:6px; padding:7px 9px; font-size:13px;
+    }
+    .grid2 { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; }
+    .btn { background:var(--accent); color:#052e16; border:none; border-radius:8px; padding:10px 16px; font-weight:700; cursor:pointer; margin-right:8px; margin-top:8px; }
+    .btn-sec { background:#38bdf8; color:#082f49; }
+    .kpi { display:inline-block; background:#0b1220; border:1px solid var(--border); padding:8px 14px; border-radius:8px; margin-right:10px; font-size:14px; }
+    .likert { display:flex; gap:10px; align-items:center; justify-content:center; }
+    label.opt { display:inline-flex; flex-direction:column; align-items:center; font-size:11px; color:var(--muted); cursor:pointer; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>SmartTrade Zone Signal — Form Pengumpulan Data Asli UAT & SUS</h1>
+    <div class="banner">
+      <strong>Prinsip Kejujuran Akademik:</strong> Seluruh data UAT dan skor SUS yang dikumpulkan pada form ini <u>wajib berasal dari pengujian responden manusia nyata</u>.
+      Alat ini hanya menghitung skor SUS secara otomatis berdasarkan rumus resmi Brooke (1996) dan mengekspornya ke CSV untuk dimasukkan ke <code>Rekap_UAT_dan_SUS_Asli.xlsx</code>.
+    </div>
+    <div class="grid2">
+      <div><label>ID Kelompok (isi manual):<input id="meta-group" type="text" placeholder="Contoh: Kelompok 04"></label></div>
+      <div><label>Lingkungan Uji:<input id="meta-env" type="text" value="Staging Local / Vercel Staging"></label></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>A. Kuesioner System Usability Scale (SUS — 10 Butir Resmi)</h2>
+    <div class="grid2" style="margin-bottom:12px;">
+      <div><label>Nama / Inisial Responden:<input id="sus-name" type="text" placeholder="Responden nyata"></label></div>
+      <div><label>Peran Responden:<input id="sus-role" type="text" placeholder="Contoh: Trader Pemula / Mahasiswa"></label></div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:45px;">No</th>
+          <th>Pernyataan SUS (Skala 1 = Sangat Tidak Setuju .. 5 = Sangat Setuju)</th>
+          <th style="width:230px; text-align:center;">Skor Responden (1-5)</th>
+        </tr>
+      </thead>
+      <tbody id="sus-questions"></tbody>
+    </table>
+    <div style="margin-top:14px;">
+      <button class="btn" onclick="saveSusRespondent()">Simpan Responden SUS Ini</button>
+      <button class="btn btn-sec" onclick="exportSusCsv()">Export Semua Data SUS ke CSV</button>
+    </div>
+    <div id="sus-summary" style="margin-top:14px;"></div>
+    <table id="sus-list" style="margin-top:10px;">
+      <thead><tr><th>#</th><th>Nama</th><th>Peran</th><th>Q1..Q10</th><th>Skor SUS</th><th>Kategori</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>B. Pencatatan Skenario User Acceptance Testing (UAT — 12 Skenario)</h2>
+    <div class="grid2" style="margin-bottom:12px;">
+      <div><label>Nama Penguji UAT Nyata:<input id="uat-tester" type="text" placeholder="Minimal 5 penguji berbeda"></label></div>
+      <div><label>Jabatan / Latar Belakang:<input id="uat-role" type="text" placeholder="Contoh: Trader Ritel XAUUSD"></label></div>
+    </div>
+    <table>
+      <thead>
+        <tr><th style="width:75px;">ID</th><th>Skenario End-to-End</th><th style="width:120px;">Hasil Uji</th><th style="width:220px;">Catatan Nyata Penguji</th></tr>
+      </thead>
+      <tbody id="uat-rows"></tbody>
+    </table>
+    <div style="margin-top:14px;">
+      <button class="btn" onclick="saveUatRecord()">Simpan Hasil UAT Penguji Ini</button>
+      <button class="btn btn-sec" onclick="exportUatCsv()">Export Rekap UAT ke CSV</button>
+    </div>
+    <div id="uat-summary" style="margin-top:14px;"></div>
+  </div>
+</div>
+
+<script>
+const SUS_ITEMS = [
+  'Saya rasa saya akan sering menggunakan aplikasi SmartTrade Zone Signal ini.',
+  'Saya merasa aplikasi ini terlalu rumit / kompleks untuk digunakan.',
+  'Saya merasa aplikasi ini mudah digunakan.',
+  'Saya rasa saya membutuhkan bantuan teknisi untuk dapat menggunakan aplikasi ini.',
+  'Saya merasa fitur-fitur pada aplikasi ini (Sinyal AI, Pivot, Risk, Berita) terintegrasi dengan baik.',
+  'Saya merasa terlalu banyak inkonsistensi di dalam aplikasi ini.',
+  'Saya membayangkan kebanyakan orang akan cepat belajar menggunakan aplikasi ini.',
+  'Saya merasa aplikasi ini sangat membingungkan untuk dioperasikan.',
+  'Saya merasa sangat percaya diri saat menggunakan aplikasi ini.',
+  'Saya harus mempelajari banyak hal terlebih dahulu sebelum dapat memakai aplikasi ini.'
+];
+
+const UAT_SCENARIOS = [
+  ['UAT-01', 'Registrasi / Login akun trader baru dengan validasi password (8-20 karakter + angka)'],
+  ['UAT-02', 'Logout dan verifikasi penghapusan sesi pada halaman Akun'],
+  ['UAT-03', 'Menampilkan live price & kartu sinyal AI XAUUSD dan BTCUSD (incl. progress bar BTC)'],
+  ['UAT-04', 'Membaca analisis SMC (HH/HL/LH/LL, BOS, CHoCH, Order Block) secara jelas'],
+  ['UAT-05', 'Memantau fase Cooldown timer 50 detik (10 siklus x 5 detik) setelah sinyal terkena SL/TP'],
+  ['UAT-06', 'Menghitung Pivot Point harian (R1/R2/S1/S2) dan memeriksa penolakan bila Low > High'],
+  ['UAT-07', 'Menghitung Money Management Risk & Lot Size standar ($1,000, risk 2%, SL 100 -> 0.02 lot)'],
+  ['UAT-08', 'Menghitung Risk untuk akun mikro ($10 -> clamp aman ke 0.01 lot) & penolakan > 100%'],
+  ['UAT-09', 'Memeriksa rilis kalender ekonomi Prelim GDP 4.3% (SELL Emas) & Core PCE 0.3% konsisten'],
+  ['UAT-10', 'Membaca modul Materi Edukasi (SMC, FVG, Risk-Reward, Candlestick) hingga selesai'],
+  ['UAT-11', 'Mengubah dan menyimpan preferensi modal Pengaturan (persistensi saat halaman di-refresh)'],
+  ['UAT-12', 'Menjalankan skrip / membuka panduan MT5 Bridge Auto-Entry & memeriksa kejelasan parameter']
+];
+
+const susStore = JSON.parse(localStorage.getItem('realSusStore') || '[]');
+const uatStore = JSON.parse(localStorage.getItem('realUatStore') || '[]');
+
+function renderForms() {
+  const susBody = document.getElementById('sus-questions');
+  susBody.innerHTML = SUS_ITEMS.map((text, idx) => {
+    const num = idx + 1;
+    const opts = [1, 2, 3, 4, 5].map(v =>
+      `<label class="opt"><input type="radio" name="q${num}" value="${v}">${v}</label>`
+    ).join('');
+    return `<tr><td><strong>Q${num}</strong></td><td>${text}</td><td><div class="likert">${opts}</div></td></tr>`;
+  }).join('');
+
+  const uatBody = document.getElementById('uat-rows');
+  uatBody.innerHTML = UAT_SCENARIOS.map(([id, desc]) => `
+    <tr>
+      <td><strong>${id}</strong></td>
+      <td>${desc}</td>
+      <td><select id="res-${id}"><option value="PASS">PASS</option><option value="FAIL">FAIL</option><option value="BLOCKED">BLOCKED</option></select></td>
+      <td><input type="text" id="note-${id}" placeholder="Observasi singkat..."></td>
+    </tr>
+  `).join('');
+  refreshViews();
+}
+
+function calcSusScore(vals) {
+  let oddSum = 0;
+  let evenSum = 0;
+  vals.forEach((v, i) => {
+    if ((i + 1) % 2 === 1) oddSum += (v - 1);
+    else evenSum += (5 - v);
+  });
+  return (oddSum + evenSum) * 2.5;
+}
+
+function getSusGrade(score) {
+  if (score >= 80.3) return 'Grade A (Excellent)';
+  if (score >= 68) return 'Grade B/C (Acceptable / Good)';
+  if (score >= 51) return 'Grade D (Marginal / OK)';
+  return 'Grade F (Poor)';
+}
+
+function saveSusRespondent() {
+  const name = document.getElementById('sus-name').value.trim();
+  const role = document.getElementById('sus-role').value.trim() || 'Trader';
+  if (!name) { alert('Masukkan nama/inisial responden nyata terlebih dahulu.'); return; }
+  const vals = [];
+  for (let i = 1; i <= 10; i++) {
+    const checked = document.querySelector(`input[name="q${i}"]:checked`);
+    if (!checked) { alert(`Pertanyaan Q${i} belum diisi.`); return; }
+    vals.push(Number(checked.value));
+  }
+  const score = calcSusScore(vals);
+  susStore.push({ name, role, vals, score });
+  localStorage.setItem('realSusStore', JSON.stringify(susStore));
+  document.getElementById('sus-name').value = '';
+  document.querySelectorAll('#sus-questions input[type="radio"]').forEach(el => el.checked = false);
+  refreshViews();
+}
+
+function saveUatRecord() {
+  const tester = document.getElementById('uat-tester').value.trim();
+  const role = document.getElementById('uat-role').value.trim() || 'User';
+  if (!tester) { alert('Masukkan nama penguji UAT nyata.'); return; }
+  const items = UAT_SCENARIOS.map(([id]) => ({
+    id,
+    result: document.getElementById(`res-${id}`).value,
+    note: document.getElementById(`note-${id}`).value.trim()
+  }));
+  uatStore.push({ tester, role, items });
+  localStorage.setItem('realUatStore', JSON.stringify(uatStore));
+  document.getElementById('uat-tester').value = '';
+  refreshViews();
+}
+
+function refreshViews() {
+  const tb = document.querySelector('#sus-list tbody');
+  tb.innerHTML = susStore.map((r, i) => `
+    <tr><td>${i + 1}</td><td>${r.name}</td><td>${r.role}</td><td>${r.vals.join(', ')}</td><td><strong>${r.score.toFixed(1)}</strong></td><td>${getSusGrade(r.score)}</td></tr>
+  `).join('');
+
+  const avg = susStore.length ? (susStore.reduce((a, b) => a + b.score, 0) / susStore.length) : null;
+  document.getElementById('sus-summary').innerHTML =
+    `<span class="kpi">Jumlah Responden Nyata: <strong>${susStore.length} / 10 min.</strong></span>` +
+    (avg !== null ? `<span class="kpi">Rata-rata SUS: <strong>${avg.toFixed(2)}</strong> (${getSusGrade(avg)})</span>` : '');
+
+  const uatPass = uatStore.reduce((acc, u) => acc + u.items.filter(x => x.result === 'PASS').length, 0);
+  const uatTotal = uatStore.length * UAT_SCENARIOS.length;
+  document.getElementById('uat-summary').innerHTML =
+    `<span class="kpi">Jumlah Penguji UAT Nyata: <strong>${uatStore.length} / 5 min.</strong></span>` +
+    (uatTotal ? `<span class="kpi">Total Skenario Lulus: <strong>${uatPass}/${uatTotal} (${((uatPass/uatTotal)*100).toFixed(1)}%)</strong></span>` : '');
+}
+
+function downloadCsv(filename, rows) {
+  const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+
+function exportSusCsv() {
+  if (!susStore.length) { alert('Belum ada responden SUS tersimpan.'); return; }
+  const rows = [['No', 'Nama_Responden', 'Peran', 'Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8', 'Q9', 'Q10', 'Skor_SUS', 'Kategori']];
+  susStore.forEach((r, i) => rows.push([i + 1, r.name, r.role, ...r.vals, r.score.toFixed(1), getSusGrade(r.score)]));
+  downloadCsv('Hasil_SUS_Asli.csv', rows);
+}
+
+function exportUatCsv() {
+  if (!uatStore.length) { alert('Belum ada data UAT tersimpan.'); return; }
+  const rows = [['Penguji', 'Peran', 'Skenario_ID', 'Hasil', 'Catatan']];
+  uatStore.forEach(u => u.items.forEach(it => rows.push([u.tester, u.role, it.id, it.result, it.note])));
+  downloadCsv('Hasil_UAT_Asli.csv', rows);
+}
+
+renderForms();
+</script>
+</body>
+</html>

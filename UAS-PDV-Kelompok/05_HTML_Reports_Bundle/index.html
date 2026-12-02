@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Bundel Laporan HTML QA — SmartTrade Zone Signal</title>
+<style>body{font-family:system-ui,sans-serif;background:#0f172a;color:#f8fafc;padding:28px;max-width:900px;margin:auto}
+a{color:#38bdf8;font-weight:700} .card{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:18px;margin:14px 0}</style></head>
+<body>
+<h1>Bundel Laporan HTML Otomatis — SmartTrade Zone Signal</h1>
+<p>Ringkasan metrik terverifikasi pada Commit <code>fa7e01c</code>:</p>
+<div class="card"><h3>1. White-Box Coverage Report (Vitest V8)</h3>
+<p>Statements: <b>99.19%</b> | Branches: <b>90.19%</b> | Functions: <b>100%</b> | Lines: <b>99.19%</b></p>
+<a href="coverage/index.html">Buka Laporan V8 Coverage HTML &rarr;</a></div>
+<div class="card"><h3>2. Newman API Automated Test Report — Run 2 (PASSED 100%)</h3>
+<p>47 Assertions Modul 01-03 (0 Failed, avg 3ms) + 28 Assertions Data-Driven CSV 8 baris (0 Failed, avg 1ms)</p>
+<p><a href="api_run2_passed/newman-report.html">Buka Laporan Newman Modul 01-03 (Run 2 Passed) &rarr;</a><br>
+<a href="api_run2_passed/newman-datadriven-report.html">Buka Laporan Data-Driven CSV (Run 2 Passed) &rarr;</a></p></div>
+<div class="card"><h3>3. Newman Baseline Run 1 (FAILED — Bukti Temuan Bug Pre-Fix 1638ec1)</h3>
+<p><a href="api_run1_failed/newman-report-run1-failed.html">Buka Laporan Newman Run 1 Failed (6 Bug API) &rarr;</a><br>
+<a href="api_run1_failed/newman-datadriven-run1-failed.html">Buka Laporan Data-Driven Run 1 Failed (2 Fail) &rarr;</a></p></div>
+<div class="card"><h3>4. Bonus Performance Benchmark & Security Baseline</h3>
+<p>1,500 requests (3313.6 req/s, 0% errors, p95 10.43 ms) + 5/5 Security Checks</p>
+<a href="perf/perf-security.log">Lihat Log Performance & Security &rarr;</a></div>
+</body></html>

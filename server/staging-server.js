@@ -114,6 +114,17 @@ export function createStagingServer() {
     }
     const ext = path.extname(safePath);
     res.setHeader('Content-Type', MIME_TYPES[ext] || 'application/octet-stream');
+    if (relPath === 'index.html' && process.env.STAGING_OFFLINE_MOCK === '1' && url.searchParams.has('qaView')) {
+      const qaView = url.searchParams.get('qaView');
+      let html = fs.readFileSync(safePath, 'utf8');
+      const qaHook = `<script>window.addEventListener('load',()=>{setTimeout(()=>{
+        if('${qaView}'==='login'){localStorage.removeItem('smartTradeUser');checkLoginStatus();document.getElementById('login-name').value='Fikri Adam';document.getElementById('login-password').value='abc12';handleLogin();}
+        else if('${qaView}'==='signal'){localStorage.setItem('smartTradeUser','Fikri Adam');checkLoginStatus();document.querySelector('[data-target="signal"]').click();setTimeout(()=>{const bc=document.getElementById('btc-card');if(bc)bc.scrollIntoView({block:'center'});},1400);}
+        else if('${qaView}'==='analysis'){localStorage.setItem('smartTradeUser','Fikri Adam');checkLoginStatus();document.querySelector('[data-target="analysis"]').click();setTimeout(()=>{document.getElementById('calc-balance').value='10';document.getElementById('calc-risk').value='1';document.getElementById('calc-sl').value='100';calculateRisk();const cr=document.getElementById('calc-result');if(cr)cr.scrollIntoView({block:'center'});},1400);}
+      },800);});</script>`;
+      html = html.replace('</body>', `${qaHook}</body>`);
+      return res.end(html);
+    }
     fs.createReadStream(safePath).pipe(res);
   });
 }
