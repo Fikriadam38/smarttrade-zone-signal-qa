@@ -98,19 +98,27 @@ export function evaluateNewsRelease({ actual, forecast } = {}) {
  * CATATAN BASELINE BUG-01: Masih menggunakan harga statis $2,658.50 (bukan harga live pasar 2026 ~$3,569+).
  */
 export function buildLiveSignalPayload(symbol = 'XAUUSD') {
+  const sym = String(symbol || 'XAUUSD').toUpperCase();
+  const isBtc = sym === 'BTCUSD';
+  const entry = isBtc ? 96420.0 : 3569.40;
+  const slPts = isBtc ? 50000 : 150;
+  const tp1Pts = isBtc ? 100000 : 300;
+  const tp2Pts = isBtc ? 180000 : 500;
+  const pipMultiplier = isBtc ? 0.01 : 0.1;
+
   return {
     status: 'active',
-    symbol,
-    action: 'SELL',
-    confidence: 78,
+    symbol: sym,
+    action: isBtc ? 'BUY' : 'SELL',
+    confidence: isBtc ? 74 : 78,
     source: 'US Prelim GDP Actual 4.3% vs 3.5% (USD Surge Rally)',
-    entry_price: 2658.50,
-    sl_points: 150,
-    tp1_points: 300,
-    tp2_points: 500,
-    sl_price: 2673.50,
-    tp1_price: 2628.50,
-    tp2_price: 2608.50,
+    entry_price: entry,
+    sl_points: slPts,
+    tp1_points: tp1Pts,
+    tp2_points: tp2Pts,
+    sl_price: Number((isBtc ? entry - slPts * pipMultiplier : entry + slPts * pipMultiplier).toFixed(2)),
+    tp1_price: Number((isBtc ? entry + tp1Pts * pipMultiplier : entry - tp1Pts * pipMultiplier).toFixed(2)),
+    tp2_price: Number((isBtc ? entry + tp2Pts * pipMultiplier : entry - tp2Pts * pipMultiplier).toFixed(2)),
     recommended_lot: 0.01,
     timestamp: Date.now(),
     server_time_wib: new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })

@@ -145,6 +145,10 @@ export function calculatePivotPoints(high, low, close) {
     return { valid: false, error: 'Parameter high, low, dan close harus bernilai numerik positif.' };
   }
 
+  if (l > h) {
+    return { valid: false, error: 'Parameter Low tidak boleh lebih besar daripada High.' };
+  }
+
   const pivot = (h + l + c) / 3;
   const r1 = (2 * pivot) - l;
   const r2 = pivot + (h - l);
@@ -175,5 +179,5 @@ export function calculatePivotPoints(high, low, close) {
 export function getCooldownRemainingSeconds(cooldownTicks) {
   const ticks = Number(cooldownTicks) || 0;
   if (ticks <= 0) return 0;
-  return ticks * 2;
+  return ticks * 5;
 }

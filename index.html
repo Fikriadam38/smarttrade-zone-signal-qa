@@ -112,11 +112,9 @@
                             <div class="target tp"><span>TP 2</span> <span id="btc-tp2">...</span></div>
                         </div>
                     </div>
-                    <div id="btc-bar-container" class="bar-container">
-                        <div id="btc-bar" class="fill"></div>
-                    </div>
                     <div class="ai-score">
                         <span id="btc-score-text">AI Confidence Score: -%</span>
+                        <div class="progress-bar"><div id="btc-bar" class="fill" style="width: 0%"></div></div>
                     </div>
                     <div id="btc-smc" style="padding:8px 12px; margin-top:8px; border-radius:8px; background:rgba(0,230,118,0.08); border:1px solid rgba(0,230,118,0.2); font-size:12px; color:#8b949e;">
                         <span style="color:#f39c12;">🔍 SMC:</span> <span id="btc-smc-text">Menganalisis struktur pasar...</span>
@@ -610,7 +608,7 @@
                                         <tr style="border-top:1px solid rgba(255,255,255,0.08);">
                                             <td style="text-align:left; color:#8b949e; padding:3px 4px 3px 0;">Headline USD (PCE)</td>
                                             <td id="cell-prev-pce" style="color:white; font-weight:bold;">+0.3%</td>
-                                            <td id="cell-fc-pce" style="color:#f39c12; font-weight:bold;">+0.2%</td>
+                                            <td id="cell-fc-pce" style="color:#f39c12; font-weight:bold;">+0.3%</td>
                                             <td id="cell-act-pce" style="color:white; font-weight:bold;">0.3% (In Line)</td>
                                         </tr>
                                     </table>
@@ -1585,8 +1583,8 @@ ightarrow$ bias berbalik ke <b>SELL EMAS</b>!</div>
                 <div id="login-container" style="display: none; padding: 20px; text-align: center;">
                     <i class="fas fa-user-shield" style="font-size: 60px; color: #f39c12; margin-bottom: 20px; margin-top: 30px;"></i>
                     <h2 style="color: white; margin-bottom: 25px;">Masuk / Daftar Akun</h2>
-                    <input type="text" id="login-name" placeholder="Nama Lengkap Anda" style="width: 100%; padding: 15px; margin-bottom: 15px; background: #0d1117; border: 1px solid #30363d; color: white; border-radius: 8px; font-size: 16px;">
-                    <input type="text" id="login-password" placeholder="Kata Sandi" autocomplete="off" style="-webkit-text-security: disc; width: 100%; padding: 15px; margin-bottom: 25px; background: #0d1117; border: 1px solid #30363d; color: white; border-radius: 8px; font-size: 16px;">
+                    <input type="text" id="login-name" placeholder="Nama Lengkap Anda" minlength="3" style="width: 100%; padding: 15px; margin-bottom: 15px; background: #0d1117; border: 1px solid #30363d; color: white; border-radius: 8px; font-size: 16px;">
+                    <input type="password" id="login-password" placeholder="Kata Sandi (8-20 karakter & min. 1 angka)" minlength="8" maxlength="20" autocomplete="new-password" style="width: 100%; padding: 15px; margin-bottom: 25px; background: #0d1117; border: 1px solid #30363d; color: white; border-radius: 8px; font-size: 16px;">
                     <button onclick="handleLogin()" style="width: 100%; padding: 15px; background: #f39c12; color: #0d1117; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; font-size: 16px;">Mulai Trading Sekarang</button>
                     <p style="color: #8b949e; margin-top: 20px; font-size: 13px; line-height: 1.5;">Aplikasi ini dilindungi oleh Enkripsi PWA. Data akun Anda tersimpan aman secara lokal di perangkat ini.</p>
                 </div>
@@ -1629,21 +1627,21 @@ ightarrow$ bias berbalik ke <b>SELL EMAS</b>!</div>
                 <div class="modal-body" style="color: white; line-height: 1.6;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom:1px solid #30363d; padding-bottom:10px;">
                         <span>Notifikasi Sinyal Baru</span>
-                        <input type="checkbox" checked style="width:20px; height:20px;">
+                        <input id="pref-notif" type="checkbox" checked onchange="saveSettingsPref()" style="width:20px; height:20px;">
                     </div>
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom:1px solid #30363d; padding-bottom:10px;">
                         <span>Mode Gelap (Dark Mode)</span>
-                        <input type="checkbox" checked style="width:20px; height:20px;">
+                        <input id="pref-darkmode" type="checkbox" checked onchange="saveSettingsPref()" style="width:20px; height:20px;">
                     </div>
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom:1px solid #30363d; padding-bottom:10px;">
                         <span>Suara Peringatan</span>
-                        <input type="checkbox" checked style="width:20px; height:20px;">
+                        <input id="pref-sound" type="checkbox" checked onchange="saveSettingsPref()" style="width:20px; height:20px;">
                     </div>
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom:1px solid #30363d; padding-bottom:10px;">
                         <span>Update Harga Live</span>
-                        <span style="color:var(--primary); font-size:0.8rem;">2 Detik (Tercepat)</span>
+                        <span style="color:var(--primary); font-size:0.8rem;">5 Detik (Real-Time)</span>
                     </div>
-                    <p style="font-size:0.8rem; color:var(--text-muted); text-align:center; margin-top:20px;">Semua pengaturan telah dioptimalkan secara otomatis untuk akun VIP.</p>
+                    <p style="font-size:0.8rem; color:var(--text-muted); text-align:center; margin-top:20px;">Semua pengaturan disimpan ke perangkat Anda dan dioptimalkan untuk akun VIP.</p>
                 </div>
             </div>
         </div>
@@ -1661,7 +1659,7 @@ ightarrow$ bias berbalik ke <b>SELL EMAS</b>!</div>
                         <i class="fab fa-whatsapp" style="font-size:2rem; color:#25D366; margin-bottom:10px;"></i>
                         <h4 style="margin-bottom:5px;">Customer Service 24/7</h4>
                         <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:15px;">Tim kami siap membantu Anda kapan saja.</p>
-                        <button style="background:#25D366; color:white; border:none; padding:10px 20px; border-radius:5px; font-weight:bold; cursor:pointer; width:100%;">Hubungi via WhatsApp</button>
+                        <button onclick="contactSupportWhatsApp()" style="background:#25D366; color:white; border:none; padding:10px 20px; border-radius:5px; font-weight:bold; cursor:pointer; width:100%;">Hubungi via WhatsApp</button>
                     </div>
                 </div>
             </div>
@@ -1816,10 +1814,6 @@ ightarrow$ bias berbalik ke <b>SELL EMAS</b>!</div>
     </script>
     <!-- PWA Install Script (Dinonaktifkan sementara sesuai permintaan) -->
     <script>
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('sw.js');
-        }
-
         // Tombol INSTALL APLIKASI dinonaktifkan sementara.
         // Dapat diaktifkan kembali kapan saja saat Anda ingin mendownload aplikasi.
         /*
@@ -1910,8 +1904,12 @@ function checkLoginStatus() {
 function handleLogin() {
     const nameInput = document.getElementById('login-name').value.trim();
     const passInput = document.getElementById('login-password').value.trim();
-    if (nameInput === '' || passInput === '') {
-        showToast('Silakan masukkan Nama Lengkap dan Kata Sandi!');
+    if (nameInput.length < 3) {
+        showToast('Nama Lengkap minimal 3 karakter!');
+        return;
+    }
+    if (!/^(?=.*\d).{8,20}$/.test(passInput)) {
+        showToast('Kata Sandi harus 8-20 karakter dan mengandung minimal 1 angka!');
         return;
     }
     localStorage.setItem('smartTradeUser', nameInput);
@@ -1920,6 +1918,34 @@ function handleLogin() {
     document.getElementById('login-password').value = '';
     checkLoginStatus();
 }
+
+function saveSettingsPref() {
+    const prefs = {
+        notif: Boolean(document.getElementById('pref-notif')?.checked),
+        darkmode: Boolean(document.getElementById('pref-darkmode')?.checked),
+        sound: Boolean(document.getElementById('pref-sound')?.checked)
+    };
+    localStorage.setItem('smartTradePrefs', JSON.stringify(prefs));
+    showToast('Pengaturan berhasil disimpan.');
+}
+
+function loadSettingsPref() {
+    try {
+        const raw = localStorage.getItem('smartTradePrefs');
+        if (!raw) return;
+        const prefs = JSON.parse(raw);
+        if (document.getElementById('pref-notif') && typeof prefs.notif === 'boolean') document.getElementById('pref-notif').checked = prefs.notif;
+        if (document.getElementById('pref-darkmode') && typeof prefs.darkmode === 'boolean') document.getElementById('pref-darkmode').checked = prefs.darkmode;
+        if (document.getElementById('pref-sound') && typeof prefs.sound === 'boolean') document.getElementById('pref-sound').checked = prefs.sound;
+    } catch (e) {}
+}
+
+function contactSupportWhatsApp() {
+    showToast('Membuka layanan Support SmartTrade Zone...');
+    window.open('https://wa.me/?text=Halo%20Support%20SmartTrade%20Zone%20Signal%2C%20saya%20butuh%20bantuan.', '_blank', 'noopener,noreferrer');
+}
+
+document.addEventListener('DOMContentLoaded', loadSettingsPref);
 
 function handleLogout() {
     // Buat modal konfirmasi custom (tanpa domain Vercel)

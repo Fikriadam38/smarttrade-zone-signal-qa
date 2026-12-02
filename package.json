@@ -9,6 +9,7 @@
     "test:unit": "vitest run --reporter=verbose --reporter=json --outputFile=reports/unit/vitest-results.json",
     "test:coverage": "vitest run --coverage",
     "test:api": "node scripts/run-newman-ci.js",
+    "test:perf": "node scripts/run-perf-security-ci.js",
     "test:ci": "node scripts/run-ci-suite.js"
   },
   "keywords": [

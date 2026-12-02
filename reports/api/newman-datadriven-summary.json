@@ -5,11 +5,11 @@
     },
     "item": [
       {
-        "id": "872cb0f5-5ebb-4646-890f-723bcb972753",
+        "id": "04a829a5-d89b-4113-aecb-cbfe1b7f8135",
         "name": "01. Modul Auth & Health",
         "item": [
           {
-            "id": "e83a6eac-8ecd-4f30-95a9-e0b826caec7d",
+            "id": "db50c73f-3569-490c-bcd6-068242b4b7c7",
             "name": "01.1 GET /api/health - Cek Status Staging Server (Positive)",
             "request": {
               "url": {
@@ -30,7 +30,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "f12a39e1-f95b-4bc5-9e54-e9e31ae0fdac",
+                  "id": "f9b5adf7-af03-4e80-9ffd-4067edfd4b00",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code harus 200 OK', () => pm.response.to.have.status(200));",
@@ -44,7 +44,7 @@
             ]
           },
           {
-            "id": "08e518f0-34de-44f1-9ef0-ba94e3a3eeb9",
+            "id": "d1017193-1d6d-4c7b-9df4-4a95c8e41bf6",
             "name": "01.2 POST /api/auth/register - Daftar User Valid (Positive)",
             "request": {
               "url": {
@@ -76,7 +76,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "15279d52-6c76-4444-aa16-68307a7a7f6a",
+                  "id": "ef7bcd09-814b-41bc-b90b-615c2da331b3",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 201 Created', () => pm.response.to.have.status(201));",
@@ -93,7 +93,7 @@
             ]
           },
           {
-            "id": "7b8f6a0a-02ab-432a-8178-968e80a34b2f",
+            "id": "f1efbfaf-539d-4584-9c5e-4ca117c6b1e9",
             "name": "01.3 POST /api/auth/register - Email Duplikat (Negative 409)",
             "request": {
               "url": {
@@ -125,7 +125,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "7df898e0-2889-421a-aedf-dcaac6f0823e",
+                  "id": "8e4078cc-b085-4207-81a7-81c06d2734fb",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 409 Conflict untuk email duplikat', () => pm.response.to.have.status(409));",
@@ -136,7 +136,7 @@
             ]
           },
           {
-            "id": "73461cc0-c622-4cf9-82df-8f1bf5f3855b",
+            "id": "87a6e210-6cba-464e-8357-22b334e0516b",
             "name": "01.4 POST /api/auth/login - Login & Request Chaining Token (Positive)",
             "request": {
               "url": {
@@ -168,7 +168,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "065a3ef3-8f27-4a74-9f5a-6f8d8a75ce4d",
+                  "id": "2f48ff3c-a0ad-4809-ae47-d0c6c4453fe8",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -186,7 +186,7 @@
             ]
           },
           {
-            "id": "b261176c-9b5c-41e2-9ba1-3694312cb3ca",
+            "id": "a1e6d181-161a-4728-b5c2-0919f162bb77",
             "name": "01.5 POST /api/auth/login - Password Salah (Negative 401)",
             "request": {
               "url": {
@@ -218,7 +218,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "38ef9a25-aced-4fcb-84dd-a856d0287265",
+                  "id": "11a57dd3-33c7-4999-b4a9-c49d5a403228",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 401 Unauthorized', () => pm.response.to.have.status(401));",
@@ -229,7 +229,7 @@
             ]
           },
           {
-            "id": "f07e64af-9f82-40ee-b424-bad022627bc7",
+            "id": "cb37b8d6-8b6b-47d4-9423-2bb74cae9337",
             "name": "01.6 GET /api/auth/profile - Chained Token Profil (Positive)",
             "request": {
               "url": {
@@ -257,7 +257,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "53d46c2a-4e93-499d-8647-4fe5f39ae067",
+                  "id": "c1acac4b-6e17-4162-a484-351a6bef5e6c",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 200 OK dengan Chained Bearer Token', () => pm.response.to.have.status(200));",
@@ -272,7 +272,7 @@
             ]
           },
           {
-            "id": "ce031b35-385a-4ccd-90dd-6d4d29283f00",
+            "id": "c1720bf3-81c3-415f-aa62-3154a4850904",
             "name": "01.7 GET /api/auth/profile - Tanpa Token (Negative 401)",
             "request": {
               "url": {
@@ -294,7 +294,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "2270e442-8a6e-4799-9c80-030368e3b29c",
+                  "id": "f97cc573-54d5-48c0-9331-e38bec5ba3b3",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 401 saat tanpa Authorization header', () => pm.response.to.have.status(401));",
@@ -305,7 +305,7 @@
             ]
           },
           {
-            "id": "b387be3b-10cb-44b6-b9d0-629b885f4439",
+            "id": "c9aba79b-e2ec-469c-a654-809457a940e9",
             "name": "01.8 GET /api/auth/profile?adminOnly=true - Akses Non-Admin (Negative 403)",
             "request": {
               "url": {
@@ -338,7 +338,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "3cceeec3-8542-484e-8046-4a624d94f326",
+                  "id": "11f87e34-076a-440f-b007-db30ba0407fd",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 403 Forbidden saat bukan admin', () => pm.response.to.have.status(403));",
@@ -352,11 +352,11 @@
         "event": []
       },
       {
-        "id": "b1a45438-cbbd-4281-bc90-db99fec5803e",
+        "id": "b3049f4f-d76c-4913-85df-928502de0a5d",
         "name": "02. Modul Signal, SMC & Risk Analysis",
         "item": [
           {
-            "id": "6160701d-b867-4cd3-9c9c-855e84e9bcba",
+            "id": "97b8cd40-2536-4709-93ae-82e37ce69d5e",
             "name": "02.1 GET /api/signal - Sinyal Aktif MT5 XAUUSD (Positive + Defect Check BUG-01)",
             "request": {
               "url": {
@@ -382,7 +382,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "e8f649a1-3139-4f22-a8ce-b89648180cf6",
+                  "id": "d1dcb7d4-c6dc-42ca-828c-153a30222df3",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -398,7 +398,7 @@
             ]
           },
           {
-            "id": "9729cede-864e-4504-80c6-56c6cd6d4b6c",
+            "id": "ce1f597d-ee84-4b2f-9bba-3b85c45a8747",
             "name": "02.2 POST /api/signal - Method Tidak Diizinkan (Negative 405 + Defect Check BUG-10)",
             "request": {
               "url": {
@@ -419,7 +419,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "16b802a1-0f3b-4224-acee-7d8ee7e8d4cb",
+                  "id": "dabb212f-7255-4bde-908f-47eada591895",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('[BUG-10] Endpoint /api/signal harus menolak method POST dengan 405', () => pm.response.to.have.status(405));"
@@ -429,7 +429,7 @@
             ]
           },
           {
-            "id": "0b32315d-aa6c-4a64-ac0d-21778fcdf3f6",
+            "id": "57556186-af34-46a1-9c1f-fbf6b66bd60e",
             "name": "02.3 POST /api/smc/analyze - Deteksi BOS Bullish (Positive)",
             "request": {
               "url": {
@@ -461,7 +461,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "e6671ebd-430a-4333-9454-10834504b5fc",
+                  "id": "a4ea851a-6bb7-4301-a1f3-04710b8cd80c",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -480,7 +480,7 @@
             ]
           },
           {
-            "id": "ab23dbe6-123a-4be2-947d-4a05955bc1e2",
+            "id": "12aeb2ea-7b01-4a70-94c4-8977761c99ef",
             "name": "02.4 POST /api/smc/analyze - Kurang dari 5 Candle BVA (Negative 422)",
             "request": {
               "url": {
@@ -512,7 +512,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "40005446-3951-44fd-b71e-f27a58798a2d",
+                  "id": "a21cca13-a768-4cd4-9b9b-4e7fe5ea9052",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 422 saat jumlah candle < 5', () => pm.response.to.have.status(422));",
@@ -523,7 +523,7 @@
             ]
           },
           {
-            "id": "1a912706-4ebf-4651-8f9b-efb5caddaf84",
+            "id": "eba22eda-ad8c-42ed-a682-0809f52d7d3e",
             "name": "02.5 POST /api/risk/calculate - Hitung Lot Standar (Positive)",
             "request": {
               "url": {
@@ -555,7 +555,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "8b5641bf-b6d2-4853-bee8-919b70cb895c",
+                  "id": "7f7e6138-6f2a-42c9-8900-56ca14dfe2db",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -570,7 +570,7 @@
             ]
           },
           {
-            "id": "c4f9be89-2fbd-450f-ad79-1acc98b6098d",
+            "id": "1cae9001-7138-43aa-a9fa-a5e0de87cdf5",
             "name": "02.6 POST /api/risk/calculate - Risiko > 100% (Negative 400 + Defect Check BUG-04)",
             "request": {
               "url": {
@@ -602,7 +602,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "4e78106c-dc4f-41a9-9413-40aa80456fad",
+                  "id": "7c1a9f67-fde0-45ff-b5eb-eec14329bb06",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('[BUG-04] Risiko 150% wajib ditolak dengan status 400 Bad Request', () => pm.response.to.have.status(400));"
@@ -612,7 +612,7 @@
             ]
           },
           {
-            "id": "6dc0a11c-3d70-4f62-9ec6-5aca5510e0dc",
+            "id": "d86adda6-48cd-41d8-bf7e-f776231e36d1",
             "name": "02.7 GET /api/market/pivot - Hitung Pivot Harian (Positive)",
             "request": {
               "url": {
@@ -651,7 +651,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "ea037ecf-e261-403b-afe9-e2ee0965b5b2",
+                  "id": "9bdcffd8-c1fb-451f-91b1-933085064387",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -667,7 +667,7 @@
             ]
           },
           {
-            "id": "a01fd759-c93a-4492-a91f-15708d3a3422",
+            "id": "26154959-f91f-43df-b865-f363a41f6b64",
             "name": "02.8 GET /api/market/pivot - Low > High (Negative 400 + Defect Check BUG-11)",
             "request": {
               "url": {
@@ -702,7 +702,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "28bf1125-da6f-4219-9cd6-7acf32bbfff6",
+                  "id": "a470e786-c714-499a-a434-c1737e3f7da0",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('[BUG-11] Low lebih besar dari High wajib ditolak dengan 400', () => pm.response.to.have.status(400));"
@@ -715,11 +715,11 @@
         "event": []
       },
       {
-        "id": "2e6ebeaa-1e89-46f4-924b-8d16a3703ad2",
+        "id": "863e2e92-05e7-4740-b363-db711fac269f",
         "name": "03. Modul Calendar, Proxy & AssetLinks",
         "item": [
           {
-            "id": "53b45995-1483-4284-bdba-50190d293ad1",
+            "id": "ea4b007c-5957-4b88-82d8-440bc0985a43",
             "name": "03.1 GET /api/calendar - Event Kalender & GDP 4.3% (Positive)",
             "request": {
               "url": {
@@ -740,7 +740,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "cf5584ac-69fc-447b-aa6b-4018f8d478f7",
+                  "id": "aac3a3cd-1b4e-43e3-be73-6afc902d62d8",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -756,7 +756,7 @@
             ]
           },
           {
-            "id": "a08cf25f-7110-4195-9c79-189ab11b5a58",
+            "id": "2e455b46-92f8-4efc-81ac-2762db6cd297",
             "name": "03.2 DELETE /api/calendar - Method Invalid (Negative 405 + Defect Check BUG-10b)",
             "request": {
               "url": {
@@ -777,7 +777,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "f0e34aa0-31b0-47e8-88e7-a65c9ce54b97",
+                  "id": "268c00ad-7fb6-479c-902e-624cbddb56dc",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('[BUG-10b] Endpoint /api/calendar harus menolak DELETE dengan 405', () => pm.response.to.have.status(405));"
@@ -787,7 +787,7 @@
             ]
           },
           {
-            "id": "0e396ce0-c8c9-4459-a826-c693280a9520",
+            "id": "e2e7a15e-ea83-413a-922d-c70cceb8fe6e",
             "name": "03.3 GET /api/proxy?ticker=OANDA:XAUUSD - Feed Proxy Valid (Positive)",
             "request": {
               "url": {
@@ -813,7 +813,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "88084060-50ad-42c5-9304-d0d30352cdfd",
+                  "id": "65c0d78b-994b-4821-b875-f028c24332e7",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -828,7 +828,7 @@
             ]
           },
           {
-            "id": "05511246-80b3-4300-9630-3f14336193cb",
+            "id": "95828254-6909-476a-99c0-7b6cefe6d3ab",
             "name": "03.4 GET /api/proxy?ticker=UNKNOWN:XYZ - Ticker Ilegal (Negative 400 + Defect Check BUG-05)",
             "request": {
               "url": {
@@ -854,7 +854,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "307a5e64-0a2a-4e0d-aee9-d9c97fcce5a6",
+                  "id": "3851f135-85ff-49bf-b5a5-bb47e3b6a9a7",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('[BUG-05] Ticker tidak terdaftar dalam whitelist wajib ditolak dengan 400', () => pm.response.to.have.status(400));"
@@ -864,7 +864,7 @@
             ]
           },
           {
-            "id": "511fd43e-129c-458a-a5bb-2e5b1b7e4a4e",
+            "id": "4b55412e-fceb-43aa-9679-5cb2a285ed8b",
             "name": "03.5 GET /.well-known/assetlinks.json - TWA Digital Asset Links (Positive)",
             "request": {
               "url": {
@@ -885,7 +885,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "9a3f16de-7f32-49c0-b42c-685886d8018f",
+                  "id": "d89db1b7-2a6b-4a3b-b050-e366c9c7daac",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -903,11 +903,11 @@
         "event": []
       },
       {
-        "id": "c0caaced-8d7e-4108-85b1-5e2372995f40",
+        "id": "592d4e6d-1598-4f36-918d-3eef456e6d72",
         "name": "04. Data-Driven EP & BVA Suite",
         "item": [
           {
-            "id": "50d34ea8-2b1e-4a9e-8452-827caaba2b9d",
+            "id": "a11521d1-1e45-4df1-b9c8-75193ad8b696",
             "name": "04.1 Data-Driven POST /api/auth/register (EP & BVA Password 7/8/20/21)",
             "request": {
               "url": {
@@ -939,7 +939,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "9200cc9f-d69a-4ba5-a84a-c3211c8f699d",
+                  "id": "4325e8c3-7853-4756-b990-0654c007906f",
                   "type": "text/javascript",
                   "exec": [
                     "const rawExp = pm.iterationData.get('expected_reg_status');",
@@ -950,13 +950,13 @@
                     "});",
                     "pm.test('Response time < 500 ms', () => pm.expect(pm.response.responseTime).to.be.below(500));"
                   ],
-                  "_lastExecutionId": "d0e043ca-e176-4d90-aaf9-667eeb857460"
+                  "_lastExecutionId": "285c13e4-412c-4137-97b2-0bed3dd52346"
                 }
               }
             ]
           },
           {
-            "id": "db1bbbf3-0373-4b1c-986f-cf429e7fd08f",
+            "id": "5d7884ca-a1ab-435f-b111-a570431b736b",
             "name": "04.2 Data-Driven POST /api/risk/calculate (EP & BVA Saldo/Risk/SL)",
             "request": {
               "url": {
@@ -988,7 +988,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "e9a851ec-065f-417f-894d-fe7ec96592f8",
+                  "id": "629b5df7-6dbf-4d15-8003-0d0938fc01cc",
                   "type": "text/javascript",
                   "exec": [
                     "const rawExp = pm.iterationData.get('expected_risk_status');",
@@ -1003,7 +1003,7 @@
                     "  });",
                     "}"
                   ],
-                  "_lastExecutionId": "8547333f-4668-4a24-8c4e-4ef129e6c632"
+                  "_lastExecutionId": "697395f1-cfcf-4370-a88d-fca59d076dfb"
                 }
               }
             ]
@@ -1089,7 +1089,7 @@
     ]
   },
   "globals": {
-    "id": "a2f512c2-4e15-4fa6-b290-bc7b0581903c",
+    "id": "f6c686f6-01bf-47cd-98dd-6ab5323e3fb9",
     "values": []
   },
   "run": {
@@ -1127,7 +1127,7 @@
       "assertions": {
         "total": 28,
         "pending": 0,
-        "failed": 2
+        "failed": 0
       },
       "testScripts": {
         "total": 16,
@@ -1141,10 +1141,10 @@
       }
     },
     "timings": {
-      "responseAverage": 1.1875,
+      "responseAverage": 1.3125,
       "responseMin": 1,
       "responseMax": 2,
-      "responseSd": 0.3903123748998998,
+      "responseSd": 0.4635124054434789,
       "dnsAverage": 0,
       "dnsMin": 0,
       "dnsMax": 0,
@@ -1153,8 +1153,8 @@
       "firstByteMin": 0,
       "firstByteMax": 0,
       "firstByteSd": 0,
-      "started": 1796221418774,
-      "completed": 1796221420003
+      "started": 1796221829996,
+      "completed": 1796221830909
     },
     "executions": [
       {
@@ -1167,11 +1167,11 @@
           "eof": false,
           "bof": true,
           "cr": false,
-          "ref": "95f49444-0e41-4d92-bc89-88084f45c2df",
-          "httpRequestId": "e92789ad-4034-4ef1-ba41-563555ce1e0e"
+          "ref": "64a0e143-430a-4bb4-8f77-c2ef87e60c86",
+          "httpRequestId": "1ea28a1e-31ab-4c13-9af8-fa293bcc65ad"
         },
         "item": {
-          "id": "50d34ea8-2b1e-4a9e-8452-827caaba2b9d",
+          "id": "a11521d1-1e45-4df1-b9c8-75193ad8b696",
           "name": "04.1 Data-Driven POST /api/auth/register (EP & BVA Password 7/8/20/21)",
           "request": {
             "url": {
@@ -1203,7 +1203,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "9200cc9f-d69a-4ba5-a84a-c3211c8f699d",
+                "id": "4325e8c3-7853-4756-b990-0654c007906f",
                 "type": "text/javascript",
                 "exec": [
                   "const rawExp = pm.iterationData.get('expected_reg_status');",
@@ -1214,7 +1214,7 @@
                   "});",
                   "pm.test('Response time < 500 ms', () => pm.expect(pm.response.responseTime).to.be.below(500));"
                 ],
-                "_lastExecutionId": "d0e043ca-e176-4d90-aaf9-667eeb857460"
+                "_lastExecutionId": "285c13e4-412c-4137-97b2-0bed3dd52346"
               }
             }
           ]
@@ -1259,7 +1259,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "6b507974-1960-42cf-8544-efa98ba6eff6",
+              "value": "18ab50b4-de7e-4190-93dd-b4205278f6e1",
               "system": true
             },
             {
@@ -1290,7 +1290,7 @@
           }
         },
         "response": {
-          "id": "19442b55-70e8-4b38-98af-78e87fe06b8c",
+          "id": "fbdf1543-c5ad-46c0-82d8-2b2627dd11cf",
           "status": "Created",
           "code": 201,
           "header": [
@@ -1308,7 +1308,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:23:38 GMT"
+              "value": "Wed, 02 Dec 2026 14:30:30 GMT"
             },
             {
               "key": "Connection",
@@ -1508,10 +1508,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 1,
+          "responseTime": 2,
           "responseSize": 179
         },
-        "id": "50d34ea8-2b1e-4a9e-8452-827caaba2b9d",
+        "id": "a11521d1-1e45-4df1-b9c8-75193ad8b696",
         "assertions": [
           {
             "assertion": "[DDT-01-ValidMin8] Register status code = 201",
@@ -1525,15 +1525,15 @@
       },
       {
         "cursor": {
-          "ref": "095b60d6-00a4-48af-961d-7731d5d5ca3d",
+          "ref": "3c18652c-521a-4460-9859-89d74aee0f06",
           "length": 2,
           "cycles": 8,
           "position": 1,
           "iteration": 0,
-          "httpRequestId": "55bde12d-5106-47a1-ac66-5be7ae391c2c"
+          "httpRequestId": "08194786-e6af-4ffe-b1b0-902347a10fd1"
         },
         "item": {
-          "id": "db1bbbf3-0373-4b1c-986f-cf429e7fd08f",
+          "id": "5d7884ca-a1ab-435f-b111-a570431b736b",
           "name": "04.2 Data-Driven POST /api/risk/calculate (EP & BVA Saldo/Risk/SL)",
           "request": {
             "url": {
@@ -1565,7 +1565,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "e9a851ec-065f-417f-894d-fe7ec96592f8",
+                "id": "629b5df7-6dbf-4d15-8003-0d0938fc01cc",
                 "type": "text/javascript",
                 "exec": [
                   "const rawExp = pm.iterationData.get('expected_risk_status');",
@@ -1580,7 +1580,7 @@
                   "  });",
                   "}"
                 ],
-                "_lastExecutionId": "8547333f-4668-4a24-8c4e-4ef129e6c632"
+                "_lastExecutionId": "697395f1-cfcf-4370-a88d-fca59d076dfb"
               }
             }
           ]
@@ -1625,7 +1625,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "1b73ca25-bbf8-4ddd-ab0b-7e4d51ae30bf",
+              "value": "7b3b05de-bce0-436d-ac61-ca2b1336cfe3",
               "system": true
             },
             {
@@ -1656,7 +1656,7 @@
           }
         },
         "response": {
-          "id": "53518d7c-8e9e-4894-bced-13354922e890",
+          "id": "94d3fae8-2932-4ab9-99b0-7e92ca4b6206",
           "status": "OK",
           "code": 200,
           "header": [
@@ -1674,7 +1674,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:23:38 GMT"
+              "value": "Wed, 02 Dec 2026 14:30:30 GMT"
             },
             {
               "key": "Connection",
@@ -1852,10 +1852,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 2,
+          "responseTime": 1,
           "responseSize": 157
         },
-        "id": "db1bbbf3-0373-4b1c-986f-cf429e7fd08f",
+        "id": "5d7884ca-a1ab-435f-b111-a570431b736b",
         "assertions": [
           {
             "assertion": "[DDT-01-ValidMin8] Risk Calculator status code = 200",
@@ -1869,16 +1869,16 @@
       },
       {
         "cursor": {
-          "ref": "9c4818de-1c91-4641-abf3-71ee014da078",
+          "ref": "f2b117a2-d58f-40c1-aa8e-31f84a3e2e0d",
           "length": 2,
           "cycles": 8,
           "position": 0,
           "iteration": 1,
           "cr": true,
-          "httpRequestId": "20633141-0fd9-4857-aab0-2aded19be7a5"
+          "httpRequestId": "24e8fba9-57fc-47ed-85fc-e479ba800076"
         },
         "item": {
-          "id": "50d34ea8-2b1e-4a9e-8452-827caaba2b9d",
+          "id": "a11521d1-1e45-4df1-b9c8-75193ad8b696",
           "name": "04.1 Data-Driven POST /api/auth/register (EP & BVA Password 7/8/20/21)",
           "request": {
             "url": {
@@ -1910,7 +1910,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "9200cc9f-d69a-4ba5-a84a-c3211c8f699d",
+                "id": "4325e8c3-7853-4756-b990-0654c007906f",
                 "type": "text/javascript",
                 "exec": [
                   "const rawExp = pm.iterationData.get('expected_reg_status');",
@@ -1921,7 +1921,7 @@
                   "});",
                   "pm.test('Response time < 500 ms', () => pm.expect(pm.response.responseTime).to.be.below(500));"
                 ],
-                "_lastExecutionId": "d0e043ca-e176-4d90-aaf9-667eeb857460"
+                "_lastExecutionId": "285c13e4-412c-4137-97b2-0bed3dd52346"
               }
             }
           ]
@@ -1966,7 +1966,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "a5af58a1-d777-4b83-9cc0-5210d77ca4d9",
+              "value": "b749ad11-fb22-48ba-93ae-ba9e10515273",
               "system": true
             },
             {
@@ -1997,7 +1997,7 @@
           }
         },
         "response": {
-          "id": "d35de36c-78cf-4797-8ef4-814d91651e3d",
+          "id": "b1e3a112-27aa-4b29-8d92-7b90f9f65ee1",
           "status": "Created",
           "code": 201,
           "header": [
@@ -2015,7 +2015,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:23:38 GMT"
+              "value": "Wed, 02 Dec 2026 14:30:30 GMT"
             },
             {
               "key": "Connection",
@@ -2214,10 +2214,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 1,
+          "responseTime": 2,
           "responseSize": 178
         },
-        "id": "50d34ea8-2b1e-4a9e-8452-827caaba2b9d",
+        "id": "a11521d1-1e45-4df1-b9c8-75193ad8b696",
         "assertions": [
           {
             "assertion": "[DDT-02-ValidMax20] Register status code = 201",
@@ -2231,15 +2231,15 @@
       },
       {
         "cursor": {
-          "ref": "03ff6fd5-445e-4973-aa7a-d4d7cbde3a71",
+          "ref": "8c9113ff-a8e4-4687-966e-e111349d2140",
           "length": 2,
           "cycles": 8,
           "position": 1,
           "iteration": 1,
-          "httpRequestId": "c8e43df7-0143-47eb-bd35-4a9a381e7f48"
+          "httpRequestId": "2b028a9c-d98e-420a-b895-18ddbf48f94a"
         },
         "item": {
-          "id": "db1bbbf3-0373-4b1c-986f-cf429e7fd08f",
+          "id": "5d7884ca-a1ab-435f-b111-a570431b736b",
           "name": "04.2 Data-Driven POST /api/risk/calculate (EP & BVA Saldo/Risk/SL)",
           "request": {
             "url": {
@@ -2271,7 +2271,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "e9a851ec-065f-417f-894d-fe7ec96592f8",
+                "id": "629b5df7-6dbf-4d15-8003-0d0938fc01cc",
                 "type": "text/javascript",
                 "exec": [
                   "const rawExp = pm.iterationData.get('expected_risk_status');",
@@ -2286,7 +2286,7 @@
                   "  });",
                   "}"
                 ],
-                "_lastExecutionId": "8547333f-4668-4a24-8c4e-4ef129e6c632"
+                "_lastExecutionId": "697395f1-cfcf-4370-a88d-fca59d076dfb"
               }
             }
           ]
@@ -2331,7 +2331,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "2a1e0dfd-6d47-40d6-8455-ed31f207fd20",
+              "value": "5fb10d40-0c5e-4d10-9b6d-2b5a76ecf4fc",
               "system": true
             },
             {
@@ -2362,7 +2362,7 @@
           }
         },
         "response": {
-          "id": "a7ef746a-327a-4110-9765-25e992744eb5",
+          "id": "8905fdca-5280-4087-a516-f3c93cfdfc0c",
           "status": "OK",
           "code": 200,
           "header": [
@@ -2380,7 +2380,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:23:39 GMT"
+              "value": "Wed, 02 Dec 2026 14:30:30 GMT"
             },
             {
               "key": "Connection",
@@ -2564,7 +2564,7 @@
           "responseTime": 1,
           "responseSize": 160
         },
-        "id": "db1bbbf3-0373-4b1c-986f-cf429e7fd08f",
+        "id": "5d7884ca-a1ab-435f-b111-a570431b736b",
         "assertions": [
           {
             "assertion": "[DDT-02-ValidMax20] Risk Calculator status code = 200",
@@ -2578,16 +2578,16 @@
       },
       {
         "cursor": {
-          "ref": "5f5d691b-b844-4c9d-9237-a6d85393e934",
+          "ref": "d6d4358f-3948-45e4-ba9e-33cde8419ce5",
           "length": 2,
           "cycles": 8,
           "position": 0,
           "iteration": 2,
           "cr": true,
-          "httpRequestId": "0c0527bc-8038-4f4b-9c23-dc5e44767d7a"
+          "httpRequestId": "39bc6195-41c1-4eaa-97db-763f9a8259d3"
         },
         "item": {
-          "id": "50d34ea8-2b1e-4a9e-8452-827caaba2b9d",
+          "id": "a11521d1-1e45-4df1-b9c8-75193ad8b696",
           "name": "04.1 Data-Driven POST /api/auth/register (EP & BVA Password 7/8/20/21)",
           "request": {
             "url": {
@@ -2619,7 +2619,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "9200cc9f-d69a-4ba5-a84a-c3211c8f699d",
+                "id": "4325e8c3-7853-4756-b990-0654c007906f",
                 "type": "text/javascript",
                 "exec": [
                   "const rawExp = pm.iterationData.get('expected_reg_status');",
@@ -2630,7 +2630,7 @@
                   "});",
                   "pm.test('Response time < 500 ms', () => pm.expect(pm.response.responseTime).to.be.below(500));"
                 ],
-                "_lastExecutionId": "d0e043ca-e176-4d90-aaf9-667eeb857460"
+                "_lastExecutionId": "285c13e4-412c-4137-97b2-0bed3dd52346"
               }
             }
           ]
@@ -2675,7 +2675,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "88f2a440-83c3-449a-93f9-9f7a0826b3ae",
+              "value": "35b29131-2b15-4de2-bf9f-b856962c973c",
               "system": true
             },
             {
@@ -2706,7 +2706,7 @@
           }
         },
         "response": {
-          "id": "73629e7d-61d4-4c84-ae26-87e9a8a8f428",
+          "id": "1db90b6b-c9ba-45f9-9f1f-7af0c665d904",
           "status": "Bad Request",
           "code": 400,
           "header": [
@@ -2724,7 +2724,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:23:39 GMT"
+              "value": "Wed, 02 Dec 2026 14:30:30 GMT"
             },
             {
               "key": "Connection",
@@ -2825,10 +2825,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 1,
+          "responseTime": 2,
           "responseSize": 80
         },
-        "id": "50d34ea8-2b1e-4a9e-8452-827caaba2b9d",
+        "id": "a11521d1-1e45-4df1-b9c8-75193ad8b696",
         "assertions": [
           {
             "assertion": "[DDT-03-PassBVA7] Register status code = 400",
@@ -2842,15 +2842,15 @@
       },
       {
         "cursor": {
-          "ref": "957f3746-8ef5-4a3a-9b37-8cfc0986a167",
+          "ref": "9ff07f41-54f9-48d7-ba6b-df851166405d",
           "length": 2,
           "cycles": 8,
           "position": 1,
           "iteration": 2,
-          "httpRequestId": "b7a80b3b-e25f-4993-8abe-a33dd0fbd823"
+          "httpRequestId": "79adcab7-ce3d-4ce6-a3d1-f1fd0d526b8e"
         },
         "item": {
-          "id": "db1bbbf3-0373-4b1c-986f-cf429e7fd08f",
+          "id": "5d7884ca-a1ab-435f-b111-a570431b736b",
           "name": "04.2 Data-Driven POST /api/risk/calculate (EP & BVA Saldo/Risk/SL)",
           "request": {
             "url": {
@@ -2882,7 +2882,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "e9a851ec-065f-417f-894d-fe7ec96592f8",
+                "id": "629b5df7-6dbf-4d15-8003-0d0938fc01cc",
                 "type": "text/javascript",
                 "exec": [
                   "const rawExp = pm.iterationData.get('expected_risk_status');",
@@ -2897,7 +2897,7 @@
                   "  });",
                   "}"
                 ],
-                "_lastExecutionId": "8547333f-4668-4a24-8c4e-4ef129e6c632"
+                "_lastExecutionId": "697395f1-cfcf-4370-a88d-fca59d076dfb"
               }
             }
           ]
@@ -2942,7 +2942,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "f09e917f-3627-415a-809b-e1b06747325f",
+              "value": "f45272ac-37b6-4f75-9024-7585f045159a",
               "system": true
             },
             {
@@ -2973,7 +2973,7 @@
           }
         },
         "response": {
-          "id": "74cdfb9d-66f5-4226-ad93-b121505e2959",
+          "id": "62cc12e8-50df-4a2e-88e2-63fc5f69e7d8",
           "status": "OK",
           "code": 200,
           "header": [
@@ -2991,7 +2991,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:23:39 GMT"
+              "value": "Wed, 02 Dec 2026 14:30:30 GMT"
             },
             {
               "key": "Connection",
@@ -3172,10 +3172,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 1,
+          "responseTime": 2,
           "responseSize": 160
         },
-        "id": "db1bbbf3-0373-4b1c-986f-cf429e7fd08f",
+        "id": "5d7884ca-a1ab-435f-b111-a570431b736b",
         "assertions": [
           {
             "assertion": "[DDT-03-PassBVA7] Risk Calculator status code = 200",
@@ -3189,16 +3189,16 @@
       },
       {
         "cursor": {
-          "ref": "ed4d57e3-d6bb-4337-bff2-90cd99494220",
+          "ref": "02b9e263-ec9e-4020-9ed1-62266a1b6555",
           "length": 2,
           "cycles": 8,
           "position": 0,
           "iteration": 3,
           "cr": true,
-          "httpRequestId": "d70f1656-ae19-4a62-b76f-e6e3c2a2ae03"
+          "httpRequestId": "dbb03587-3ce9-4ad9-a56d-718d40020822"
         },
         "item": {
-          "id": "50d34ea8-2b1e-4a9e-8452-827caaba2b9d",
+          "id": "a11521d1-1e45-4df1-b9c8-75193ad8b696",
           "name": "04.1 Data-Driven POST /api/auth/register (EP & BVA Password 7/8/20/21)",
           "request": {
             "url": {
@@ -3230,7 +3230,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "9200cc9f-d69a-4ba5-a84a-c3211c8f699d",
+                "id": "4325e8c3-7853-4756-b990-0654c007906f",
                 "type": "text/javascript",
                 "exec": [
                   "const rawExp = pm.iterationData.get('expected_reg_status');",
@@ -3241,7 +3241,7 @@
                   "});",
                   "pm.test('Response time < 500 ms', () => pm.expect(pm.response.responseTime).to.be.below(500));"
                 ],
-                "_lastExecutionId": "d0e043ca-e176-4d90-aaf9-667eeb857460"
+                "_lastExecutionId": "285c13e4-412c-4137-97b2-0bed3dd52346"
               }
             }
           ]
@@ -3286,7 +3286,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "c9b69707-a216-49c8-9c8d-38e2b9a70282",
+              "value": "14186c8d-299c-47d9-b2eb-ad72d3c6fff9",
               "system": true
             },
             {
@@ -3317,7 +3317,7 @@
           }
         },
         "response": {
-          "id": "1f8c8459-2bc8-43f8-8ece-63611ec8933e",
+          "id": "b7f4353b-774b-45f5-9bdb-8542b720db67",
           "status": "Bad Request",
           "code": 400,
           "header": [
@@ -3335,7 +3335,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:23:39 GMT"
+              "value": "Wed, 02 Dec 2026 14:30:30 GMT"
             },
             {
               "key": "Connection",
@@ -3436,10 +3436,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 1,
+          "responseTime": 2,
           "responseSize": 80
         },
-        "id": "50d34ea8-2b1e-4a9e-8452-827caaba2b9d",
+        "id": "a11521d1-1e45-4df1-b9c8-75193ad8b696",
         "assertions": [
           {
             "assertion": "[DDT-04-PassBVA21] Register status code = 400",
@@ -3453,15 +3453,15 @@
       },
       {
         "cursor": {
-          "ref": "be049b85-d9fa-4f51-bf0e-d70ca7d8f294",
+          "ref": "da3e343a-dc65-4515-869f-2bd7b9e380c4",
           "length": 2,
           "cycles": 8,
           "position": 1,
           "iteration": 3,
-          "httpRequestId": "674f1cc1-df90-4adf-a4fa-e70a2858988f"
+          "httpRequestId": "ce6fc071-9a6e-4292-8b76-43fd3b673340"
         },
         "item": {
-          "id": "db1bbbf3-0373-4b1c-986f-cf429e7fd08f",
+          "id": "5d7884ca-a1ab-435f-b111-a570431b736b",
           "name": "04.2 Data-Driven POST /api/risk/calculate (EP & BVA Saldo/Risk/SL)",
           "request": {
             "url": {
@@ -3493,7 +3493,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "e9a851ec-065f-417f-894d-fe7ec96592f8",
+                "id": "629b5df7-6dbf-4d15-8003-0d0938fc01cc",
                 "type": "text/javascript",
                 "exec": [
                   "const rawExp = pm.iterationData.get('expected_risk_status');",
@@ -3508,7 +3508,7 @@
                   "  });",
                   "}"
                 ],
-                "_lastExecutionId": "8547333f-4668-4a24-8c4e-4ef129e6c632"
+                "_lastExecutionId": "697395f1-cfcf-4370-a88d-fca59d076dfb"
               }
             }
           ]
@@ -3553,7 +3553,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "e48d1df3-f6bb-4a8c-87d0-c9164afa8e84",
+              "value": "54aa8a96-df23-450d-adfa-75132fe35156",
               "system": true
             },
             {
@@ -3584,7 +3584,7 @@
           }
         },
         "response": {
-          "id": "0ef54969-390f-49d8-8e9e-910ade0c9c63",
+          "id": "325a0e48-3dd4-4151-a542-62485e3f2539",
           "status": "OK",
           "code": 200,
           "header": [
@@ -3602,7 +3602,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:23:39 GMT"
+              "value": "Wed, 02 Dec 2026 14:30:30 GMT"
             },
             {
               "key": "Connection",
@@ -3614,7 +3614,7 @@
             },
             {
               "key": "Content-Length",
-              "value": "160"
+              "value": "235"
             }
           ],
           "stream": {
@@ -3711,7 +3711,7 @@
               48,
               46,
               48,
-              48,
+              49,
               34,
               44,
               34,
@@ -3774,19 +3774,94 @@
               103,
               34,
               58,
+              34,
+              76,
+              111,
+              116,
+              32,
+              116,
+              101,
+              111,
+              114,
+              101,
+              116,
+              105,
+              115,
+              32,
+              100,
+              105,
+              32,
+              98,
+              97,
+              119,
+              97,
+              104,
+              32,
+              109,
+              105,
               110,
+              105,
+              109,
               117,
+              109,
+              32,
+              98,
+              114,
+              111,
+              107,
+              101,
+              114,
+              32,
+              40,
+              48,
+              46,
+              48,
+              49,
+              41,
+              59,
+              32,
+              100,
+              105,
+              115,
+              101,
+              115,
+              117,
+              97,
+              105,
+              107,
+              97,
+              110,
+              32,
+              107,
+              101,
+              32,
+              48,
+              46,
+              48,
+              49,
+              32,
               108,
-              108,
+              111,
+              116,
+              32,
+              109,
+              105,
+              110,
+              105,
+              109,
+              117,
+              109,
+              46,
+              34,
               125,
               125
             ]
           },
           "cookie": [],
           "responseTime": 1,
-          "responseSize": 160
+          "responseSize": 235
         },
-        "id": "db1bbbf3-0373-4b1c-986f-cf429e7fd08f",
+        "id": "5d7884ca-a1ab-435f-b111-a570431b736b",
         "assertions": [
           {
             "assertion": "[DDT-04-PassBVA21] Risk Calculator status code = 200",
@@ -3794,29 +3869,22 @@
           },
           {
             "assertion": "[DDT-04-PassBVA21] Lot Size minimal 0.01",
-            "skipped": false,
-            "error": {
-              "name": "AssertionError",
-              "index": 1,
-              "test": "[DDT-04-PassBVA21] Lot Size minimal 0.01",
-              "message": "expected +0 to be at least 0.01",
-              "stack": "AssertionError: expected +0 to be at least 0.01\n   at Object.eval sandbox-script.js:2:2)"
-            }
+            "skipped": false
           }
         ]
       },
       {
         "cursor": {
-          "ref": "134f50bb-c5a2-456a-9d0b-efe0d149e145",
+          "ref": "92359731-cad9-46b8-8520-e1216973fcf5",
           "length": 2,
           "cycles": 8,
           "position": 0,
           "iteration": 4,
           "cr": true,
-          "httpRequestId": "cabb6755-e5cc-4c03-a02f-c0136d37c768"
+          "httpRequestId": "3ff65fcd-fb89-46fa-9f05-1f24e55ce1f7"
         },
         "item": {
-          "id": "50d34ea8-2b1e-4a9e-8452-827caaba2b9d",
+          "id": "a11521d1-1e45-4df1-b9c8-75193ad8b696",
           "name": "04.1 Data-Driven POST /api/auth/register (EP & BVA Password 7/8/20/21)",
           "request": {
             "url": {
@@ -3848,7 +3916,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "9200cc9f-d69a-4ba5-a84a-c3211c8f699d",
+                "id": "4325e8c3-7853-4756-b990-0654c007906f",
                 "type": "text/javascript",
                 "exec": [
                   "const rawExp = pm.iterationData.get('expected_reg_status');",
@@ -3859,7 +3927,7 @@
                   "});",
                   "pm.test('Response time < 500 ms', () => pm.expect(pm.response.responseTime).to.be.below(500));"
                 ],
-                "_lastExecutionId": "d0e043ca-e176-4d90-aaf9-667eeb857460"
+                "_lastExecutionId": "285c13e4-412c-4137-97b2-0bed3dd52346"
               }
             }
           ]
@@ -3904,7 +3972,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "77b42945-64fd-45a4-b1ab-3c5079a3877f",
+              "value": "d05bfc4d-afe8-4466-b8f0-adf14618a5cb",
               "system": true
             },
             {
@@ -3935,7 +4003,7 @@
           }
         },
         "response": {
-          "id": "cc77b22f-595b-4f87-89c4-d1549db579ea",
+          "id": "10eafdcb-2fcd-4d87-b00b-2527c06e8dd5",
           "status": "Bad Request",
           "code": 400,
           "header": [
@@ -3953,7 +4021,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:23:39 GMT"
+              "value": "Wed, 02 Dec 2026 14:30:30 GMT"
             },
             {
               "key": "Connection",
@@ -4031,7 +4099,7 @@
           "responseTime": 1,
           "responseSize": 54
         },
-        "id": "50d34ea8-2b1e-4a9e-8452-827caaba2b9d",
+        "id": "a11521d1-1e45-4df1-b9c8-75193ad8b696",
         "assertions": [
           {
             "assertion": "[DDT-05-BadEmail] Register status code = 400",
@@ -4045,15 +4113,15 @@
       },
       {
         "cursor": {
-          "ref": "a8297f92-9cde-44e9-a37c-0e9a0d69cf66",
+          "ref": "9d1375a8-48e0-438c-b278-c8494cb94627",
           "length": 2,
           "cycles": 8,
           "position": 1,
           "iteration": 4,
-          "httpRequestId": "d39f3a2a-5e1f-4b3b-ac4a-72e47f1f15f6"
+          "httpRequestId": "3933b1eb-205c-4d6c-ab34-f233e9dae994"
         },
         "item": {
-          "id": "db1bbbf3-0373-4b1c-986f-cf429e7fd08f",
+          "id": "5d7884ca-a1ab-435f-b111-a570431b736b",
           "name": "04.2 Data-Driven POST /api/risk/calculate (EP & BVA Saldo/Risk/SL)",
           "request": {
             "url": {
@@ -4085,7 +4153,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "e9a851ec-065f-417f-894d-fe7ec96592f8",
+                "id": "629b5df7-6dbf-4d15-8003-0d0938fc01cc",
                 "type": "text/javascript",
                 "exec": [
                   "const rawExp = pm.iterationData.get('expected_risk_status');",
@@ -4100,7 +4168,7 @@
                   "  });",
                   "}"
                 ],
-                "_lastExecutionId": "8547333f-4668-4a24-8c4e-4ef129e6c632"
+                "_lastExecutionId": "697395f1-cfcf-4370-a88d-fca59d076dfb"
               }
             }
           ]
@@ -4145,7 +4213,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "d2eca444-2594-4236-8ec5-eff4607e5d3b",
+              "value": "742a78e1-b8fb-4a54-810f-653ab210fc06",
               "system": true
             },
             {
@@ -4176,9 +4244,9 @@
           }
         },
         "response": {
-          "id": "5eebae12-98fa-43a5-a944-d6f5cd46b7c2",
-          "status": "OK",
-          "code": 200,
+          "id": "14f2aebb-79ac-4431-b46d-9d07ba60c02c",
+          "status": "Bad Request",
+          "code": 400,
           "header": [
             {
               "key": "Access-Control-Allow-Origin",
@@ -4194,7 +4262,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:23:39 GMT"
+              "value": "Wed, 02 Dec 2026 14:30:30 GMT"
             },
             {
               "key": "Connection",
@@ -4206,7 +4274,7 @@
             },
             {
               "key": "Content-Length",
-              "value": "163"
+              "value": "73"
             }
           ],
           "stream": {
@@ -4223,191 +4291,94 @@
               34,
               58,
               34,
-              115,
-              117,
-              99,
-              99,
               101,
-              115,
-              115,
+              114,
+              114,
+              111,
+              114,
               34,
               44,
               34,
-              100,
-              97,
-              116,
-              97,
-              34,
-              58,
-              123,
-              34,
-              118,
-              97,
-              108,
-              105,
-              100,
-              34,
-              58,
-              116,
-              114,
-              117,
               101,
-              44,
-              34,
-              105,
-              110,
-              115,
-              116,
               114,
-              117,
-              109,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              80,
+              101,
+              114,
+              115,
               101,
               110,
               116,
-              34,
-              58,
-              34,
-              120,
               97,
-              117,
-              34,
-              44,
-              34,
+              115,
+              101,
+              32,
               114,
               105,
               115,
+              105,
               107,
-              65,
+              111,
+              32,
+              116,
+              105,
+              100,
+              97,
+              107,
+              32,
+              98,
+              111,
+              108,
+              101,
+              104,
+              32,
               109,
-              111,
-              117,
-              110,
-              116,
-              34,
-              58,
-              49,
-              53,
-              48,
-              48,
-              44,
-              34,
-              108,
-              111,
-              116,
-              83,
-              105,
-              122,
               101,
-              34,
-              58,
-              34,
-              49,
-              46,
-              53,
-              48,
-              34,
-              44,
-              34,
-              112,
-              111,
-              116,
+              108,
               101,
-              110,
-              116,
+              98,
               105,
-              97,
-              108,
-              80,
-              114,
-              111,
-              102,
+              104,
               105,
-              116,
-              84,
-              80,
+              32,
               49,
-              34,
-              58,
-              49,
-              53,
               48,
               48,
-              44,
+              37,
+              33,
               34,
-              112,
-              111,
-              116,
-              101,
-              110,
-              116,
-              105,
-              97,
-              108,
-              80,
-              114,
-              111,
-              102,
-              105,
-              116,
-              84,
-              80,
-              50,
-              34,
-              58,
-              51,
-              48,
-              48,
-              48,
-              44,
-              34,
-              119,
-              97,
-              114,
-              110,
-              105,
-              110,
-              103,
-              34,
-              58,
-              110,
-              117,
-              108,
-              108,
-              125,
               125
             ]
           },
           "cookie": [],
-          "responseTime": 2,
-          "responseSize": 163
+          "responseTime": 1,
+          "responseSize": 73
         },
-        "id": "db1bbbf3-0373-4b1c-986f-cf429e7fd08f",
+        "id": "5d7884ca-a1ab-435f-b111-a570431b736b",
         "assertions": [
           {
             "assertion": "[DDT-05-BadEmail] Risk Calculator status code = 400",
-            "skipped": false,
-            "error": {
-              "name": "AssertionError",
-              "index": 0,
-              "test": "[DDT-05-BadEmail] Risk Calculator status code = 400",
-              "message": "expected response to have status code 400 but got 200",
-              "stack": "AssertionError: expected response to have status code 400 but got 200\n   at Object.eval sandbox-script.js:1:2)"
-            }
+            "skipped": false
           }
         ]
       },
       {
         "cursor": {
-          "ref": "a20e4b60-392c-402e-a13c-be7dc50be90c",
+          "ref": "70e062e9-9ba4-41b4-acf8-dac61a320981",
           "length": 2,
           "cycles": 8,
           "position": 0,
           "iteration": 5,
           "cr": true,
-          "httpRequestId": "13ac3d95-5177-43dc-86eb-0ad3fc239a65"
+          "httpRequestId": "7da733b9-a904-403a-9a2a-060bbf7351fb"
         },
         "item": {
-          "id": "50d34ea8-2b1e-4a9e-8452-827caaba2b9d",
+          "id": "a11521d1-1e45-4df1-b9c8-75193ad8b696",
           "name": "04.1 Data-Driven POST /api/auth/register (EP & BVA Password 7/8/20/21)",
           "request": {
             "url": {
@@ -4439,7 +4410,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "9200cc9f-d69a-4ba5-a84a-c3211c8f699d",
+                "id": "4325e8c3-7853-4756-b990-0654c007906f",
                 "type": "text/javascript",
                 "exec": [
                   "const rawExp = pm.iterationData.get('expected_reg_status');",
@@ -4450,7 +4421,7 @@
                   "});",
                   "pm.test('Response time < 500 ms', () => pm.expect(pm.response.responseTime).to.be.below(500));"
                 ],
-                "_lastExecutionId": "d0e043ca-e176-4d90-aaf9-667eeb857460"
+                "_lastExecutionId": "285c13e4-412c-4137-97b2-0bed3dd52346"
               }
             }
           ]
@@ -4495,7 +4466,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "f2ecd86a-6c83-41be-9128-32c3b0f135b1",
+              "value": "ab82420b-846b-4da3-9e7c-1ee42ffd3110",
               "system": true
             },
             {
@@ -4526,7 +4497,7 @@
           }
         },
         "response": {
-          "id": "599cc654-21c3-4120-adb0-5d4d4811f263",
+          "id": "27f659a3-cc52-44d7-a454-0f88e4c3d9d6",
           "status": "Bad Request",
           "code": 400,
           "header": [
@@ -4544,7 +4515,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:23:39 GMT"
+              "value": "Wed, 02 Dec 2026 14:30:30 GMT"
             },
             {
               "key": "Connection",
@@ -4638,7 +4609,7 @@
           "responseTime": 1,
           "responseSize": 70
         },
-        "id": "50d34ea8-2b1e-4a9e-8452-827caaba2b9d",
+        "id": "a11521d1-1e45-4df1-b9c8-75193ad8b696",
         "assertions": [
           {
             "assertion": "[DDT-06-ShortName] Register status code = 400",
@@ -4652,15 +4623,15 @@
       },
       {
         "cursor": {
-          "ref": "8634d5c1-2096-44e4-901e-689ad86f013d",
+          "ref": "aceb2637-aa54-45b6-8faa-4d93f0cbcfde",
           "length": 2,
           "cycles": 8,
           "position": 1,
           "iteration": 5,
-          "httpRequestId": "0684afdf-12be-431f-8235-8879fe945956"
+          "httpRequestId": "c8de104f-28a3-4d5f-8232-cec6ec9e55c1"
         },
         "item": {
-          "id": "db1bbbf3-0373-4b1c-986f-cf429e7fd08f",
+          "id": "5d7884ca-a1ab-435f-b111-a570431b736b",
           "name": "04.2 Data-Driven POST /api/risk/calculate (EP & BVA Saldo/Risk/SL)",
           "request": {
             "url": {
@@ -4692,7 +4663,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "e9a851ec-065f-417f-894d-fe7ec96592f8",
+                "id": "629b5df7-6dbf-4d15-8003-0d0938fc01cc",
                 "type": "text/javascript",
                 "exec": [
                   "const rawExp = pm.iterationData.get('expected_risk_status');",
@@ -4707,7 +4678,7 @@
                   "  });",
                   "}"
                 ],
-                "_lastExecutionId": "8547333f-4668-4a24-8c4e-4ef129e6c632"
+                "_lastExecutionId": "697395f1-cfcf-4370-a88d-fca59d076dfb"
               }
             }
           ]
@@ -4752,7 +4723,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "88b99a94-2a28-4a7a-bb9b-3fc22fa5c743",
+              "value": "864a4db3-a293-462c-a124-735820827f7b",
               "system": true
             },
             {
@@ -4783,7 +4754,7 @@
           }
         },
         "response": {
-          "id": "9c042e30-c4f1-4cb5-b862-44b8d025bda3",
+          "id": "1ced86ae-8d11-4694-811e-50834e1f4608",
           "status": "Bad Request",
           "code": 400,
           "header": [
@@ -4801,7 +4772,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:23:39 GMT"
+              "value": "Wed, 02 Dec 2026 14:30:30 GMT"
             },
             {
               "key": "Connection",
@@ -4904,7 +4875,7 @@
           "responseTime": 1,
           "responseSize": 79
         },
-        "id": "db1bbbf3-0373-4b1c-986f-cf429e7fd08f",
+        "id": "5d7884ca-a1ab-435f-b111-a570431b736b",
         "assertions": [
           {
             "assertion": "[DDT-06-ShortName] Risk Calculator status code = 400",
@@ -4914,16 +4885,16 @@
       },
       {
         "cursor": {
-          "ref": "166385b2-e5bd-4b4a-9ff0-373b67511d14",
+          "ref": "3d6ef8c4-c8c4-47d1-b99e-43ad5f16ffed",
           "length": 2,
           "cycles": 8,
           "position": 0,
           "iteration": 6,
           "cr": true,
-          "httpRequestId": "bd6448c7-a890-4844-9b69-38335fb58d3c"
+          "httpRequestId": "98645280-b8b7-43a8-b7bf-551c8130b97d"
         },
         "item": {
-          "id": "50d34ea8-2b1e-4a9e-8452-827caaba2b9d",
+          "id": "a11521d1-1e45-4df1-b9c8-75193ad8b696",
           "name": "04.1 Data-Driven POST /api/auth/register (EP & BVA Password 7/8/20/21)",
           "request": {
             "url": {
@@ -4955,7 +4926,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "9200cc9f-d69a-4ba5-a84a-c3211c8f699d",
+                "id": "4325e8c3-7853-4756-b990-0654c007906f",
                 "type": "text/javascript",
                 "exec": [
                   "const rawExp = pm.iterationData.get('expected_reg_status');",
@@ -4966,7 +4937,7 @@
                   "});",
                   "pm.test('Response time < 500 ms', () => pm.expect(pm.response.responseTime).to.be.below(500));"
                 ],
-                "_lastExecutionId": "d0e043ca-e176-4d90-aaf9-667eeb857460"
+                "_lastExecutionId": "285c13e4-412c-4137-97b2-0bed3dd52346"
               }
             }
           ]
@@ -5011,7 +4982,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "68e97429-9d64-43ff-b0d6-3ea85d0b94ad",
+              "value": "070ce067-402f-4b47-88c6-ef1c722aa549",
               "system": true
             },
             {
@@ -5042,7 +5013,7 @@
           }
         },
         "response": {
-          "id": "48671f26-bc5d-497e-a255-f730b7ba4c7e",
+          "id": "0930b0eb-1c81-4a2a-9fe9-92e387bdb1b9",
           "status": "Bad Request",
           "code": 400,
           "header": [
@@ -5060,7 +5031,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:23:39 GMT"
+              "value": "Wed, 02 Dec 2026 14:30:30 GMT"
             },
             {
               "key": "Connection",
@@ -5167,7 +5138,7 @@
           "responseTime": 1,
           "responseSize": 83
         },
-        "id": "50d34ea8-2b1e-4a9e-8452-827caaba2b9d",
+        "id": "a11521d1-1e45-4df1-b9c8-75193ad8b696",
         "assertions": [
           {
             "assertion": "[DDT-07-NoNumberPass] Register status code = 400",
@@ -5181,15 +5152,15 @@
       },
       {
         "cursor": {
-          "ref": "b8066577-52e6-47c2-bf45-ff153c9c2996",
+          "ref": "38440f5d-bdf0-4538-9d84-a1445e6e4c89",
           "length": 2,
           "cycles": 8,
           "position": 1,
           "iteration": 6,
-          "httpRequestId": "299e4c53-7b20-4047-8aa3-8570628e8317"
+          "httpRequestId": "6341b19b-e1dc-4bb6-bccd-bd7d3e94e903"
         },
         "item": {
-          "id": "db1bbbf3-0373-4b1c-986f-cf429e7fd08f",
+          "id": "5d7884ca-a1ab-435f-b111-a570431b736b",
           "name": "04.2 Data-Driven POST /api/risk/calculate (EP & BVA Saldo/Risk/SL)",
           "request": {
             "url": {
@@ -5221,7 +5192,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "e9a851ec-065f-417f-894d-fe7ec96592f8",
+                "id": "629b5df7-6dbf-4d15-8003-0d0938fc01cc",
                 "type": "text/javascript",
                 "exec": [
                   "const rawExp = pm.iterationData.get('expected_risk_status');",
@@ -5236,7 +5207,7 @@
                   "  });",
                   "}"
                 ],
-                "_lastExecutionId": "8547333f-4668-4a24-8c4e-4ef129e6c632"
+                "_lastExecutionId": "697395f1-cfcf-4370-a88d-fca59d076dfb"
               }
             }
           ]
@@ -5281,7 +5252,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "378347e5-e4df-4404-b832-aaede5e8a5df",
+              "value": "d1db0c3d-6fa0-4b27-b575-cbc492700ae7",
               "system": true
             },
             {
@@ -5312,7 +5283,7 @@
           }
         },
         "response": {
-          "id": "311255a7-9030-42a4-ba77-40540c022724",
+          "id": "0e04285f-e84b-4c33-9283-8c2bf01517f6",
           "status": "Bad Request",
           "code": 400,
           "header": [
@@ -5330,7 +5301,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:23:39 GMT"
+              "value": "Wed, 02 Dec 2026 14:30:30 GMT"
             },
             {
               "key": "Connection",
@@ -5433,7 +5404,7 @@
           "responseTime": 1,
           "responseSize": 79
         },
-        "id": "db1bbbf3-0373-4b1c-986f-cf429e7fd08f",
+        "id": "5d7884ca-a1ab-435f-b111-a570431b736b",
         "assertions": [
           {
             "assertion": "[DDT-07-NoNumberPass] Risk Calculator status code = 400",
@@ -5443,16 +5414,16 @@
       },
       {
         "cursor": {
-          "ref": "a755ab58-dc0f-46a1-8b25-cdf43f531de4",
+          "ref": "a1ae0bf3-7e37-4ec0-91ff-71c070a946af",
           "length": 2,
           "cycles": 8,
           "position": 0,
           "iteration": 7,
           "cr": true,
-          "httpRequestId": "1330fedb-6e27-4e3b-9866-c6881afcf63c"
+          "httpRequestId": "9a0bd56d-9e25-41fb-a7a5-b5f7f3c4c454"
         },
         "item": {
-          "id": "50d34ea8-2b1e-4a9e-8452-827caaba2b9d",
+          "id": "a11521d1-1e45-4df1-b9c8-75193ad8b696",
           "name": "04.1 Data-Driven POST /api/auth/register (EP & BVA Password 7/8/20/21)",
           "request": {
             "url": {
@@ -5484,7 +5455,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "9200cc9f-d69a-4ba5-a84a-c3211c8f699d",
+                "id": "4325e8c3-7853-4756-b990-0654c007906f",
                 "type": "text/javascript",
                 "exec": [
                   "const rawExp = pm.iterationData.get('expected_reg_status');",
@@ -5495,7 +5466,7 @@
                   "});",
                   "pm.test('Response time < 500 ms', () => pm.expect(pm.response.responseTime).to.be.below(500));"
                 ],
-                "_lastExecutionId": "d0e043ca-e176-4d90-aaf9-667eeb857460"
+                "_lastExecutionId": "285c13e4-412c-4137-97b2-0bed3dd52346"
               }
             }
           ]
@@ -5540,7 +5511,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "d53058de-c825-47b0-9e20-4c933b3e50c2",
+              "value": "76666976-8245-404e-b9f7-401207ece071",
               "system": true
             },
             {
@@ -5571,7 +5542,7 @@
           }
         },
         "response": {
-          "id": "c01332af-c358-4939-914c-3f84bef92619",
+          "id": "1b22be9f-cd2c-473f-b100-e60e152c1831",
           "status": "Conflict",
           "code": 409,
           "header": [
@@ -5589,7 +5560,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:23:39 GMT"
+              "value": "Wed, 02 Dec 2026 14:30:30 GMT"
             },
             {
               "key": "Connection",
@@ -5671,10 +5642,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 2,
+          "responseTime": 1,
           "responseSize": 61
         },
-        "id": "50d34ea8-2b1e-4a9e-8452-827caaba2b9d",
+        "id": "a11521d1-1e45-4df1-b9c8-75193ad8b696",
         "assertions": [
           {
             "assertion": "[DDT-08-DupEmail] Register status code = 409",
@@ -5688,15 +5659,15 @@
       },
       {
         "cursor": {
-          "ref": "342de324-c9b3-4de3-90db-d951df9a4802",
+          "ref": "7df045bf-2d6f-4f8b-a95c-d3fdb954df5b",
           "length": 2,
           "cycles": 8,
           "position": 1,
           "iteration": 7,
-          "httpRequestId": "0b853e75-89f6-414a-a6a1-81a8a8b8b466"
+          "httpRequestId": "c4a63fe8-baad-4307-b18f-585a686fbc2f"
         },
         "item": {
-          "id": "db1bbbf3-0373-4b1c-986f-cf429e7fd08f",
+          "id": "5d7884ca-a1ab-435f-b111-a570431b736b",
           "name": "04.2 Data-Driven POST /api/risk/calculate (EP & BVA Saldo/Risk/SL)",
           "request": {
             "url": {
@@ -5728,7 +5699,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "e9a851ec-065f-417f-894d-fe7ec96592f8",
+                "id": "629b5df7-6dbf-4d15-8003-0d0938fc01cc",
                 "type": "text/javascript",
                 "exec": [
                   "const rawExp = pm.iterationData.get('expected_risk_status');",
@@ -5743,7 +5714,7 @@
                   "  });",
                   "}"
                 ],
-                "_lastExecutionId": "8547333f-4668-4a24-8c4e-4ef129e6c632"
+                "_lastExecutionId": "697395f1-cfcf-4370-a88d-fca59d076dfb"
               }
             }
           ]
@@ -5788,7 +5759,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "41a3f491-9d08-48a6-82e7-f73a4118972c",
+              "value": "fd11fe38-0a7d-40d0-9a24-ffd709336df0",
               "system": true
             },
             {
@@ -5819,7 +5790,7 @@
           }
         },
         "response": {
-          "id": "e3997c83-2480-4a36-a438-4c738ef3d971",
+          "id": "7ff3aa02-f12a-49d4-8cfa-0da0613c1c12",
           "status": "Bad Request",
           "code": 400,
           "header": [
@@ -5837,7 +5808,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:23:39 GMT"
+              "value": "Wed, 02 Dec 2026 14:30:30 GMT"
             },
             {
               "key": "Connection",
@@ -5940,7 +5911,7 @@
           "responseTime": 1,
           "responseSize": 79
         },
-        "id": "db1bbbf3-0373-4b1c-986f-cf429e7fd08f",
+        "id": "5d7884ca-a1ab-435f-b111-a570431b736b",
         "assertions": [
           {
             "assertion": "[DDT-08-DupEmail] Risk Calculator status code = 400",
@@ -5950,402 +5921,9 @@
       }
     ],
     "transfers": {
-      "responseTotal": 1822
+      "responseTotal": 1807
     },
-    "failures": [
-      {
-        "error": {
-          "name": "AssertionError",
-          "index": 1,
-          "test": "[DDT-04-PassBVA21] Lot Size minimal 0.01",
-          "message": "expected +0 to be at least 0.01",
-          "stack": "AssertionError: expected +0 to be at least 0.01\n   at Object.eval sandbox-script.js:2:2)",
-          "checksum": "9bb77bb17c3fa795ef2c955dad08df92",
-          "id": "c7d2c469-fbb4-41ea-8b18-902ea194262c",
-          "timestamp": 1796221419394,
-          "stacktrace": [
-            {
-              "fileName": "sandbox-script.js",
-              "lineNumber": 2,
-              "functionName": "Object.eval",
-              "typeName": "Object",
-              "methodName": "eval",
-              "columnNumber": 2,
-              "native": false
-            }
-          ]
-        },
-        "at": "assertion:1 in test-script",
-        "source": {
-          "id": "db1bbbf3-0373-4b1c-986f-cf429e7fd08f",
-          "name": "04.2 Data-Driven POST /api/risk/calculate (EP & BVA Saldo/Risk/SL)",
-          "request": {
-            "url": {
-              "path": [
-                "api",
-                "risk",
-                "calculate"
-              ],
-              "host": [
-                "{{base_url}}"
-              ],
-              "query": [],
-              "variable": []
-            },
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "method": "POST",
-            "body": {
-              "mode": "raw",
-              "raw": "{\"balance\": {{risk_balance}}, \"riskPct\": {{risk_pct}}, \"slPips\": {{risk_sl}}, \"instrument\": \"{{risk_instrument}}\"}"
-            }
-          },
-          "response": [],
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "id": "e9a851ec-065f-417f-894d-fe7ec96592f8",
-                "type": "text/javascript",
-                "exec": [
-                  "const rawExp = pm.iterationData.get('expected_risk_status');",
-                  "const expStatus = rawExp ? Number(rawExp) : 200;",
-                  "const caseId = pm.iterationData.get('case_id') || 'DEFAULT';",
-                  "pm.test('[' + caseId + '] Risk Calculator status code = ' + expStatus, () => {",
-                  "  pm.response.to.have.status(expStatus);",
-                  "});",
-                  "if (expStatus === 200) {",
-                  "  pm.test('[' + caseId + '] Lot Size minimal 0.01', () => {",
-                  "    pm.expect(Number(pm.response.json().data.lotSize)).to.be.at.least(0.01);",
-                  "  });",
-                  "}"
-                ],
-                "_lastExecutionId": "8547333f-4668-4a24-8c4e-4ef129e6c632"
-              }
-            }
-          ]
-        },
-        "parent": {
-          "id": "c0caaced-8d7e-4108-85b1-5e2372995f40",
-          "name": "04. Data-Driven EP & BVA Suite",
-          "item": [
-            {
-              "id": "50d34ea8-2b1e-4a9e-8452-827caaba2b9d",
-              "name": "04.1 Data-Driven POST /api/auth/register (EP & BVA Password 7/8/20/21)",
-              "request": {
-                "url": {
-                  "path": [
-                    "api",
-                    "auth",
-                    "register"
-                  ],
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "query": [],
-                  "variable": []
-                },
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "method": "POST",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\"fullName\": \"{{reg_name}}\", \"email\": \"{{reg_email}}\", \"password\": \"{{reg_password}}\"}"
-                }
-              },
-              "response": [],
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "id": "9200cc9f-d69a-4ba5-a84a-c3211c8f699d",
-                    "type": "text/javascript",
-                    "exec": [
-                      "const rawExp = pm.iterationData.get('expected_reg_status');",
-                      "const expStatus = rawExp ? Number(rawExp) : 201;",
-                      "const caseId = pm.iterationData.get('case_id') || 'DEFAULT';",
-                      "pm.test('[' + caseId + '] Register status code = ' + expStatus, () => {",
-                      "  pm.response.to.have.status(expStatus);",
-                      "});",
-                      "pm.test('Response time < 500 ms', () => pm.expect(pm.response.responseTime).to.be.below(500));"
-                    ],
-                    "_lastExecutionId": "d0e043ca-e176-4d90-aaf9-667eeb857460"
-                  }
-                }
-              ]
-            },
-            {
-              "id": "db1bbbf3-0373-4b1c-986f-cf429e7fd08f",
-              "name": "04.2 Data-Driven POST /api/risk/calculate (EP & BVA Saldo/Risk/SL)",
-              "request": {
-                "url": {
-                  "path": [
-                    "api",
-                    "risk",
-                    "calculate"
-                  ],
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "query": [],
-                  "variable": []
-                },
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "method": "POST",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\"balance\": {{risk_balance}}, \"riskPct\": {{risk_pct}}, \"slPips\": {{risk_sl}}, \"instrument\": \"{{risk_instrument}}\"}"
-                }
-              },
-              "response": [],
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "id": "e9a851ec-065f-417f-894d-fe7ec96592f8",
-                    "type": "text/javascript",
-                    "exec": [
-                      "const rawExp = pm.iterationData.get('expected_risk_status');",
-                      "const expStatus = rawExp ? Number(rawExp) : 200;",
-                      "const caseId = pm.iterationData.get('case_id') || 'DEFAULT';",
-                      "pm.test('[' + caseId + '] Risk Calculator status code = ' + expStatus, () => {",
-                      "  pm.response.to.have.status(expStatus);",
-                      "});",
-                      "if (expStatus === 200) {",
-                      "  pm.test('[' + caseId + '] Lot Size minimal 0.01', () => {",
-                      "    pm.expect(Number(pm.response.json().data.lotSize)).to.be.at.least(0.01);",
-                      "  });",
-                      "}"
-                    ],
-                    "_lastExecutionId": "8547333f-4668-4a24-8c4e-4ef129e6c632"
-                  }
-                }
-              ]
-            }
-          ],
-          "event": []
-        },
-        "cursor": {
-          "ref": "be049b85-d9fa-4f51-bf0e-d70ca7d8f294",
-          "length": 2,
-          "cycles": 8,
-          "position": 1,
-          "iteration": 3,
-          "httpRequestId": "674f1cc1-df90-4adf-a4fa-e70a2858988f",
-          "scriptId": "e9a851ec-065f-417f-894d-fe7ec96592f8",
-          "execution": "09d2f04b-864b-4066-8a1b-bdaa8ed20f44"
-        }
-      },
-      {
-        "error": {
-          "name": "AssertionError",
-          "index": 0,
-          "test": "[DDT-05-BadEmail] Risk Calculator status code = 400",
-          "message": "expected response to have status code 400 but got 200",
-          "stack": "AssertionError: expected response to have status code 400 but got 200\n   at Object.eval sandbox-script.js:1:2)",
-          "checksum": "3d0f2863991c72cd7ba35922f323faa3",
-          "id": "8fe2c99f-22df-4bf3-86df-df3e661ecc65",
-          "timestamp": 1796221419560,
-          "stacktrace": [
-            {
-              "fileName": "sandbox-script.js",
-              "lineNumber": 1,
-              "functionName": "Object.eval",
-              "typeName": "Object",
-              "methodName": "eval",
-              "columnNumber": 2,
-              "native": false
-            }
-          ]
-        },
-        "at": "assertion:0 in test-script",
-        "source": {
-          "id": "db1bbbf3-0373-4b1c-986f-cf429e7fd08f",
-          "name": "04.2 Data-Driven POST /api/risk/calculate (EP & BVA Saldo/Risk/SL)",
-          "request": {
-            "url": {
-              "path": [
-                "api",
-                "risk",
-                "calculate"
-              ],
-              "host": [
-                "{{base_url}}"
-              ],
-              "query": [],
-              "variable": []
-            },
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "method": "POST",
-            "body": {
-              "mode": "raw",
-              "raw": "{\"balance\": {{risk_balance}}, \"riskPct\": {{risk_pct}}, \"slPips\": {{risk_sl}}, \"instrument\": \"{{risk_instrument}}\"}"
-            }
-          },
-          "response": [],
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "id": "e9a851ec-065f-417f-894d-fe7ec96592f8",
-                "type": "text/javascript",
-                "exec": [
-                  "const rawExp = pm.iterationData.get('expected_risk_status');",
-                  "const expStatus = rawExp ? Number(rawExp) : 200;",
-                  "const caseId = pm.iterationData.get('case_id') || 'DEFAULT';",
-                  "pm.test('[' + caseId + '] Risk Calculator status code = ' + expStatus, () => {",
-                  "  pm.response.to.have.status(expStatus);",
-                  "});",
-                  "if (expStatus === 200) {",
-                  "  pm.test('[' + caseId + '] Lot Size minimal 0.01', () => {",
-                  "    pm.expect(Number(pm.response.json().data.lotSize)).to.be.at.least(0.01);",
-                  "  });",
-                  "}"
-                ],
-                "_lastExecutionId": "8547333f-4668-4a24-8c4e-4ef129e6c632"
-              }
-            }
-          ]
-        },
-        "parent": {
-          "id": "c0caaced-8d7e-4108-85b1-5e2372995f40",
-          "name": "04. Data-Driven EP & BVA Suite",
-          "item": [
-            {
-              "id": "50d34ea8-2b1e-4a9e-8452-827caaba2b9d",
-              "name": "04.1 Data-Driven POST /api/auth/register (EP & BVA Password 7/8/20/21)",
-              "request": {
-                "url": {
-                  "path": [
-                    "api",
-                    "auth",
-                    "register"
-                  ],
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "query": [],
-                  "variable": []
-                },
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "method": "POST",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\"fullName\": \"{{reg_name}}\", \"email\": \"{{reg_email}}\", \"password\": \"{{reg_password}}\"}"
-                }
-              },
-              "response": [],
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "id": "9200cc9f-d69a-4ba5-a84a-c3211c8f699d",
-                    "type": "text/javascript",
-                    "exec": [
-                      "const rawExp = pm.iterationData.get('expected_reg_status');",
-                      "const expStatus = rawExp ? Number(rawExp) : 201;",
-                      "const caseId = pm.iterationData.get('case_id') || 'DEFAULT';",
-                      "pm.test('[' + caseId + '] Register status code = ' + expStatus, () => {",
-                      "  pm.response.to.have.status(expStatus);",
-                      "});",
-                      "pm.test('Response time < 500 ms', () => pm.expect(pm.response.responseTime).to.be.below(500));"
-                    ],
-                    "_lastExecutionId": "d0e043ca-e176-4d90-aaf9-667eeb857460"
-                  }
-                }
-              ]
-            },
-            {
-              "id": "db1bbbf3-0373-4b1c-986f-cf429e7fd08f",
-              "name": "04.2 Data-Driven POST /api/risk/calculate (EP & BVA Saldo/Risk/SL)",
-              "request": {
-                "url": {
-                  "path": [
-                    "api",
-                    "risk",
-                    "calculate"
-                  ],
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "query": [],
-                  "variable": []
-                },
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "method": "POST",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\"balance\": {{risk_balance}}, \"riskPct\": {{risk_pct}}, \"slPips\": {{risk_sl}}, \"instrument\": \"{{risk_instrument}}\"}"
-                }
-              },
-              "response": [],
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "id": "e9a851ec-065f-417f-894d-fe7ec96592f8",
-                    "type": "text/javascript",
-                    "exec": [
-                      "const rawExp = pm.iterationData.get('expected_risk_status');",
-                      "const expStatus = rawExp ? Number(rawExp) : 200;",
-                      "const caseId = pm.iterationData.get('case_id') || 'DEFAULT';",
-                      "pm.test('[' + caseId + '] Risk Calculator status code = ' + expStatus, () => {",
-                      "  pm.response.to.have.status(expStatus);",
-                      "});",
-                      "if (expStatus === 200) {",
-                      "  pm.test('[' + caseId + '] Lot Size minimal 0.01', () => {",
-                      "    pm.expect(Number(pm.response.json().data.lotSize)).to.be.at.least(0.01);",
-                      "  });",
-                      "}"
-                    ],
-                    "_lastExecutionId": "8547333f-4668-4a24-8c4e-4ef129e6c632"
-                  }
-                }
-              ]
-            }
-          ],
-          "event": []
-        },
-        "cursor": {
-          "ref": "a8297f92-9cde-44e9-a37c-0e9a0d69cf66",
-          "length": 2,
-          "cycles": 8,
-          "position": 1,
-          "iteration": 4,
-          "httpRequestId": "d39f3a2a-5e1f-4b3b-ac4a-72e47f1f15f6",
-          "scriptId": "e9a851ec-065f-417f-894d-fe7ec96592f8",
-          "execution": "087755b9-cabc-47b0-8ce6-1556211bd343"
-        }
-      }
-    ],
+    "failures": [],
     "error": null
   }
 }

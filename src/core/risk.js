@@ -15,6 +15,13 @@ export function calculateRiskParams({ balance, riskPct, slPips, instrument = 'xa
     };
   }
 
+  if (risk > 100) {
+    return {
+      valid: false,
+      error: 'Persentase risiko tidak boleh melebihi 100%!'
+    };
+  }
+
   const riskAmount = bal * (risk / 100);
   let pipValue = 0.10;
   if (instrument === 'btc') {
@@ -23,7 +30,9 @@ export function calculateRiskParams({ balance, riskPct, slPips, instrument = 'xa
     pipValue = 0.10;
   }
 
-  const lotSize = (riskAmount / (sl * (pipValue * 100))).toFixed(2);
+  const rawLot = riskAmount / (sl * (pipValue * 100));
+  const clamped = rawLot < 0.01;
+  const lotSize = (clamped ? 0.01 : rawLot).toFixed(2);
   const profitPotential = (riskAmount * 2).toFixed(2);
 
   return {
@@ -33,6 +42,8 @@ export function calculateRiskParams({ balance, riskPct, slPips, instrument = 'xa
     lotSize,
     potentialProfitTP1: Number(riskAmount.toFixed(2)),
     potentialProfitTP2: Number(profitPotential),
-    warning: null
+    warning: clamped
+      ? 'Lot teoretis di bawah minimum broker (0.01); disesuaikan ke 0.01 lot minimum.'
+      : null
   };
 }

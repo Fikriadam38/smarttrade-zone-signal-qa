@@ -274,6 +274,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 const tvRes = await fetch('/api/proxy?ticker=OANDA:XAUUSD');
                 if (!tvRes.ok) throw new Error('Proxy fail');
                 const tvData = await tvRes.json();
+                if (!Array.isArray(tvData?.data) || !Array.isArray(tvData.data[0]?.d) || tvData.data[0].d.length === 0) {
+                    throw new Error('Data proxy XAUUSD kosong');
+                }
                 xauClose = parseFloat(tvData.data[0].d[0]);
             } catch(e) {
                 // Fallback aman jika dijalankan offline di laptop sebelum di-deploy
@@ -287,6 +290,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 const btcRes = await fetch('/api/proxy?ticker=BINANCE:BTCUSDT');
                 if (!btcRes.ok) throw new Error('Proxy BTC fail');
                 const btcData = await btcRes.json();
+                if (!Array.isArray(btcData?.data) || !Array.isArray(btcData.data[0]?.d) || btcData.data[0].d.length === 0) {
+                    throw new Error('Data proxy BTC kosong');
+                }
                 btcClose = parseFloat(btcData.data[0].d[0]);
             } catch(e) {
                 // Fallback ke Coinbase jika proxy gagal
@@ -420,7 +426,7 @@ document.addEventListener('DOMContentLoaded', function() {
             statusEl.style.color = '#f39c12';
             bar.className = 'fill';
             bar.style.backgroundColor = '#f39c12';
-            scoreText.innerText = `Menunggu konfirmasi harga yang fresh... (${state.cooldown * 2} detik)`;
+            scoreText.innerText = `Menunggu konfirmasi harga yang fresh... (${state.cooldown * 5} detik)`;
             tp1El.innerText = '...';
             tp2El.innerText = '...';
             slEl.innerText = '...';
@@ -429,6 +435,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 state.status = 'WAITING';
                 card.style.borderLeft = '';
                 statusEl.style.color = '';
+                saveState();
             }
             return;
         }
@@ -558,14 +565,14 @@ document.addEventListener('DOMContentLoaded', function() {
             }
 
             if (hitType) {
-                // Set cooldown selama 10 putaran (20 detik) sebelum mencari zona baru
+                // Set cooldown selama 10 putaran (50 detik pada polling 5 detik) sebelum mencari zona baru
                 state.cooldown = 10; 
                 saveState(); // Simpan state cooldown agar bertahan walau di-refresh
                 
                 if (hitType === 'SL') {
-                    alert(`[${asset.toUpperCase()}] Sinyal Terkena STOP LOSS! Bot akan mencari zona fresh baru dalam 20 detik.`);
+                    alert(`[${asset.toUpperCase()}] Sinyal Terkena STOP LOSS! Bot akan mencari zona fresh baru dalam 50 detik.`);
                 } else {
-                    alert(`[${asset.toUpperCase()}] Sinyal Terkena ${hitType} (PROFIT)! Bot akan mencari zona fresh baru dalam 20 detik.`);
+                    alert(`[${asset.toUpperCase()}] Sinyal Terkena ${hitType} (PROFIT)! Bot akan mencari zona fresh baru dalam 50 detik.`);
                 }
             }
         }
@@ -671,19 +678,26 @@ function calculateRisk() {
         alert('Semua field harus diisi dengan angka lebih dari 0!');
         return;
     }
+
+    if (riskPct > 100) {
+        alert('Persentase risiko tidak boleh melebihi 100%!');
+        return;
+    }
     
     const riskAmount = balance * (riskPct / 100);
     
-    let pipValue = 1;
+    let pipValue = 0.10;
     if (instrument === 'xau') pipValue = 0.10;
     else if (instrument === 'btc') pipValue = 0.01;
     else pipValue = 0.10;
 
-    const lotSize = (riskAmount / (slPips * (pipValue * 100))).toFixed(2);
+    const rawLot = riskAmount / (slPips * (pipValue * 100));
+    const isClamped = rawLot < 0.01;
+    const lotSize = (isClamped ? 0.01 : rawLot).toFixed(2);
     const profitPotential = (riskAmount * 2).toFixed(2);
     
     document.getElementById('res-risk').innerText = '$' + riskAmount.toFixed(2);
-    document.getElementById('res-lot').innerText = lotSize + ' lot';
+    document.getElementById('res-lot').innerText = lotSize + (isClamped ? ' lot (min. broker)' : ' lot');
     document.getElementById('res-profit').innerText = '+$' + profitPotential;
     document.getElementById('calc-result').style.display = 'block';
 }
@@ -852,7 +866,6 @@ function updateRealtimeNewsProbabilities(livePrice, pivot, res1, res2, sup1, sup
 
     // Perbarui Kotak Eksekusi MT5
     updateMT5ExecutionBoxes(livePrice, pivot, res1, res2, sup1, sup2);
-    if (!livePrice || livePrice <= 0) return;
 
     // 1. Hitung Pergeseran Dinamis Teknikal Nyata (Real Technical Drift)
     // Mengukur secara proporsional posisi live price terhadap Pivot Point & S/R
@@ -1162,12 +1175,6 @@ async function autoSyncLiveEconomicCalendar() {
         console.log("Calendar sync error:", e);
     }
 }
-
-document.addEventListener('DOMContentLoaded', () => {
-    setInterval(runNewsCountdownClock, 1000);
-    runNewsCountdownClock();
-    setTimeout(initEmbeddedNewsTimeline, 1500);
-});
 
 // Panggil sync otomatis kalender Forex Factory saat aplikasi dibuka dan ulangi tiap 10 menit
 document.addEventListener('DOMContentLoaded', () => {
