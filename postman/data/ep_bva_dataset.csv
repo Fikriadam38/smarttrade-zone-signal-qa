@@ -1,0 +1,9 @@
+case_id,reg_name,reg_email,reg_password,expected_reg_status,risk_balance,risk_pct,risk_sl,risk_instrument,expected_risk_status
+DDT-01-ValidMin8,Budi Santoso,ddt01@smarttrade.local,Abcd1234,201,1000,2,100,xau,200
+DDT-02-ValidMax20,Siti Aminah,ddt02@smarttrade.local,Abcdefghij1234567890,201,5000,1.5,50,forex,200
+DDT-03-PassBVA7,Andi Pratama,ddt03@smarttrade.local,Abc1234,400,2500,5,200,btc,200
+DDT-04-PassBVA21,Dewi Lestari,ddt04@smarttrade.local,Abcdefghij12345678901,400,10,1,100,xau,200
+DDT-05-BadEmail,Rizky Putra,tanpa-at.smarttrade.local,PassWord12,400,1000,150,100,xau,400
+DDT-06-ShortName,Ab,ddt06@smarttrade.local,PassWord12,400,0,2,100,xau,400
+DDT-07-NoNumberPass,Eka Wijaya,ddt07@smarttrade.local,OnlyLettersHere,400,-500,2,100,xau,400
+DDT-08-DupEmail,Fikri Duplicate,fikri.tester@smarttrade.local,PassWord12,409,1000,2,0,xau,400

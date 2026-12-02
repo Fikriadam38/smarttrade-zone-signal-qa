@@ -1,0 +1,10 @@
+node_modules/
+.vercel/
+.env
+.env.*
+*.log
+!reports/**/*.log
+.DS_Store
+Thumbs.db
+__pycache__/
+tmp/

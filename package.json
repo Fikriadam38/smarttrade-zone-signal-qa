@@ -1,0 +1,30 @@
+{
+  "name": "smarttrade-zone-signal",
+  "version": "2.1.0",
+  "description": "SmartTrade Zone Signal - AI Decision Support System & Integrated QA Test Suite",
+  "type": "module",
+  "scripts": {
+    "start": "node server/staging-server.js",
+    "test": "vitest run",
+    "test:unit": "vitest run --reporter=verbose --reporter=json --outputFile=reports/unit/vitest-results.json",
+    "test:coverage": "vitest run --coverage",
+    "test:api": "node scripts/run-newman-ci.js",
+    "test:ci": "node scripts/run-ci-suite.js"
+  },
+  "keywords": [
+    "smart-money-concepts",
+    "xauusd",
+    "trading-signal",
+    "software-testing",
+    "qa-automation"
+  ],
+  "author": "Fikri Adam",
+  "license": "ISC",
+  "devDependencies": {
+    "@vitest/coverage-v8": "^3.2.4",
+    "ajv": "^8.17.1",
+    "newman": "^6.2.1",
+    "newman-reporter-htmlextra": "^1.23.1",
+    "vitest": "^3.2.4"
+  }
+}

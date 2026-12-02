@@ -1,0 +1,131 @@
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import healthHandler from '../api/health.js';
+import registerHandler from '../api/auth/register.js';
+import loginHandler from '../api/auth/login.js';
+import profileHandler from '../api/auth/profile.js';
+import signalHandler from '../api/signal.js';
+import smcAnalyzeHandler from '../api/smc/analyze.js';
+import riskCalculateHandler from '../api/risk/calculate.js';
+import marketPivotHandler from '../api/market/pivot.js';
+import calendarHandler from '../api/calendar.js';
+import proxyHandler from '../api/proxy.js';
+import assetlinksHandler from '../api/assetlinks.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT_DIR = path.resolve(__dirname, '..');
+
+const API_ROUTES = {
+  '/api/health': healthHandler,
+  '/api/auth/register': registerHandler,
+  '/api/auth/login': loginHandler,
+  '/api/auth/profile': profileHandler,
+  '/api/signal': signalHandler,
+  '/api/smc/analyze': smcAnalyzeHandler,
+  '/api/risk/calculate': riskCalculateHandler,
+  '/api/market/pivot': marketPivotHandler,
+  '/api/calendar': calendarHandler,
+  '/api/proxy': proxyHandler,
+  '/.well-known/assetlinks.json': assetlinksHandler
+};
+
+const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.png': 'image/png',
+  '.svg': 'image/svg+xml'
+};
+
+function readJsonBody(req) {
+  return new Promise((resolve) => {
+    const chunks = [];
+    req.on('data', (c) => chunks.push(c));
+    req.on('end', () => {
+      const raw = Buffer.concat(chunks).toString('utf8').trim();
+      if (!raw) return resolve({});
+      try {
+        resolve(JSON.parse(raw));
+      } catch {
+        resolve({ __invalidJson: true });
+      }
+    });
+    req.on('error', () => resolve({}));
+  });
+}
+
+function enhanceResponse(res) {
+  res.status = (code) => {
+    res.statusCode = code;
+    return res;
+  };
+  res.json = (obj) => {
+    if (!res.headersSent) {
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    }
+    res.end(JSON.stringify(obj));
+    return res;
+  };
+  return res;
+}
+
+export function createStagingServer() {
+  return http.createServer(async (req, res) => {
+    const url = new URL(req.url || '/', 'http://localhost');
+    const pathname = url.pathname;
+    const enhancedRes = enhanceResponse(res);
+
+    if (API_ROUTES[pathname]) {
+      req.query = Object.fromEntries(url.searchParams.entries());
+      if (['POST', 'PUT', 'PATCH'].includes(req.method)) {
+        req.body = await readJsonBody(req);
+        if (req.body && req.body.__invalidJson) {
+          return enhancedRes.status(400).json({ status: 'error', error: 'Payload JSON tidak valid.' });
+        }
+      } else {
+        req.body = {};
+      }
+      try {
+        await API_ROUTES[pathname](req, enhancedRes);
+      } catch (err) {
+        if (!enhancedRes.writableEnded) {
+          enhancedRes.status(500).json({ status: 'error', error: err.message });
+        }
+      }
+      return;
+    }
+
+    if (pathname.startsWith('/api/')) {
+      return enhancedRes.status(404).json({ status: 'error', error: `Endpoint ${pathname} tidak ditemukan.` });
+    }
+
+    // Serve static files cleanly for browser UI & E2E testing
+    const relPath = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
+    const safePath = path.normalize(path.join(ROOT_DIR, relPath));
+    if (!safePath.startsWith(ROOT_DIR) || !fs.existsSync(safePath) || fs.statSync(safePath).isDirectory()) {
+      res.statusCode = 404;
+      res.end('Not Found');
+      return;
+    }
+    const ext = path.extname(safePath);
+    res.setHeader('Content-Type', MIME_TYPES[ext] || 'application/octet-stream');
+    fs.createReadStream(safePath).pipe(res);
+  });
+}
+
+// Jalankan server bila dipanggil langsung via CLI
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(__filename)) {
+  const port = Number(process.env.PORT || 3100);
+  if (!process.env.STAGING_OFFLINE_MOCK) {
+    process.env.STAGING_OFFLINE_MOCK = '1';
+  }
+  const server = createStagingServer();
+  server.listen(port, '127.0.0.1', () => {
+    console.log(`SmartTrade Staging Server running at http://127.0.0.1:${port}`);
+  });
+}

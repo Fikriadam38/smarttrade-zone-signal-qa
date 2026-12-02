@@ -1,0 +1,70 @@
+name: SmartTrade Zone Signal CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  unit-and-coverage:
+    name: Unit Tests & White-Box Coverage (Vitest)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run unit tests and generate JSON summary
+        run: npm run test:unit
+
+      - name: Run V8 statement and branch coverage check (>= 70%)
+        run: npm run test:coverage
+
+      - name: Upload Unit & Coverage artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitest-coverage-report
+          path: |
+            reports/unit/
+            reports/coverage/
+
+  api-newman-integration:
+    name: Automated API & Data-Driven Testing (Newman)
+    runs-on: ubuntu-latest
+    needs: unit-and-coverage
+    env:
+      STAGING_OFFLINE_MOCK: '1'
+      PORT: '3100'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Newman functional & data-driven suite against staging server
+        run: npm run test:api
+
+      - name: Upload Newman HTML & JSON reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-api-reports
+          path: reports/api/

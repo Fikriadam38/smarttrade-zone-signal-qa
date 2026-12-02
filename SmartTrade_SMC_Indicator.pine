@@ -1,0 +1,122 @@
+//@version=5
+indicator("SmartTrade Zone - Smart Money Concepts (SMC) & Order Block", "SmartTrade SMC", overlay=true, max_boxes_count=100, max_lines_count=100, max_labels_count=100)
+
+// ==============================================================================
+// 1. INPUT PENGATURAN USER
+// ==============================================================================
+grp_struct = "1. PENGATURAN STRUKTUR PASAR (SMC)"
+swingLength = input.int(5, "Panjang Swing (Sensitivitas)", minval=2, maxval=30, group=grp_struct, tooltip="Semakin kecil angka, semakin sensitif mendeteksi swing")
+showBOS     = input.bool(true, "Tampilkan BOS (Break of Structure)", group=grp_struct)
+showCHoCH   = input.bool(true, "Tampilkan CHoCH (Change of Character)", group=grp_struct)
+
+grp_ob = "2. ORDER BLOCK (OB)"
+showOB      = input.bool(true, "Tampilkan Order Block (Kotak Demand & Supply)", group=grp_ob)
+colorBullOB = input.color(color.new(#00E676, 75), "Warna Bullish OB (Demand/Beli)", group=grp_ob)
+colorBearOB = input.color(color.new(#FF5252, 75), "Warna Bearish OB (Supply/Jual)", group=grp_ob)
+
+grp_fvg = "3. FAIR VALUE GAP (FVG / KETIDAKSEIMBANGAN)"
+showFVG     = input.bool(true, "Tampilkan FVG (Imbalance)", group=grp_fvg)
+colorBullFVG= input.color(color.new(#00E5FF, 80), "Warna Bullish FVG", group=grp_fvg)
+colorBearFVG= input.color(color.new(#FF9100, 80), "Warna Bearish FVG", group=grp_fvg)
+
+// ==============================================================================
+// 2. DETEKSI SWING HIGH & SWING LOW (PIVOT M15)
+// ==============================================================================
+pHi = ta.pivothigh(high, swingLength, swingLength)
+pLo = ta.pivotlow(low, swingLength, swingLength)
+
+var float lastHigh = na
+var int lastHighBar = na
+var float prevHigh = na
+
+var float lastLow = na
+var int lastLowBar = na
+var float prevLow = na
+
+var int trend = 0 // 1 = Bullish, -1 = Bearish
+
+if not na(pHi)
+    prevHigh := lastHigh
+    lastHigh := pHi
+    lastHighBar := bar_index[swingLength]
+
+if not na(pLo)
+    prevLow := lastLow
+    lastLow := pLo
+    lastLowBar := bar_index[swingLength]
+
+// ==============================================================================
+// 3. LOGIKA BREAK OF STRUCTURE (BOS) & CHANGE OF CHARACTER (CHoCH)
+// ==============================================================================
+// Konfirmasi penembusan harga (Body Close)
+bullBreak = not na(lastHigh) and ta.crossover(close, lastHigh)
+bearBreak = not na(lastLow) and ta.crossunder(close, lastLow)
+
+if bullBreak
+    if trend == -1 and showCHoCH
+        // Terjadi Pembalikan dari Downtrend ke Uptrend (CHoCH Bullish)
+        line.new(lastHighBar, lastHigh, bar_index, lastHigh, color=color.green, width=2, style=line.style_solid)
+        label.new(bar_index, lastHigh, "CHoCH", color=color.green, textcolor=color.white, style=label.style_label_down, size=size.tiny)
+    else if showBOS
+        // Kelanjutan Tren Naik (BOS Bullish)
+        line.new(lastHighBar, lastHigh, bar_index, lastHigh, color=color.new(color.green, 30), width=1, style=line.style_dashed)
+        label.new(bar_index, lastHigh, "BOS", color=color.new(color.green, 30), textcolor=color.white, style=label.style_label_down, size=size.tiny)
+    trend := 1
+    lastHigh := na // Reset agar tidak terpicu berulang
+
+if bearBreak
+    if trend == 1 and showCHoCH
+        // Terjadi Pembalikan dari Uptrend ke Downtrend (CHoCH Bearish)
+        line.new(lastLowBar, lastLow, bar_index, lastLow, color=color.red, width=2, style=line.style_solid)
+        label.new(bar_index, lastLow, "CHoCH", color=color.red, textcolor=color.white, style=label.style_label_up, size=size.tiny)
+    else if showBOS
+        // Kelanjutan Tren Turun (BOS Bearish)
+        line.new(lastLowBar, lastLow, bar_index, lastLow, color=color.new(color.red, 30), width=1, style=line.style_dashed)
+        label.new(bar_index, lastLow, "BOS", color=color.new(color.red, 30), textcolor=color.white, style=label.style_label_up, size=size.tiny)
+    trend := -1
+    lastLow := na // Reset agar tidak terpicu berulang
+
+// ==============================================================================
+// 4. LOGIKA ORDER BLOCK (OB) OTOMATIS
+// ==============================================================================
+// Bullish OB: Candle Bearish terakhir sebelum lonjakan Bullish kuat
+if showOB and bullBreak
+    // Cari candle merah terakhir dalam 5 bar terakhir
+    for i = 1 to 5
+        if close[i] < open[i]
+            box.new(left=bar_index[i], top=high[i], right=bar_index + 20, bottom=low[i],
+                    border_color=color.new(color.green, 50),
+                    bgcolor=colorBullOB,
+                    text="Bullish OB (Demand)", text_size=size.tiny, text_color=color.green)
+            break
+
+// Bearish OB: Candle Bullish terakhir sebelum penurunan Bearish kuat
+if showOB and bearBreak
+    // Cari candle hijau terakhir dalam 5 bar terakhir
+    for i = 1 to 5
+        if close[i] > open[i]
+            box.new(left=bar_index[i], top=high[i], right=bar_index + 20, bottom=low[i],
+                    border_color=color.new(color.red, 50),
+                    bgcolor=colorBearOB,
+                    text="Bearish OB (Supply)", text_size=size.tiny, text_color=color.red)
+            break
+
+// ==============================================================================
+// 5. LOGIKA FAIR VALUE GAP (FVG)
+// ==============================================================================
+if showFVG
+    // Bullish FVG: Low bar sekarang lebih tinggi dari High bar 2 bar lalu
+    bullishFVG = low > high[2] and close[1] > open[1]
+    if bullishFVG
+        box.new(left=bar_index[2], top=low, right=bar_index + 10, bottom=high[2],
+                border_color=color.new(color.teal, 60),
+                bgcolor=colorBullFVG,
+                text="FVG", text_size=size.tiny, text_color=color.teal)
+
+    // Bearish FVG: High bar sekarang lebih rendah dari Low bar 2 bar lalu
+    bearishFVG = high < low[2] and close[1] < open[1]
+    if bearishFVG
+        box.new(left=bar_index[2], top=low[2], right=bar_index + 10, bottom=high,
+                border_color=color.new(color.orange, 60),
+                bgcolor=colorBearFVG,
+                text="FVG", text_size=size.tiny, text_color=color.orange)

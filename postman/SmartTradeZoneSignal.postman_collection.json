@@ -1,0 +1,701 @@
+{
+  "info": {
+    "name": "SmartTrade Zone Signal - Integrated QA API Collection",
+    "_postman_id": "a7f14b3c-8d92-4e1a-b92a-202612020001",
+    "description": "Koleksi pengujian REST API terintegrasi SmartTrade Zone Signal (3 Modul Fungsional, 11 Endpoint, Request Chaining Token, Positive/Negative, JSON Schema, & Data-Driven CSV).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01. Modul Auth & Health",
+      "item": [
+        {
+          "name": "01.1 GET /api/health - Cek Status Staging Server (Positive)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code harus 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 500 ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "const schema = { type: 'object', required: ['status', 'service', 'version', 'endpointsCount'], properties: { status: { type: 'string' }, service: { type: 'string' }, version: { type: 'string' }, endpointsCount: { type: 'number' } } };",
+                  "pm.test('Respons sesuai JSON Schema Health', () => pm.response.to.have.jsonSchema(schema));",
+                  "pm.test('Status service ok', () => pm.expect(pm.response.json().status).to.eql('ok'));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/health",
+              "host": ["{{base_url}}"],
+              "path": ["api", "health"]
+            }
+          }
+        },
+        {
+          "name": "01.2 POST /api/auth/register - Daftar User Valid (Positive)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code 201 Created', () => pm.response.to.have.status(201));",
+                  "pm.test('Response time < 500 ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "const json = pm.response.json();",
+                  "pm.test('Data user dikembalikan lengkap', () => {",
+                  "  pm.expect(json.status).to.eql('success');",
+                  "  pm.expect(json.data.id).to.be.a('number');",
+                  "  pm.expect(json.data.email).to.eql('new.trader@smarttrade.local');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fullName\": \"Trader Staging Baru\", \"email\": \"new.trader@smarttrade.local\", \"password\": \"SmartTrade2026\"}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "01.3 POST /api/auth/register - Email Duplikat (Negative 409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code 409 Conflict untuk email duplikat', () => pm.response.to.have.status(409));",
+                  "pm.test('Pesan error status error', () => pm.expect(pm.response.json().status).to.eql('error'));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fullName\": \"Fikri Adam\", \"email\": \"fikri.tester@smarttrade.local\", \"password\": \"Tester1234\"}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "01.4 POST /api/auth/login - Login & Request Chaining Token (Positive)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 500 ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "const res = pm.response.json();",
+                  "const schema = { type: 'object', required: ['status', 'token', 'tokenType', 'user'], properties: { status: { type: 'string' }, token: { type: 'string' }, tokenType: { type: 'string' }, user: { type: 'object', required: ['id', 'email', 'role'] } } };",
+                  "pm.test('Struktur Login JSON Schema valid', () => pm.response.to.have.jsonSchema(schema));",
+                  "pm.test('Token Bearer tersedia dan disimpan ke environment', () => {",
+                  "  pm.expect(res.token).to.be.a('string').and.not.be.empty;",
+                  "  pm.environment.set('token', res.token);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"{{test_email}}\", \"password\": \"{{test_password}}\"}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "01.5 POST /api/auth/login - Password Salah (Negative 401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code 401 Unauthorized', () => pm.response.to.have.status(401));",
+                  "pm.test('Respons memuat field error', () => pm.expect(pm.response.json().error).to.be.a('string'));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"{{test_email}}\", \"password\": \"WrongPass999\"}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "01.6 GET /api/auth/profile - Chained Token Profil (Positive)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code 200 OK dengan Chained Bearer Token', () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('Profil cocok dengan user login', () => {",
+                  "  pm.expect(d.email).to.eql(pm.environment.get('test_email'));",
+                  "  pm.expect(d.tier).to.eql('VIP');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{base_url}}/api/auth/profile",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "profile"]
+            }
+          }
+        },
+        {
+          "name": "01.7 GET /api/auth/profile - Tanpa Token (Negative 401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code 401 saat tanpa Authorization header', () => pm.response.to.have.status(401));",
+                  "pm.test('Status respons error', () => pm.expect(pm.response.json().status).to.eql('error'));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/auth/profile",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "profile"]
+            }
+          }
+        },
+        {
+          "name": "01.8 GET /api/auth/profile?adminOnly=true - Akses Non-Admin (Negative 403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code 403 Forbidden saat bukan admin', () => pm.response.to.have.status(403));",
+                  "pm.test('Pesan penolakan peran tampil', () => pm.expect(pm.response.json().error).to.include('403'));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{base_url}}/api/auth/profile?adminOnly=true",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "profile"],
+              "query": [{ "key": "adminOnly", "value": "true" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "02. Modul Signal, SMC & Risk Analysis",
+      "item": [
+        {
+          "name": "02.1 GET /api/signal - Sinyal Aktif MT5 XAUUSD (Positive + Defect Check BUG-01)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 500 ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "const schema = { type: 'object', required: ['status', 'symbol', 'action', 'confidence', 'entry_price', 'sl_price', 'tp1_price'], properties: { status: { type: 'string' }, symbol: { type: 'string' }, action: { type: 'string' }, confidence: { type: 'number' }, entry_price: { type: 'number' }, sl_price: { type: 'number' }, tp1_price: { type: 'number' } } };",
+                  "pm.test('Respons MT5 Signal sesuai JSON Schema', () => pm.response.to.have.jsonSchema(schema));",
+                  "pm.test('[BUG-01] Harga entry_price XAUUSD harus mencerminkan harga pasar terkini (> 3000)', () => {",
+                  "  pm.expect(pm.response.json().entry_price).to.be.above(3000);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/signal?symbol=XAUUSD",
+              "host": ["{{base_url}}"],
+              "path": ["api", "signal"],
+              "query": [{ "key": "symbol", "value": "XAUUSD" }]
+            }
+          }
+        },
+        {
+          "name": "02.2 POST /api/signal - Method Tidak Diizinkan (Negative 405 + Defect Check BUG-10)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('[BUG-10] Endpoint /api/signal harus menolak method POST dengan 405', () => pm.response.to.have.status(405));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/signal",
+              "host": ["{{base_url}}"],
+              "path": ["api", "signal"]
+            }
+          }
+        },
+        {
+          "name": "02.3 POST /api/smc/analyze - Deteksi BOS Bullish (Positive)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 500 ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "const res = pm.response.json();",
+                  "const schema = { type: 'object', required: ['status', 'data'], properties: { status: { type: 'string' }, data: { type: 'object', required: ['trend', 'pattern', 'confidence', 'signal'] } } };",
+                  "pm.test('Struktur SMC JSON Schema valid', () => pm.response.to.have.jsonSchema(schema));",
+                  "pm.test('Mendeteksi tren BULLISH & sinyal BUY 90%', () => {",
+                  "  pm.expect(res.data.trend).to.eql('BULLISH');",
+                  "  pm.expect(res.data.signal).to.eql('BUY');",
+                  "  pm.expect(res.data.confidence).to.eql(90);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"symbol\": \"XAUUSD\", \"livePrice\": 3585.0, \"candles\": [{\"open\":3500,\"high\":3502,\"low\":3498,\"close\":3501},{\"open\":3501,\"high\":3530,\"low\":3499,\"close\":3520},{\"open\":3520,\"high\":3522,\"low\":3490,\"close\":3495},{\"open\":3495,\"high\":3525,\"low\":3496,\"close\":3524},{\"open\":3524,\"high\":3560,\"low\":3512,\"close\":3555},{\"open\":3555,\"high\":3550,\"low\":3505,\"close\":3540},{\"open\":3540,\"high\":3552,\"low\":3515,\"close\":3550}]}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/smc/analyze",
+              "host": ["{{base_url}}"],
+              "path": ["api", "smc", "analyze"]
+            }
+          }
+        },
+        {
+          "name": "02.4 POST /api/smc/analyze - Kurang dari 5 Candle BVA (Negative 422)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code 422 saat jumlah candle < 5', () => pm.response.to.have.status(422));",
+                  "pm.test('Pesan minimal 5 candle tampil', () => pm.expect(pm.response.json().error).to.include('5 candle'));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"symbol\": \"XAUUSD\", \"livePrice\": 3560, \"candles\": [{\"open\":3550,\"high\":3565,\"low\":3545,\"close\":3560}]}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/smc/analyze",
+              "host": ["{{base_url}}"],
+              "path": ["api", "smc", "analyze"]
+            }
+          }
+        },
+        {
+          "name": "02.5 POST /api/risk/calculate - Hitung Lot Standar (Positive)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('Risk amount = $20 dan Lot = 0.02', () => {",
+                  "  pm.expect(d.riskAmount).to.eql(20);",
+                  "  pm.expect(d.lotSize).to.eql('0.02');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"balance\": 1000, \"riskPct\": 2, \"slPips\": 100, \"instrument\": \"xau\"}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/risk/calculate",
+              "host": ["{{base_url}}"],
+              "path": ["api", "risk", "calculate"]
+            }
+          }
+        },
+        {
+          "name": "02.6 POST /api/risk/calculate - Risiko > 100% (Negative 400 + Defect Check BUG-04)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('[BUG-04] Risiko 150% wajib ditolak dengan status 400 Bad Request', () => pm.response.to.have.status(400));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"balance\": 1000, \"riskPct\": 150, \"slPips\": 100, \"instrument\": \"xau\"}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/risk/calculate",
+              "host": ["{{base_url}}"],
+              "path": ["api", "risk", "calculate"]
+            }
+          }
+        },
+        {
+          "name": "02.7 GET /api/market/pivot - Hitung Pivot Harian (Positive)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json().data;",
+                  "pm.test('Pivot, R1, S1 dihitung valid', () => {",
+                  "  pm.expect(d.pivot).to.eql(3573.33);",
+                  "  pm.expect(d.r1).to.be.above(d.pivot);",
+                  "  pm.expect(d.s1).to.be.below(d.pivot);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/market/pivot?high=3600&low=3540&close=3580&symbol=XAUUSD",
+              "host": ["{{base_url}}"],
+              "path": ["api", "market", "pivot"],
+              "query": [
+                { "key": "high", "value": "3600" },
+                { "key": "low", "value": "3540" },
+                { "key": "close", "value": "3580" },
+                { "key": "symbol", "value": "XAUUSD" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "02.8 GET /api/market/pivot - Low > High (Negative 400 + Defect Check BUG-11)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('[BUG-11] Low lebih besar dari High wajib ditolak dengan 400', () => pm.response.to.have.status(400));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/market/pivot?high=3500&low=3600&close=3550",
+              "host": ["{{base_url}}"],
+              "path": ["api", "market", "pivot"],
+              "query": [
+                { "key": "high", "value": "3500" },
+                { "key": "low", "value": "3600" },
+                { "key": "close", "value": "3550" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03. Modul Calendar, Proxy & AssetLinks",
+      "item": [
+        {
+          "name": "03.1 GET /api/calendar - Event Kalender & GDP 4.3% (Positive)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 500 ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "const json = pm.response.json();",
+                  "pm.test('GDP Actual harus 4.3% dan direction SELL', () => {",
+                  "  pm.expect(json.events.gdp.actual).to.eql('4.3%');",
+                  "  pm.expect(json.events.gdp.direction_mt5).to.eql('SELL');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/calendar",
+              "host": ["{{base_url}}"],
+              "path": ["api", "calendar"]
+            }
+          }
+        },
+        {
+          "name": "03.2 DELETE /api/calendar - Method Invalid (Negative 405 + Defect Check BUG-10b)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('[BUG-10b] Endpoint /api/calendar harus menolak DELETE dengan 405', () => pm.response.to.have.status(405));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/calendar",
+              "host": ["{{base_url}}"],
+              "path": ["api", "calendar"]
+            }
+          }
+        },
+        {
+          "name": "03.3 GET /api/proxy?ticker=OANDA:XAUUSD - Feed Proxy Valid (Positive)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('Array data berisi ticker dan harga close valid', () => {",
+                  "  pm.expect(json.data).to.be.an('array').that.is.not.empty;",
+                  "  pm.expect(json.data[0].d[0]).to.be.a('number').above(3000);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/proxy?ticker=OANDA:XAUUSD",
+              "host": ["{{base_url}}"],
+              "path": ["api", "proxy"],
+              "query": [{ "key": "ticker", "value": "OANDA:XAUUSD" }]
+            }
+          }
+        },
+        {
+          "name": "03.4 GET /api/proxy?ticker=UNKNOWN:XYZ - Ticker Ilegal (Negative 400 + Defect Check BUG-05)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('[BUG-05] Ticker tidak terdaftar dalam whitelist wajib ditolak dengan 400', () => pm.response.to.have.status(400));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/proxy?ticker=UNKNOWN:XYZ",
+              "host": ["{{base_url}}"],
+              "path": ["api", "proxy"],
+              "query": [{ "key": "ticker", "value": "UNKNOWN:XYZ" }]
+            }
+          }
+        },
+        {
+          "name": "03.5 GET /.well-known/assetlinks.json - TWA Digital Asset Links (Positive)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
+                  "const arr = pm.response.json();",
+                  "pm.test('Memuat target android_app package smarttradezonesignal', () => {",
+                  "  pm.expect(arr).to.be.an('array').that.is.not.empty;",
+                  "  pm.expect(arr[0].target.package_name).to.eql('app.vercel.smarttradezonesignal.twa');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/.well-known/assetlinks.json",
+              "host": ["{{base_url}}"],
+              "path": [".well-known", "assetlinks.json"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "04. Data-Driven EP & BVA Suite",
+      "item": [
+        {
+          "name": "04.1 Data-Driven POST /api/auth/register (EP & BVA Password 7/8/20/21)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const rawExp = pm.iterationData.get('expected_reg_status');",
+                  "const expStatus = rawExp ? Number(rawExp) : 201;",
+                  "const caseId = pm.iterationData.get('case_id') || 'DEFAULT';",
+                  "pm.test('[' + caseId + '] Register status code = ' + expStatus, () => {",
+                  "  pm.response.to.have.status(expStatus);",
+                  "});",
+                  "pm.test('Response time < 500 ms', () => pm.expect(pm.response.responseTime).to.be.below(500));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fullName\": \"{{reg_name}}\", \"email\": \"{{reg_email}}\", \"password\": \"{{reg_password}}\"}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "04.2 Data-Driven POST /api/risk/calculate (EP & BVA Saldo/Risk/SL)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const rawExp = pm.iterationData.get('expected_risk_status');",
+                  "const expStatus = rawExp ? Number(rawExp) : 200;",
+                  "const caseId = pm.iterationData.get('case_id') || 'DEFAULT';",
+                  "pm.test('[' + caseId + '] Risk Calculator status code = ' + expStatus, () => {",
+                  "  pm.response.to.have.status(expStatus);",
+                  "});",
+                  "if (expStatus === 200) {",
+                  "  pm.test('[' + caseId + '] Lot Size minimal 0.01', () => {",
+                  "    pm.expect(Number(pm.response.json().data.lotSize)).to.be.at.least(0.01);",
+                  "  });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"balance\": {{risk_balance}}, \"riskPct\": {{risk_pct}}, \"slPips\": {{risk_sl}}, \"instrument\": \"{{risk_instrument}}\"}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/risk/calculate",
+              "host": ["{{base_url}}"],
+              "path": ["api", "risk", "calculate"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

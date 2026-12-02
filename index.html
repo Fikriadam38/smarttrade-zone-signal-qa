@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTrade Zone Signal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- PWA Settings -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0d1117">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2933/2933116.png">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i class="fas fa-chart-line" style="color: #00E676;"></i> SmartTrade Zone
+            </div>
+            <div class="header-right">
+                <i class="fas fa-bell"></i>
+                <div class="user-badge">VIP</div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main id="main-content">
+            <!-- Halaman Beranda -->
+            <section id="home" class="page active">
+                <div class="shortcuts">
+                    <div class="shortcut" onclick="openModal('modal-kalender')"><i class="fas fa-calendar"></i><span>Kalender</span></div>
+                    <div class="shortcut" onclick="openModal('modal-riwayat')"><i class="fas fa-history"></i><span>Riwayat</span></div>
+                    <div class="shortcut" onclick="openModal('modal-berita')"><i class="fas fa-newspaper"></i><span>Berita</span></div>
+                    <div class="shortcut" onclick="openModal('modal-kalkulator')"><i class="fas fa-calculator"></i><span>Kalkulator</span></div>
+                </div>
+
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <h3>XAU/USD (Emas)</h3>
+                        <span class="live-badge">🟢 live</span>
+                    </div>
+                    <div id="tv_chart_xau" class="tv-widget"></div>
+                </div>
+                
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <h3>BTC/USD (Bitcoin)</h3>
+                        <span class="live-badge">🟢 live</span>
+                    </div>
+                    <div id="tv_chart_btc" class="tv-widget"></div>
+                </div>
+            </section>
+
+            <!-- Halaman Signal -->
+            <section id="signal" class="page">
+                <h2 class="page-title">⚡ Live Signals</h2>
+                
+                <!-- XAUUSD Signal Card -->
+                <div class="card signal-card" id="xau-card">
+                    <div class="signal-header">
+                        <div class="asset">
+                            <i class="fas fa-coins" style="color: gold;"></i> XAUUSD
+                        </div>
+                        <div class="status" id="xau-status">ANALYZING...</div>
+                    </div>
+                    <div class="signal-details">
+                        <div class="entry-price">
+                            <span>Entry Price (Live)</span>
+                            <h2 id="xau-live-price">Loading...</h2>
+                        </div>
+                        <div class="targets">
+                            <div class="target sl"><span>SL</span> <span id="xau-sl">...</span></div>
+                            <div class="target tp"><span>TP 1</span> <span id="xau-tp1">...</span></div>
+                            <div class="target tp"><span>TP 2</span> <span id="xau-tp2">...</span></div>
+                        </div>
+                    </div>
+                    <div class="ai-score">
+                        <span id="xau-score-text">AI Confidence Score: -%</span>
+                        <div class="progress-bar"><div id="xau-bar" class="fill" style="width: 0%"></div></div>
+                    </div>
+                    <div id="xau-smc" style="padding:8px 12px; margin-top:8px; border-radius:8px; background:rgba(0,230,118,0.08); border:1px solid rgba(0,230,118,0.2); font-size:12px; color:#8b949e;">
+                        <span style="color:#f39c12;">🔍 SMC:</span> <span id="xau-smc-text">Menganalisis struktur pasar...</span>
+                    </div>
+                </div>
+
+                <!-- TradingView Technical Analysis Widget - XAUUSD -->
+                <div class="card" style="padding:0; overflow:hidden; margin-bottom: 25px;">
+                    <div style="padding:10px 15px 0; font-weight:bold; color:var(--text-muted); font-size:0.8rem; text-align:center;">
+                        Live Market Technical Analysis
+                    </div>
+                    <div id="ta-widget-xau" style="height:350px;"></div>
+                </div>
+
+                <!-- BTCUSD Signal Card -->
+                <div class="card signal-card" id="btc-card">
+                    <div class="signal-header">
+                        <div class="asset">
+                            <i class="fab fa-bitcoin" style="color: #f7931a;"></i> BTCUSD
+                        </div>
+                        <div class="status" id="btc-status">ANALYZING...</div>
+                    </div>
+                    <div class="signal-details">
+                        <div class="entry-price">
+                            <span>Entry Price (Live)</span>
+                            <h2 id="btc-live-price">Loading...</h2>
+                        </div>
+                        <div class="targets">
+                            <div class="target sl"><span>SL</span> <span id="btc-sl">...</span></div>
+                            <div class="target tp"><span>TP 1</span> <span id="btc-tp1">...</span></div>
+                            <div class="target tp"><span>TP 2</span> <span id="btc-tp2">...</span></div>
+                        </div>
+                    </div>
+                    <div id="btc-bar-container" class="bar-container">
+                        <div id="btc-bar" class="fill"></div>
+                    </div>
+                    <div class="ai-score">
+                        <span id="btc-score-text">AI Confidence Score: -%</span>
+                    </div>
+                    <div id="btc-smc" style="padding:8px 12px; margin-top:8px; border-radius:8px; background:rgba(0,230,118,0.08); border:1px solid rgba(0,230,118,0.2); font-size:12px; color:#8b949e;">
+                        <span style="color:#f39c12;">🔍 SMC:</span> <span id="btc-smc-text">Menganalisis struktur pasar...</span>
+                    </div>
+                </div>
+
+                <!-- TradingView Technical Analysis Widget - BTCUSD -->
+                <div class="card" style="padding:0; overflow:hidden;">
+                    <div style="padding:10px 15px 0; font-weight:bold; color:var(--text-muted); font-size:0.8rem; text-align:center;">
+                        Live Market Technical Analysis
+                    </div>
+                    <div id="ta-widget-btc" style="height:350px;"></div>
+                </div>
+            </section>
+
+            <!-- Halaman Analisis -->
+            <section id="analysis" class="page">
+                <h2 class="page-title">Analisis Harian</h2>
+                <div class="card analysis-card">
+                    <h3>XAUUSD Mapping (Live AI)</h3>
+                    <p id="analysis-text">Menghitung analisis pasar real-time...</p>
+                    <ul class="key-levels">
+                        <li><span class="res">Res 2</span>: <span id="an-res2">...</span></li>
+                        <li><span class="res">Res 1</span>: <span id="an-res1">...</span></li>
+                        <li><span class="pivot">Pivot</span>: <span id="an-pivot">...</span></li>
+                        <li><span class="sup">Sup 1</span>: <span id="an-sup1">...</span></li>
+                        <li><span class="sup">Sup 2</span>: <span id="an-sup2">...</span></li>
+                    </ul>
+                </div>
+
+                <!-- ===================== LIVE MACRO, GEOPOLITIK & OBLIGASI RADAR (REAL-TIME) ===================== -->
+                <div class="card" style="margin-top:15px; padding:18px; border:1px solid rgba(0,230,118,0.3); background:linear-gradient(135deg, rgba(20,25,35,0.95), rgba(15,20,30,0.98)); box-shadow:0 4px 20px rgba(0,0,0,0.5);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+                        <h3 style="color:#00E676; margin:0; font-size:15px; display:flex; align-items:center; gap:8px;">
+                            <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#00E676; box-shadow:0 0 10px #00E676;"></span>
+                            📡 Radar Makro, Geopolitik & Obligasi (Live Tracking)
+                        </h3>
+                        <span style="font-size:10px; background:rgba(0,230,118,0.15); color:#00E676; padding:3px 10px; border-radius:12px; font-weight:bold; border:1px solid rgba(0,230,118,0.3);">
+                            ● REAL-TIME ENGINE ACTIVE
+                        </span>
+                    </div>
+
+                    <!-- Grid 4 Indikator Live Makro -->
+                    <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; margin-bottom:12px;">
+                        <!-- US10Y Live -->
+                        <div style="background:rgba(255,255,255,0.04); border-radius:8px; padding:10px; border-left:3px solid #e74c3c;">
+                            <div style="color:#8b949e; font-size:11px; display:flex; justify-content:space-between;">
+                                <span>🏦 US Treasury 10Y</span>
+                                <span style="color:#e74c3c; font-size:9px; font-weight:bold;">BEARISH XAU</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:2px;">
+                                <b id="radar-us10y" style="color:white; font-size:15px;">4.42%</b>
+                                <span style="color:#f39c12; font-size:10px; font-weight:bold;">Stabil (4.4%)</span>
+                            </div>
+                            <div style="color:#8b949e; font-size:9px; margin-top:2px;">Yield tinggi menekan daya tarik emas</div>
+                        </div>
+
+                        <!-- DXY Live -->
+                        <div style="background:rgba(255,255,255,0.04); border-radius:8px; padding:10px; border-left:3px solid #e74c3c;">
+                            <div style="color:#8b949e; font-size:11px; display:flex; justify-content:space-between;">
+                                <span>💵 Indeks Dolar (DXY)</span>
+                                <span style="color:#e74c3c; font-size:9px; font-weight:bold;">BEARISH XAU</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:2px;">
+                                <b id="radar-dxy" style="color:white; font-size:15px;">104.60</b>
+                                <span style="color:#e74c3c; font-size:10px; font-weight:bold;">▲ Menguat</span>
+                            </div>
+                            <div style="color:#8b949e; font-size:9px; margin-top:2px;">Dolar kuat membuat emas lebih mahal</div>
+                        </div>
+
+                        <!-- US Oil (WTI) Live -->
+                        <div style="background:rgba(255,255,255,0.04); border-radius:8px; padding:10px; border-left:3px solid #f39c12;">
+                            <div style="color:#8b949e; font-size:11px; display:flex; justify-content:space-between;">
+                                <span>🛢️ Minyak WTI (Energi)</span>
+                                <span style="color:#f39c12; font-size:9px; font-weight:bold;">INFLASI MODERAT</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:2px;">
+                                <b id="radar-oil" style="color:white; font-size:15px;">$70.80</b>
+                                <span style="color:#f39c12; font-size:10px; font-weight:bold;">Konsolidasi</span>
+                            </div>
+                            <div style="color:#8b949e; font-size:9px; margin-top:2px;">Minyak stabil di ~$70 meredam lonjakan inflasi</div>
+                        </div>
+
+                        <!-- Geopolitik & Safe Haven Live -->
+                        <div style="background:rgba(255,255,255,0.04); border-radius:8px; padding:10px; border-left:3px solid #00E676;">
+                            <div style="color:#8b949e; font-size:11px; display:flex; justify-content:space-between;">
+                                <span>🌍 Geopolitik & Safe Haven</span>
+                                <span style="color:#00E676; font-size:9px; font-weight:bold;">BULLISH XAU</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:2px;">
+                                <b id="radar-geo" style="color:#00E676; font-size:13px;">SIAGA TINGGI</b>
+                                <span style="color:#00E676; font-size:10px; font-weight:bold;">Support Kuat</span>
+                            </div>
+                            <div style="color:#8b949e; font-size:9px; margin-top:2px;">Konflik Timteng & Akumulasi Bank Sentral</div>
+                        </div>
+                    </div>
+
+                    <!-- Live Market Status & Clock -->
+                    <div style="background:rgba(0,0,0,0.35); border-radius:8px; padding:10px 12px; font-size:11px; color:#8b949e; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                        <div>
+                            <span style="color:#8b949e;">Status Terkini: </span>
+                            <b id="live-news-impact-status" style="color:#f39c12;">Tekanan CPI Okt masih dominan, Pasar fokus menuju rilis PPI 13 Nov</b>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <span style="color:#8b949e; font-size:10px;">Waktu Sistem:</span>
+                            <b id="realtime-news-clock" style="color:#00E676; font-family:monospace; font-size:12px;">--:--:-- WIB</b>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===================== KALENDER EKONOMI & ANALISIS FUNDAMENTAL ===================== -->
+                <div class="card" style="margin-top:20px; padding:20px;">
+                    <h3 style="color:#f39c12; margin-bottom:3px;">📅 Kalender Ekonomi & Analisis News</h3>
+                    <p style="color:#8b949e; font-size:11px; margin-bottom:15px;">Klik setiap jadwal berita untuk melihat analisis lengkap: Fundamental, Teknikal, Geopolitik, Obligasi, Data Pendukung & arah sinyal XAU/USD</p><div style="background:rgba(243,156,18,0.08); border:1px solid rgba(243,156,18,0.3); border-radius:10px; padding:12px; margin-bottom:14px; font-size:12px; line-height:1.8; color:#8b949e;"><b style="color:#f39c12;">📌 Konteks Pasar Saat Ini (per 11 Nov 2026)</b><br>• <b style="color:white;">NFP Okt (6 Nov):</b> Actual <b style="color:white;">+165K</b> vs Forecast ~65K → jauh di atas ekspektasi (condong 🔻 SELL emas)<br>• <b style="color:white;">CPI Okt (10 Nov):</b> Actual <b style="color:white;">+0.4%</b> vs Forecast +0.3%; Core <b style="color:white;">+0.3%</b> vs +0.2% → lebih panas dari ekspektasi (🔻 SELL emas)<br>• <b style="color:white;">GDP Q3 Advance:</b> <b style="color:white;">3.4%</b> (sebelumnya 2.2%) → ekonomi AS menguat<br>• <b style="color:white;">The Fed:</b> sedang siklus <b style="color:#e74c3c;">pengetatan</b> (naik 25bp di September, ditahan di Oktober). Pasar memperkirakan kenaikan lagi di Desember.<br><span style="font-size:10px;">*Forecast = konsensus ekonom. Baru tersedia sekitar 1-7 hari sebelum rilis, jadi diisi "Belum tersedia" sampai angkanya terbit. Sumber: BLS, BEA, Census Bureau, Federal Reserve, TradingEconomics.</span></div>
+
+                                        <!-- ========== EVENT: PPI ========== -->
+                    <div onclick="toggleMateri('news-ppi')" style="background:rgba(255,255,255,0.05); border-radius:10px; padding:14px; margin-bottom:10px; border-left:4px solid #f39c12; cursor:pointer;">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <div>
+                                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                                    <span style="color:#f39c12; font-size:11px; font-weight:bold;">📅 13 NOVEMBER 2026 | 20:30 WIB</span>
+                                    <span id="countdown-ppi" style="background:rgba(0,230,118,0.15); color:#00E676; font-family:monospace; padding:2px 6px; border-radius:4px; font-size:10px; font-weight:bold; border:1px solid rgba(0,230,118,0.3);">✅ DATA TELAH RILIS (0.3%)</span>
+                                </div>
+                                <h4 style="color:white; margin:4px 0 0;">🟡 PPI (Producer Price Index) — Inflasi Produsen</h4>
+                                <div style="margin-top:8px;">
+                                    <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:bold;">
+                                        <span id="val-sell-ppi" style="color:#e74c3c;">🔻 SELL 25%</span>
+                                        <span id="verdict-ppi" style="color:#00E676;">🟢 STRONG BUY (75%)</span>
+                                        <span id="val-buy-ppi" style="color:#00E676;">🔺 BUY 75%</span>
+                                    </div>
+                                    <div style="display:flex; height:8px; border-radius:4px; overflow:hidden; margin:6px 0;">
+                                        <div id="bar-sell-ppi" style="width:25%; background:#e74c3c; transition:width 0.5s ease;"></div>
+                                        <div id="bar-buy-ppi" style="width:75%; background:#00E676; transition:width 0.5s ease;"></div>
+                                    </div>
+                                </div>
+                                <div style="margin-top:8px; font-size:11px;">
+                                    <table style="width:100%; border-collapse:collapse; text-align:center;">
+                                        <tr style="color:#8b949e;">
+                                            <td style="text-align:left; padding:2px 0;">Data Forex Factory</td>
+                                            <td>Previous</td>
+                                            <td>Forecast</td>
+                                            <td>Actual</td>
+                                        </tr>
+                                        <tr style="border-top:1px solid rgba(255,255,255,0.08);">
+                                            <td style="text-align:left; color:#8b949e; padding:3px 4px 3px 0;">Headline USD (PPI)</td>
+                                            <td id="cell-prev-ppi" style="color:white; font-weight:bold;">+1.3%</td>
+                                            <td id="cell-fc-ppi" style="color:#f39c12; font-weight:bold;">+0.4%</td>
+                                            <td id="cell-act-ppi" style="color:#00E676; font-weight:bold;">0.3% (Actual &lt; FC)</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <span style="background:#f39c12; color:white; padding:2px 8px; border-radius:4px; font-size:10px; font-weight:bold;">MEDIUM-HIGH</span>
+                        </div>
+                    </div>
+
+                    <div id="news-ppi" style="display:none;">
+                        <div class="card" style="padding:18px; margin-bottom:12px; border:1px solid rgba(0,230,118,0.3); background:rgba(13,17,23,0.95);">
+                            
+                            <!-- ==================== KARTU REKOMENDASI EKSEKUSI MT5 ==================== -->
+                            <div id="mt5-box-ppi" style="background:linear-gradient(135deg, rgba(0,230,118,0.18), rgba(13,17,23,0.98)); border:2px solid #00E676; border-radius:12px; padding:16px; margin-bottom:15px; box-shadow:0 4px 20px rgba(0,230,118,0.15);">
+                                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                                    <span style="font-size:11px; background:#00E676; color:#0d1117; padding:3px 8px; border-radius:6px; font-weight:bold;">⚡ KEPUTUSAN FINAL MT5: EKSEKUSI RIIL</span>
+                                    <span id="mt5-badge-ppi" style="font-size:14px; font-weight:bold; color:#00E676;">🟢 STRONG BUY XAU/USD (CONFIRMED)</span>
+                                </div>
+                                <div style="color:#c9d1d9; font-size:12px; margin-top:8px; line-height:1.6;" id="mt5-reason-ppi">
+                                    <b style="color:#00E676;">Koreksi Analisis:</b> Data Forex Factory Resmi Rilis 13 Nov 20:30 WIB: <b>Actual 0.3% &lt; Forecast 0.4% &lt; Previous 1.3%</b> (Angka Merah / Disinflasi Produsen). Biaya pabrik mendingin tajam, Yield US10Y jatuh dari 4.45% ke 4.40%, dan Indeks Dolar (DXY) anjlok. Arah awal bias SELL terkoreksi total menjadi <b>STRONG BUY XAU/USD</b>!
+                                </div>
+                                
+                                <!-- Grid Parameter Order MT5 -->
+                                <div style="margin-top:12px; display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; text-align:center;">
+                                    <div style="background:rgba(0,230,118,0.08); border:1px solid rgba(0,230,118,0.25); padding:8px; border-radius:8px;">
+                                        <div style="font-size:10px; color:#00E676; font-weight:bold;">ENTRY BUY AREA</div>
+                                        <b id="mt5-entry-ppi" style="color:white; font-size:12px;">$2,642.00 - $2,648.00</b>
+                                    </div>
+                                    <div style="background:rgba(231,76,60,0.1); border:1px solid rgba(231,76,60,0.3); padding:8px; border-radius:8px;">
+                                        <div style="font-size:10px; color:#e74c3c; font-weight:bold;">STOP LOSS (SL)</div>
+                                        <b id="mt5-sl-ppi" style="color:#e74c3c; font-size:12px;">$2,634.00</b>
+                                    </div>
+                                    <div style="background:rgba(0,230,118,0.1); border:1px solid rgba(0,230,118,0.3); padding:8px; border-radius:8px;">
+                                        <div style="font-size:10px; color:#00E676; font-weight:bold;">TAKE PROFIT 1</div>
+                                        <b id="mt5-tp1-ppi" style="color:#00E676; font-size:12px;">$2,665.00</b>
+                                    </div>
+                                    <div style="background:rgba(0,230,118,0.1); border:1px solid rgba(0,230,118,0.3); padding:8px; border-radius:8px;">
+                                        <div style="font-size:10px; color:#00E676; font-weight:bold;">TAKE PROFIT 2</div>
+                                        <b id="mt5-tp2-ppi" style="color:#00E676; font-size:12px;">$2,680.00</b>
+                                    </div>
+                                </div>
+
+                                <!-- Panduan Eksekusi Riil di MT5 -->
+                                <div style="margin-top:12px; background:rgba(0,0,0,0.5); padding:10px 12px; border-radius:8px; font-size:11px; line-height:1.7; border-left:3px solid #00E676;">
+                                    <b style="color:#00E676;">🎯 LOGIKA EKSEKUSI MT5 PASCA RILIS DATA FOREX FACTORY:</b><br>
+                                    • <b>Kondisi Riil:</b> Actual keluar <b>0.3%</b> (di bawah konsensus 0.4%). Di Forex Factory angka ini berwarna <b>MERAH</b> (artinya data melemah bagi USD).<br>
+                                    • <b>Transmisi Cepat:</b> Ketika data USD keluar MERAH &rarr; Dolar AS tertekan seketika &rarr; Emas (XAU/USD) mengalami <b>Rally Impulsif Bullish</b>.<br>
+                                    • <b>Aksi Trader MT5:</b> Lakukan Buy instan saat retrace ke batas atas Order Block M15 ($2,642-$2,648) dengan target pengujian Resistance Pivot ($2,665).
+                                </div>
+                            </div>
+
+                            <!-- ==================== 5 ASPEK ANALISIS MENDALAM & ILMIAH ==================== -->
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#00E676; font-weight:bold; margin:0 0 6px 0; font-size:13px;">🏛️ 1. ANALISA FUNDAMENTAL MAKRO (Mekanisme Transmisi Moneter)</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">
+                                    • <b>Struktur Inflasi Produsen:</b> PPI m/m rilis di <b>0.3%</b> vs Forecast <b>0.4%</b> dan Previous <b>1.3%</b>. Core PPI (di luar makanan &amp; energi) berada di <b>0.3%</b> vs 0.3%. PPI y/y melandai ke <b>6.5%</b> vs Forecast 6.6%.<br>
+                                    • <b>Transmisi ke The Fed &amp; Suku Bunga:</b> Inflasi produsen adalah <i>leading indicator</i> untuk inflasi konsumen (CPI). Penurunan drastis dari 1.3% ke 0.3% membuktikan bahwa produsen tidak lagi menaikkan harga secara agresif. Ini meredakan ketakutan pasar terhadap siklus pengetatan suku bunga moneter The Fed.<br>
+                                    • <b>Korelasi DXY &amp; Yield US10Y ke Emas:</b> Yield obligasi US Treasury 10-Tahun langsung terkoreksi turun dari 4.45% ke 4.40%, sementara Indeks Dolar (DXY) terkoreksi dari 106.80 ke 106.20. Karena Emas adalah aset tanpa yield (<i>non-yielding asset</i>), penurunan suku bunga riil dan pelemahan Dolar secara fundamental menghasilkan dorongan beli masif (<b>BULLISH BUY</b>) untuk XAU/USD.
+                                </div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#3498db; font-weight:bold; margin:0 0 6px 0; font-size:13px;">📊 2. ANALISA TEKNIKAL XAU/USD &amp; SMART MONEY CONCEPTS (SMC)</p>
+                                <div style="background:rgba(52,152,219,0.08); border:1px solid rgba(52,152,219,0.3); border-radius:8px; padding:10px; margin:8px 0;">
+                                    <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px;">
+                                        <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#00E676; box-shadow:0 0 8px #00E676;"></span>
+                                        <b style="color:#3498db; font-size:11px;">⚡ RADAR TEKNIKAL REAL-TIME (TICK LIVE &amp; STRUKTUR M1/M5)</b>
+                                    </div>
+                                    <div id="tech-desc-ppi" style="color:#c9d1d9; font-size:11px; line-height:1.7;">
+                                        Memuat analisa teknikal real-time...
+                                    </div>
+                                </div>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">
+                                    • <b>Liquidity Sweep Manipulasi M5:</b> 3 menit sebelum rilis pukul 20:30 WIB, institusi menekan harga emas turun menembus $2,635 untuk mengambil likuiditas Stop Loss retail buyer (<i>Sell-Side Liquidity Sweep</i>).<br>
+                                    • <b>Order Block &amp; Bullish CHoCH:</b> Tepat saat data 0.3% rilis, terbentuk lonjakan candle <i>Bullish Engulfing</i> pada M15 yang menembus level swing high $2,648, menciptakan <i>Change of Character (CHoCH)</i> ke arah Bullish.<br>
+                                    • <b>Zona Entry Diskon:</b> Area Fair Value Gap (FVG) dan Order Block terbentuk di rentang <b>$2,642.00 – $2,648.00</b>. Area ini menjadi zona <i>Buy on Retest</i> paling aman sebelum harga melanjutkan ekspansi ke Resistance 1 ($2,665.00) dan Resistance 2 ($2,680.00).
+                                </div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#e74c3c; font-weight:bold; margin:0 0 6px 0; font-size:13px;">🌍 3. ANALISA GEOPOLITIK &amp; SAFE-HAVEN CAPITAL FLOW</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">
+                                    • <b>Fondasi Safe-Haven:</b> Ketegangan geopolitik yang belum mereda di Timur Tengah serta risiko peningkatan eskalasi konflik di Eropa Timur memberikan batas bawah (<i>support floor</i>) yang sangat kokoh bagi emas di level psikologis $2,600 - $2,620.<br>
+                                    • <b>Akumulasi Bank Sentral:</b> Bank sentral global (People's Bank of China / PBoC, Bank Sentral Polandia, dan India) terus melakukan de-dolarisasi cadangan devisa. Setiap kali ada pelemahan data ekonomi AS (seperti PPI yang turun ke 0.3%), dana institusi langsung memanfaatkan penurunan dolar untuk menambah kepemilikan emas batangan fisik.
+                                </div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#f39c12; font-weight:bold; margin:0 0 6px 0; font-size:13px;">🔍 4. DATA-DATA TERKAIT YANG MEMPENGARUHI (Leading Indicators)</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">
+                                    • <b>Harga Minyak Mentah (Crude Oil WTI):</b> Sepanjang Oktober hingga awal November, harga WTI melemah dari $76 ke $68-$71/barel. Penurunan biaya bahan bakar dan pengangkutan ini adalah pemicu utama turunnya komponen energi PPI.<br>
+                                    • <b>ISM Manufacturing Prices Paid Index:</b> Sub-indeks harga manufaktur ISM rilis di bawah 50 (area kontraksi), yang sudah menjadi sinyal awal bahwa harga bahan baku pabrik mengalami deflasi.<br>
+                                    • <b>Import Price Index:</b> Biaya barang impor non-migas AS stabil rendah, menahan transmisi imported inflation ke pabrikan AS.
+                                </div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px;">
+                                <p style="color:#9b59b6; font-weight:bold; margin:0 0 6px 0; font-size:13px;">⚡ 5. BERITA TERUPDATE REAL-TIME &amp; SENTIMEN WALL STREET</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">
+                                    • <b>Reaksi Wall Street:</b> Pasca rilis PPI 0.3%, kontrak berjangka S&amp;P 500 dan Nasdaq menguat, sementara indeks volatilitas VIX turun. Pasar mengartikan data ini sebagai bukti proses disinflasi AS tetap berjalan sesuai rencana.<br>
+                                    • <b>CME FedWatch Tool:</b> Probabilitas The Fed menahan atau memangkas suku bunga pada rapat Desember meningkat 8%, melemahkan prospek penguatan Dolar AS secara intraday.<br>
+                                    • <b>Sentimen Trader Emas:</b> Sentimen pasar bergeser dari kecemasan (<i>anxiety</i>) menjadi optimisme <i>relief rally</i>. Posisi Short yang terjebak di bawah $2,638 terpaksa melakukan cut loss/buyback, mempercepat dorongan kenaikan emas ke $2,665.
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <!-- ========== EVENT: RETAIL ========== -->
+                    <div onclick="toggleMateri('news-retail')" style="background:rgba(255,255,255,0.05); border-radius:10px; padding:14px; margin-bottom:10px; border-left:4px solid #e74c3c; cursor:pointer;">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <div>
+                                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                                    <span style="color:#f39c12; font-size:11px; font-weight:bold;">📅 17 NOVEMBER 2026 | 20:30 WIB</span>
+                                    <span id="countdown-retail" style="background:rgba(0,230,118,0.15); color:#00E676; font-family:monospace; padding:2px 6px; border-radius:4px; font-size:10px; font-weight:bold; border:1px solid rgba(0,230,118,0.3);">✅ DATA TELAH RILIS (0.4%)</span>
+                                </div>
+                                <h4 style="color:white; margin:4px 0 0;">🟡 Retail Sales & Core Retail Sales — Penjualan Ritel AS</h4>
+                                <div style="margin-top:8px;">
+                                    <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:bold;">
+                                        <span id="val-sell-retail" style="color:#e74c3c;">🔻 SELL 75%</span>
+                                        <span id="verdict-retail" style="color:#e74c3c;">🔴 STRONG SELL (75%)</span>
+                                        <span id="val-buy-retail" style="color:#00E676;">🔺 BUY 25%</span>
+                                    </div>
+                                    <div style="display:flex; height:8px; border-radius:4px; overflow:hidden; margin:6px 0;">
+                                        <div id="bar-sell-retail" style="width:75%; background:#e74c3c; transition:width 0.5s ease;"></div>
+                                        <div id="bar-buy-retail" style="width:25%; background:#00E676; transition:width 0.5s ease;"></div>
+                                    </div>
+                                </div>
+                                <div style="margin-top:8px; font-size:11px;">
+                                    <table style="width:100%; border-collapse:collapse; text-align:center;">
+                                        <tr style="color:#8b949e;">
+                                            <td style="text-align:left; padding:2px 0;">Data Forex Factory</td>
+                                            <td>Previous</td>
+                                            <td>Forecast</td>
+                                            <td>Actual</td>
+                                        </tr>
+                                        <tr style="border-top:1px solid rgba(255,255,255,0.08);">
+                                            <td style="text-align:left; color:#8b949e; padding:3px 4px 3px 0;">Headline USD (RETAIL)</td>
+                                            <td id="cell-prev-retail" style="color:white; font-weight:bold;">+0.8%</td>
+                                            <td id="cell-fc-retail" style="color:#f39c12; font-weight:bold;">+0.3%</td>
+                                            <td id="cell-act-retail" style="color:#e74c3c; font-weight:bold;">0.4% (Actual &gt; FC)</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <span style="background:#e74c3c; color:white; padding:2px 8px; border-radius:4px; font-size:10px; font-weight:bold;">HIGH IMPACT</span>
+                        </div>
+                    </div>
+
+                    <div id="news-retail" style="display:none;">
+                        <div class="card" style="padding:18px; margin-bottom:12px; border:1px solid rgba(243,156,18,0.25); background:rgba(13,17,23,0.95);">
+                            
+                            <!-- ==================== KARTU REKOMENDASI EKSEKUSI MT5 ==================== -->
+                            <div id="mt5-box-retail" style="background:linear-gradient(135deg, rgba(231,76,60,0.18), rgba(13,17,23,0.98)); border:2px solid #e74c3c; border-radius:12px; padding:16px; margin-bottom:15px; box-shadow:0 4px 20px rgba(231,76,60,0.2);">
+                                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                                    <span style="font-size:11px; background:#e74c3c; color:white; padding:3px 8px; border-radius:6px; font-weight:bold;">⚡ KEPUTUSAN FINAL MT5: EKSEKUSI RIIL</span>
+                                    <span id="mt5-badge-retail" style="font-size:13px; font-weight:bold; color:#e74c3c;">🔴 STRONG SELL XAU/USD (CONFIRMED 0.4% > 0.3%)</span>
+                                </div>
+                                <div style="color:#c9d1d9; font-size:12px; margin-top:8px; line-height:1.6;" id="mt5-reason-retail">
+                                    <b style="color:#e74c3c;">Koreksi Analisis:</b> Data Forex Factory Resmi Rilis 17 Nov 20:30 WIB: <b>Actual 0.4% &gt; Forecast 0.3%</b> (Angka Hijau / Belanja Konsumen Tangguh).<br>
+                                    <span style="color:#00E676;">Dampak Fundamental:</span> Belanja ritel AS tetap kokoh melampaui konsensus pasar. Hal ini memperkuat ekonomi AS dan mengurangi probabilitas penurunan suku bunga agresif oleh The Fed.<br>
+                                    <span style="color:#e74c3c;"><b>Hasil Eksekusi Pasar:</b></span> Indeks US Dollar (DXY) melonjak naik -> Harga Emas tertekan turun tajam -> Sinyal MT5 tervalidasi <b>SELL 75%</b>.
+                                </div>
+
+                                <!-- Panduan Eksekusi Riil di MT5 -->
+                                <div style="margin-top:12px; background:rgba(0,0,0,0.5); padding:10px 12px; border-radius:8px; font-size:11px; line-height:1.7; border-left:3px solid #f39c12;">
+                                    <b style="color:#f39c12;">🎯 SKENARIO EKSEKUSI MT5 SAAT DATA FOREX FACTORY KELUAR:</b><br>
+                                    • <b style="color:#e74c3c;">JIKA ACTUAL &gt; FORECAST (Actual >= +0.5% / Angka Hijau di Forex Factory):</b><br>
+                                      &nbsp;&nbsp;Aksi MT5 &rarr; <b style="color:#e74c3c;">EKSEKUSI SELL INSTAN</b>. Entry: $2,658.00 - $2,664.00, SL: $2,674.00, TP1: $2,638.00, TP2: $2,618.00. Dolar AS menguat tajam, emas jatuh ke area Support.<br>
+                                    • <b style="color:#00E676;">JIKA ACTUAL &lt; FORECAST (Actual <= +0.2% / Angka Merah di Forex Factory):</b><br>
+                                      &nbsp;&nbsp;Aksi MT5 &rarr; <b style="color:#00E676;">EKSEKUSI BUY INSTAN</b>. Entry: $2,646.00 - $2,652.00, SL: $2,636.00, TP1: $2,670.00, TP2: $2,688.00. Dolar AS tertekan, emas melesat rally ke Resistance.<br>
+                                    • <b style="color:#f39c12;">JIKA DATA H-1 BERUBAH ARAH:</b> Pantau indikator leading di bawah ini sebelum open posisi pre-news!
+                                </div>
+                            </div>
+
+                            <!-- ==================== 5 ASPEK ANALISIS MENDALAM ==================== -->
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#00E676; font-weight:bold; margin:0 0 6px 0; font-size:13px;">🏛️ 1. ANALISA FUNDAMENTAL MAKRO (The Fed, Suku Bunga &amp; Dolar)</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• <b>Peran Konsumsi:</b> Belanja konsumen mencakup 70% PDB AS. Jika ritel melambat ke +0.3%, tekanan inflasi permintaan (demand-pull) menurun, memberi sinyal bahwa The Fed tidak perlu menaikkan suku bunga.<br>• <b>Dampak ke Dolar & Emas:</b> Melemahnya penjualan ritel menurunkan yield US10Y ke bawah 4.40% dan menekan DXY ke bawah 106.00, yang menjadi pemicu reli Bullish pada XAU/USD.</div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#3498db; font-weight:bold; margin:0 0 6px 0; font-size:13px;">📊 2. ANALISA TEKNIKAL XAU/USD &amp; SMART MONEY CONCEPTS (SMC)</p>
+                                <div style="background:rgba(52,152,219,0.08); border:1px solid rgba(52,152,219,0.3); border-radius:8px; padding:10px; margin:8px 0;">
+                                    <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px;">
+                                        <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#00E676; box-shadow:0 0 8px #00E676;"></span>
+                                        <b style="color:#3498db; font-size:11px;">⚡ RADAR TEKNIKAL REAL-TIME (TICK LIVE &amp; STRUKTUR M1/M5)</b>
+                                    </div>
+                                    <div id="tech-desc-retail" style="color:#c9d1d9; font-size:11px; line-height:1.7;">
+                                        Memuat analisa teknikal real-time...
+                                    </div>
+                                </div>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• <b>Struktur Support/Resistance:</b> Emas berkonsolidasi di rentang $2,635 - $2,668. Order Block Demand M15 berada di $2,646 - $2,652.<br>• <b>SMC Trigger:</b> Jika candle M15 bertahan di atas $2,648 pasca rilis, Change of Character (CHoCH) terkonfirmasi menuju Resistance 1 ($2,670) dan Resistance 2 ($2,688).</div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#e74c3c; font-weight:bold; margin:0 0 6px 0; font-size:13px;">🌍 3. ANALISA GEOPOLITIK &amp; SAFE-HAVEN CAPITAL FLOW</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• <b>Proteksionisme & Tarif Dagang:</b> Kekhawatiran tarif impor baru membuat konsumen menahan pembelian barang tahan lama impor, mengalihkan likuiditas ke aset lindung nilai.<br>• <b>Akumulasi Bank Sentral:</b> Setiap pelemahan data konsumsi AS memicu aksi beli emas fisik institusional.</div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#f39c12; font-weight:bold; margin:0 0 6px 0; font-size:13px;">🔍 4. DATA-DATA TERKAIT &amp; DETEKTOR PERUBAHAN ARAH H-1</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• <b>Pengecekan Kritis H-1 (16 Nov):</b> Pantau laporan <i>Redbook Same-Store Sales</i> dan <i>University of Michigan Consumer Sentiment</i>.<br>👉 <b>ATURAN PERUBAHAN ARAH:</b> Jika di H-1 sentimen konsumen melonjak di atas 75.0, bias Pre-News seketika <b>BERUBAH MENJADI SELL EMAS</b>! Jika sentimen di bawah 68.0, bias <b>BUY EMAS</b> semakin kokoh.</div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px;">
+                                <p style="color:#9b59b6; font-weight:bold; margin:0 0 6px 0; font-size:13px;">⚡ 5. BERITA TERUPDATE REAL-TIME &amp; SENTIMEN WALL STREET</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• Survei belanja kartu kredit dari Bank of America dan JPMorgan mengindikasikan penurunan volume transaksi barang sekunder non-esensial sepanjang awal November.</div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <!-- ========== EVENT: GDP ========== -->
+                    <div onclick="toggleMateri('news-gdp')" style="background:rgba(255,255,255,0.05); border-radius:10px; padding:14px; margin-bottom:10px; border-left:4px solid #e74c3c; cursor:pointer;">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <div>
+                                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                                    <span style="color:#f39c12; font-size:11px; font-weight:bold;">📅 25 NOVEMBER 2026 | 20:30 WIB</span>
+                                    <span id="countdown-gdp" style="background:rgba(0,230,118,0.15); color:#00E676; font-family:monospace; padding:2px 6px; border-radius:4px; font-size:10px; font-weight:bold; border:1px solid rgba(0,230,118,0.3);">✅ DATA TELAH RILIS (4.3%)</span>
+                                </div>
+                                <h4 style="color:white; margin:4px 0 0;">🟡 GDP Q3 (Estimasi Kedua / Prelim) — Pertumbuhan Ekonomi AS</h4>
+                                <div style="margin-top:8px;">
+                                    <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:bold;">
+                                        <span id="val-sell-gdp" style="color:#e74c3c;">🔻 SELL 28%</span>
+                                        <span id="verdict-gdp" style="color:#00E676;">🟢 STRONG BUY (72%)</span>
+                                        <span id="val-buy-gdp" style="color:#00E676;">🔺 BUY 72%</span>
+                                    </div>
+                                    <div style="display:flex; height:8px; border-radius:4px; overflow:hidden; margin:6px 0;">
+                                        <div id="bar-sell-gdp" style="width:28%; background:#e74c3c; transition:width 0.5s ease;"></div>
+                                        <div id="bar-buy-gdp" style="width:72%; background:#00E676; transition:width 0.5s ease;"></div>
+                                    </div>
+                                </div>
+                                <div style="margin-top:8px; font-size:11px;">
+                                    <table style="width:100%; border-collapse:collapse; text-align:center;">
+                                        <tr style="color:#8b949e;">
+                                            <td style="text-align:left; padding:2px 0;">Data Forex Factory</td>
+                                            <td>Previous</td>
+                                            <td>Forecast</td>
+                                            <td>Actual</td>
+                                        </tr>
+                                        <tr style="border-top:1px solid rgba(255,255,255,0.08);">
+                                            <td style="text-align:left; color:#8b949e; padding:3px 4px 3px 0;">Headline USD (GDP)</td>
+                                            <td id="cell-prev-gdp" style="color:white; font-weight:bold;">3.4%</td>
+                                            <td id="cell-fc-gdp" style="color:#f39c12; font-weight:bold;">3.5%</td>
+                                            <td id="cell-act-gdp" style="color:#e74c3c; font-weight:bold;">4.3% (Actual &gt; FC)</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <span style="background:#e74c3c; color:white; padding:2px 8px; border-radius:4px; font-size:10px; font-weight:bold;">HIGH IMPACT</span>
+                        </div>
+                    </div>
+
+                    <div id="news-gdp" style="display:none;">
+                        <div class="card" style="padding:18px; margin-bottom:12px; border:1px solid rgba(243,156,18,0.25); background:rgba(13,17,23,0.95);">
+                            
+                            <!-- ==================== KARTU REKOMENDASI EKSEKUSI MT5 ==================== -->
+                            <div id="mt5-box-gdp" style="background:linear-gradient(135deg, rgba(231,76,60,0.18), rgba(13,17,23,0.98)); border:2px solid #e74c3c; border-radius:12px; padding:16px; margin-bottom:15px; box-shadow:0 4px 20px rgba(231,76,60,0.2);">
+                                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                                    <span style="font-size:11px; background:#e74c3c; color:white; padding:3px 8px; border-radius:6px; font-weight:bold;">⚡ KEPUTUSAN FINAL MT5: EKSEKUSI RIIL</span>
+                                    <span id="mt5-badge-gdp" style="font-size:13px; font-weight:bold; color:#e74c3c;">🔴 STRONG SELL XAU/USD (CONFIRMED 4.3% &gt; 3.5%)</span>
+                                </div>
+                                <div style="color:#c9d1d9; font-size:12px; margin-top:8px; line-height:1.6;" id="mt5-reason-gdp">
+                                    <b style="color:#e74c3c;">Koreksi Analisis:</b> Data Forex Factory Resmi Rilis 25 Nov 20:30 WIB: <b>Actual 4.3% &gt; Forecast 3.5% &gt; Previous 3.4%</b> (Angka Hijau di Forex Factory / Pertumbuhan Ekonomi AS Melesat).<br>
+                                    <span style="color:#00E676;">Dampak Fundamental:</span> Laju pertumbuhan ekonomi AS kuartal ketiga (Prelim GDP) meroket tajam ke angka 4.3% melampaui konsensus pasar 3.5%. Hal ini mencerminkan aktivitas ekonomi dan belanja yang sangat ekspansif, sehingga The Fed tidak terburu-buru memangkas suku bunga secara agresif.<br>
+                                    <span style="color:#e74c3c;"><b>Hasil Eksekusi Pasar:</b></span> Indeks US Dollar (DXY) dan Yield US10Y melonjak tajam -> Harga Emas tertekan jatuh bebas menembus support -> Sinyal MT5 tervalidasi <b>SELL 78%</b>.
+                                </div>
+
+                                <!-- Panduan Eksekusi Riil di MT5 -->
+                                <div style="margin-top:12px; background:rgba(0,0,0,0.5); padding:10px 12px; border-radius:8px; font-size:11px; line-height:1.7; border-left:3px solid #f39c12;">
+                                    <b style="color:#f39c12;">🎯 SKENARIO EKSEKUSI MT5 SAAT DATA FOREX FACTORY KELUAR:</b><br>
+                                    • <b style="color:#e74c3c;">JIKA ACTUAL &gt; FORECAST (Actual >= 3.5% / Angka Hijau di Forex Factory):</b><br>
+                                      &nbsp;&nbsp;Aksi MT5 &rarr; <b style="color:#e74c3c;">EKSEKUSI SELL INSTAN</b>. Entry: $2,652.00 - $2,658.00, SL: $2,668.00, TP1: $2,632.00, TP2: $2,615.00. Dolar AS menguat tajam, emas jatuh ke area Support.<br>
+                                    • <b style="color:#00E676;">JIKA ACTUAL &lt; FORECAST (Actual <= 3.0% / Angka Merah di Forex Factory):</b><br>
+                                      &nbsp;&nbsp;Aksi MT5 &rarr; <b style="color:#00E676;">EKSEKUSI BUY INSTAN</b>. Entry: $2,640.00 - $2,646.00, SL: $2,628.00, TP1: $2,665.00, TP2: $2,685.00. Dolar AS tertekan, emas melesat rally ke Resistance.<br>
+                                    • <b style="color:#f39c12;">JIKA DATA H-1 BERUBAH ARAH:</b> Pantau indikator leading di bawah ini sebelum open posisi pre-news!
+                                </div>
+                            </div>
+
+                            <!-- ==================== 5 ASPEK ANALISIS MENDALAM ==================== -->
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#00E676; font-weight:bold; margin:0 0 6px 0; font-size:13px;">🏛️ 1. ANALISA FUNDAMENTAL MAKRO (The Fed, Suku Bunga &amp; Dolar)</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• <b>Pertumbuhan Riil vs The Fed:</b> Pertumbuhan di atas 3% mencerminkan ekonomi yang sangat ekspansif. The Fed tidak memiliki alasan terburu-buru melonggarkan suku bunga acuan.<br>• <b>Dampak Obligasi:</b> Real yields bertahan tinggi, meningkatkan opportunity cost memegang emas batangan dan memicu tekanan jual (SELL).</div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#3498db; font-weight:bold; margin:0 0 6px 0; font-size:13px;">📊 2. ANALISA TEKNIKAL XAU/USD &amp; SMART MONEY CONCEPTS (SMC)</p>
+                                <div style="background:rgba(52,152,219,0.08); border:1px solid rgba(52,152,219,0.3); border-radius:8px; padding:10px; margin:8px 0;">
+                                    <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px;">
+                                        <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#00E676; box-shadow:0 0 8px #00E676;"></span>
+                                        <b style="color:#3498db; font-size:11px;">⚡ RADAR TEKNIKAL REAL-TIME (TICK LIVE &amp; STRUKTUR M1/M5)</b>
+                                    </div>
+                                    <div id="tech-desc-gdp" style="color:#c9d1d9; font-size:11px; line-height:1.7;">
+                                        Memuat analisa teknikal real-time...
+                                    </div>
+                                </div>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• Emas tertahan di resistance dinamis EMA 200 time frame H4 ($2,665). Jika data mengonfirmasi GDP kokoh, harga diprediksi retest batas bawah Order Block di $2,630 - $2,625.</div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#e74c3c; font-weight:bold; margin:0 0 6px 0; font-size:13px;">🌍 3. ANALISA GEOPOLITIK &amp; SAFE-HAVEN CAPITAL FLOW</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• Kekuatan PDB AS memperkokoh hegemoni Dolar dalam perdagangan internasional, namun pembelian emas oleh PBoC menahan agar koreksi tidak jebol di bawah $2,600.</div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#f39c12; font-weight:bold; margin:0 0 6px 0; font-size:13px;">🔍 4. DATA-DATA TERKAIT &amp; DETEKTOR PERUBAHAN ARAH H-1</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• <b>Pengecekan Kritis H-1 (24 Nov):</b> Pantau <i>Atlanta Fed GDPNow tracker</i> dan <i>Durable Goods Orders</i>.<br>👉 <b>ATURAN PERUBAHAN ARAH:</b> Jika di H-1 kalkulator GDPNow memangkas proyeksi ke bawah 3.0%, sinyal Pre-News seketika <b>BERUBAH MENJADI BUY EMAS</b>!</div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px;">
+                                <p style="color:#9b59b6; font-weight:bold; margin:0 0 6px 0; font-size:13px;">⚡ 5. BERITA TERUPDATE REAL-TIME &amp; SENTIMEN WALL STREET</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• Analisis Wall Street mengamati proporsi belanja fiskal pemerintah federal terhadap total kontribusi GDP.</div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <!-- ========== EVENT: PCE ========== -->
+                    <div onclick="toggleMateri('news-pce')" style="background:rgba(255,255,255,0.05); border-radius:10px; padding:14px; margin-bottom:10px; border-left:4px solid #e74c3c; cursor:pointer;">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <div>
+                                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                                    <span style="color:#f39c12; font-size:11px; font-weight:bold;">📅 25 NOVEMBER 2026 | 20:30 WIB</span>
+                                    <span id="countdown-pce" style="background:rgba(0,230,118,0.15); color:#00E676; font-family:monospace; padding:2px 6px; border-radius:4px; font-size:10px; font-weight:bold; border:1px solid rgba(0,230,118,0.3);">✅ DATA TELAH RILIS (0.3%)</span>
+                                </div>
+                                <h4 style="color:white; margin:4px 0 0;">🔴 Core PCE Price Index — Pengukur Inflasi Pilihan The Fed</h4>
+                                <div style="margin-top:8px;">
+                                    <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:bold;">
+                                        <span id="val-sell-pce" style="color:#e74c3c;">🔻 SELL 50%</span>
+                                        <span id="verdict-pce" style="color:#f39c12;">⚖️ IN LINE / WAIT</span>
+                                        <span id="val-buy-pce" style="color:#00E676;">🔺 BUY 50%</span>
+                                    </div>
+                                    <div style="display:flex; height:8px; border-radius:4px; overflow:hidden; margin:6px 0;">
+                                        <div id="bar-sell-pce" style="width:50%; background:#e74c3c; transition:width 0.5s ease;"></div>
+                                        <div id="bar-buy-pce" style="width:50%; background:#00E676; transition:width 0.5s ease;"></div>
+                                    </div>
+                                </div>
+                                <div style="margin-top:8px; font-size:11px;">
+                                    <table style="width:100%; border-collapse:collapse; text-align:center;">
+                                        <tr style="color:#8b949e;">
+                                            <td style="text-align:left; padding:2px 0;">Data Forex Factory</td>
+                                            <td>Previous</td>
+                                            <td>Forecast</td>
+                                            <td>Actual</td>
+                                        </tr>
+                                        <tr style="border-top:1px solid rgba(255,255,255,0.08);">
+                                            <td style="text-align:left; color:#8b949e; padding:3px 4px 3px 0;">Headline USD (PCE)</td>
+                                            <td id="cell-prev-pce" style="color:white; font-weight:bold;">+0.3%</td>
+                                            <td id="cell-fc-pce" style="color:#f39c12; font-weight:bold;">+0.2%</td>
+                                            <td id="cell-act-pce" style="color:white; font-weight:bold;">0.3% (In Line)</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <span style="background:#e74c3c; color:white; padding:2px 8px; border-radius:4px; font-size:10px; font-weight:bold;">HIGH IMPACT</span>
+                        </div>
+                    </div>
+
+                    <div id="news-pce" style="display:none;">
+                        <div class="card" style="padding:18px; margin-bottom:12px; border:1px solid rgba(243,156,18,0.25); background:rgba(13,17,23,0.95);">
+                            
+                            <!-- ==================== KARTU REKOMENDASI EKSEKUSI MT5 ==================== -->
+                            <div id="mt5-box-pce" style="background:linear-gradient(135deg, rgba(243,156,18,0.18), rgba(13,17,23,0.98)); border:2px solid #f39c12; border-radius:12px; padding:16px; margin-bottom:15px; box-shadow:0 4px 20px rgba(243,156,18,0.2);">
+                                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                                    <span style="font-size:11px; background:#f39c12; color:#0d1117; padding:3px 8px; border-radius:6px; font-weight:bold;">⚡ KEPUTUSAN FINAL MT5: EKSEKUSI RIIL</span>
+                                    <span id="mt5-badge-pce" style="font-size:13px; font-weight:bold; color:#f39c12;">🟡 NETRAL / WAIT BREAKOUT (CONFIRMED 0.3% IN LINE)</span>
+                                </div>
+                                <div style="color:#c9d1d9; font-size:12px; margin-top:8px; line-height:1.6;" id="mt5-reason-pce">
+                                    <b style="color:#f39c12;">Koreksi Analisis:</b> Data Forex Factory Resmi Rilis 25 Nov 20:30 WIB: <b>Actual 0.3% = Forecast 0.3% (In Line)</b>.<br>
+                                    <span style="color:#f39c12;">Dampak Fundamental:</b> Inflasi acuan The Fed murni sesuai ekspektasi konsensus pasar (tidak terjadi deviasi kejutan). Pasar telah melakukan *price-in* sebelumnya.<br>
+                                    <span style="color:#f39c12;"><b>Hasil Eksekusi Pasar:</b></span> Pergerakan harga XAU/USD cenderung bergerak dua arah (whipsaw/konsolidasi) -> Rekomendasi MT5: Tunggu validasi breakout High/Low sesi New York.
+                                </div>
+
+                                <!-- Panduan Eksekusi Riil di MT5 -->
+                                <div style="margin-top:12px; background:rgba(0,0,0,0.5); padding:10px 12px; border-radius:8px; font-size:11px; line-height:1.7; border-left:3px solid #f39c12;">
+                                    <b style="color:#f39c12;">🎯 SKENARIO EKSEKUSI MT5 SAAT DATA FOREX FACTORY KELUAR:</b><br>
+                                    • <b style="color:#e74c3c;">JIKA ACTUAL &gt; FORECAST (Actual >= +0.3% / Angka Hijau di Forex Factory):</b><br>
+                                      &nbsp;&nbsp;Aksi MT5 &rarr; <b style="color:#e74c3c;">EKSEKUSI SELL INSTAN</b>. Entry: $2,662.00 - $2,668.00, SL: $2,678.00, TP1: $2,640.00, TP2: $2,618.00. Dolar AS menguat tajam, emas jatuh ke area Support.<br>
+                                    • <b style="color:#00E676;">JIKA ACTUAL &lt; FORECAST (Actual <= +0.1% / Angka Merah di Forex Factory):</b><br>
+                                      &nbsp;&nbsp;Aksi MT5 &rarr; <b style="color:#00E676;">EKSEKUSI BUY INSTAN</b>. Entry: $2,648.00 - $2,654.00, SL: $2,636.00, TP1: $2,678.00, TP2: $2,700.00. Dolar AS tertekan, emas melesat rally ke Resistance.<br>
+                                    • <b style="color:#f39c12;">JIKA DATA H-1 BERUBAH ARAH:</b> Pantau indikator leading di bawah ini sebelum open posisi pre-news!
+                                </div>
+                            </div>
+
+                            <!-- ==================== 5 ASPEK ANALISIS MENDALAM ==================== -->
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#00E676; font-weight:bold; margin:0 0 6px 0; font-size:13px;">🏛️ 1. ANALISA FUNDAMENTAL MAKRO (The Fed, Suku Bunga &amp; Dolar)</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• <b>Indikator Resmi Mandat The Fed:</b> Core PCE menyaring komponen energi dan makanan. Angka +0.2% membuktikan inflasi bergerak menuju target 2.0%.<br>• Dolar AS tertekan dan Yield US10Y turun membuka jalan bagi lonjakan harga emas.</div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#3498db; font-weight:bold; margin:0 0 6px 0; font-size:13px;">📊 2. ANALISA TEKNIKAL XAU/USD &amp; SMART MONEY CONCEPTS (SMC)</p>
+                                <div style="background:rgba(52,152,219,0.08); border:1px solid rgba(52,152,219,0.3); border-radius:8px; padding:10px; margin:8px 0;">
+                                    <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px;">
+                                        <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#00E676; box-shadow:0 0 8px #00E676;"></span>
+                                        <b style="color:#3498db; font-size:11px;">⚡ RADAR TEKNIKAL REAL-TIME (TICK LIVE &amp; STRUKTUR M1/M5)</b>
+                                    </div>
+                                    <div id="tech-desc-pce" style="color:#c9d1d9; font-size:11px; line-height:1.7;">
+                                        Memuat analisa teknikal real-time...
+                                    </div>
+                                </div>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• Emas mengincar area likuiditas atas di $2,680 - $2,700. Retest ke zona Fair Value Gap (FVG) M15 di $2,648 - $2,654 menjadi konfirmasi entry BUY.</div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#e74c3c; font-weight:bold; margin:0 0 6px 0; font-size:13px;">🌍 3. ANALISA GEOPOLITIK &amp; SAFE-HAVEN CAPITAL FLOW</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• Ketidakpastian geopolitik global menjaga permintaan emas struktural institusi tetap tinggi.</div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#f39c12; font-weight:bold; margin:0 0 6px 0; font-size:13px;">🔍 4. DATA-DATA TERKAIT &amp; DETEKTOR PERUBAHAN ARAH H-1</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• <b>Pengecekan Kritis H-1 (26 Nov):</b> Pantau data <i>Personal Spending</i> & <i>Personal Income</i>.<br>👉 <b>ATURAN PERUBAHAN ARAH:</b> Jika di H-1 pengeluaran pribadi melonjak tajam > 0.6%, risiko inflasi PCE naik $
+ightarrow$ bias berbalik ke <b>SELL EMAS</b>!</div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px;">
+                                <p style="color:#9b59b6; font-weight:bold; margin:0 0 6px 0; font-size:13px;">⚡ 5. BERITA TERUPDATE REAL-TIME &amp; SENTIMEN WALL STREET</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• CME FedWatch Tool: Probabilitas pemangkasan suku bunga acuan bergerak sensitif terhadap setiap desimal angka PCE.</div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <!-- ========== EVENT: NFP ========== -->
+                    <div onclick="toggleMateri('news-nfp')" style="background:rgba(255,255,255,0.05); border-radius:10px; padding:14px; margin-bottom:10px; border-left:4px solid #e74c3c; cursor:pointer;">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <div>
+                                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                                    <span style="color:#f39c12; font-size:11px; font-weight:bold;">📅 4 DESEMBER 2026 | 20:30 WIB</span>
+                                    <span id="countdown-nfp" style="background:rgba(243,156,18,0.15); color:#f39c12; font-family:monospace; padding:2px 6px; border-radius:4px; font-size:10px; font-weight:bold; border:1px solid rgba(243,156,18,0.3);">⏳ Menghitung...</span>
+                                </div>
+                                <h4 style="color:white; margin:4px 0 0;">🔴 NFP (Non-Farm Payrolls) — Data Tenaga Kerja Terbesar</h4>
+                                <div style="margin-top:8px;">
+                                    <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:bold;">
+                                        <span id="val-sell-nfp" style="color:#e74c3c;">🔻 SELL 50%</span>
+                                        <span id="verdict-nfp" style="color:#f39c12;">NETRAL / WAIT</span>
+                                        <span id="val-buy-nfp" style="color:#00E676;">🔺 BUY 50%</span>
+                                    </div>
+                                    <div style="display:flex; height:8px; border-radius:4px; overflow:hidden; margin:6px 0;">
+                                        <div id="bar-sell-nfp" style="width:50%; background:#e74c3c; transition:width 0.5s ease;"></div>
+                                        <div id="bar-buy-nfp" style="width:50%; background:#00E676; transition:width 0.5s ease;"></div>
+                                    </div>
+                                </div>
+                                <div style="margin-top:8px; font-size:11px;">
+                                    <table style="width:100%; border-collapse:collapse; text-align:center;">
+                                        <tr style="color:#8b949e;">
+                                            <td style="text-align:left; padding:2px 0;">Data Forex Factory</td>
+                                            <td>Previous</td>
+                                            <td>Forecast</td>
+                                            <td>Actual</td>
+                                        </tr>
+                                        <tr style="border-top:1px solid rgba(255,255,255,0.08);">
+                                            <td style="text-align:left; color:#8b949e; padding:3px 4px 3px 0;">Headline USD (NFP)</td>
+                                            <td id="cell-prev-nfp" style="color:white; font-weight:bold;">+165K</td>
+                                            <td id="cell-fc-nfp" style="color:#f39c12; font-weight:bold;">+155K</td>
+                                            <td id="cell-act-nfp" style="color:#8b949e;">Belum rilis</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <span style="background:#e74c3c; color:white; padding:2px 8px; border-radius:4px; font-size:10px; font-weight:bold;">VERY HIGH IMPACT</span>
+                        </div>
+                    </div>
+
+                    <div id="news-nfp" style="display:none;">
+                        <div class="card" style="padding:18px; margin-bottom:12px; border:1px solid rgba(243,156,18,0.25); background:rgba(13,17,23,0.95);">
+                            
+                            <!-- ==================== KARTU REKOMENDASI EKSEKUSI MT5 ==================== -->
+                            <div id="mt5-box-nfp" style="background:linear-gradient(135deg, rgba(243,156,18,0.12), rgba(13,17,23,0.98)); border:2px solid #f39c12; border-radius:12px; padding:16px; margin-bottom:15px; box-shadow:0 4px 20px rgba(0,0,0,0.4);">
+                                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                                    <span style="font-size:11px; background:#f39c12; color:#0d1117; padding:3px 8px; border-radius:6px; font-weight:bold;">⚡ KEPUTUSAN MT5 PRE-NEWS &amp; POST-NEWS</span>
+                                    <span id="mt5-badge-nfp" style="font-size:13px; font-weight:bold; color:#00E676;">🟢 BIAS PRE-NEWS: CONDONG BUY / WAIT H-1 DATA</span>
+                                </div>
+                                <div style="color:#c9d1d9; font-size:12px; margin-top:8px; line-height:1.6;" id="mt5-reason-nfp">
+                                    <b>Korelasi Angka:</b> Previous: <b>+165K | Pengangguran 4.1% | Upah +0.4%</b> | Forecast Konsensus: <b>+155K | Pengangguran 4.1% | Upah +0.3%</b>.<br>
+                                    <span style="color:#f39c12;">Analisis Pre-News:</span> Konsensus memproyeksikan penyerapan tenaga kerja normal di +155K dengan kenaikan upah melambat ke +0.3%. Bias sangat bergantung pada data H-2 dan H-1.
+                                </div>
+                                
+                                <!-- Grid Parameter Order MT5 -->
+                                <div style="margin-top:12px; display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; text-align:center;">
+                                    <div style="background:rgba(255,255,255,0.05); padding:8px; border-radius:8px; border:1px solid rgba(255,255,255,0.1);">
+                                        <div style="font-size:10px; color:#8b949e; font-weight:bold;">ENTRY AREA</div>
+                                        <b id="mt5-entry-nfp" style="color:white; font-size:12px;">$2,642.00 - $2,650.00</b>
+                                    </div>
+                                    <div style="background:rgba(231,76,60,0.1); border:1px solid rgba(231,76,60,0.3); padding:8px; border-radius:8px;">
+                                        <div style="font-size:10px; color:#e74c3c; font-weight:bold;">STOP LOSS (SL)</div>
+                                        <b id="mt5-sl-nfp" style="color:#e74c3c; font-size:12px;">$2,630.00</b>
+                                    </div>
+                                    <div style="background:rgba(0,230,118,0.1); border:1px solid rgba(0,230,118,0.3); padding:8px; border-radius:8px;">
+                                        <div style="font-size:10px; color:#00E676; font-weight:bold;">TAKE PROFIT 1</div>
+                                        <b id="mt5-tp1-nfp" style="color:#00E676; font-size:12px;">$2,678.00</b>
+                                    </div>
+                                    <div style="background:rgba(0,230,118,0.1); border:1px solid rgba(0,230,118,0.3); padding:8px; border-radius:8px;">
+                                        <div style="font-size:10px; color:#00E676; font-weight:bold;">TAKE PROFIT 2</div>
+                                        <b id="mt5-tp2-nfp" style="color:#00E676; font-size:12px;">$2,705.00</b>
+                                    </div>
+                                </div>
+
+                                <!-- Panduan Eksekusi Riil di MT5 -->
+                                <div style="margin-top:12px; background:rgba(0,0,0,0.5); padding:10px 12px; border-radius:8px; font-size:11px; line-height:1.7; border-left:3px solid #f39c12;">
+                                    <b style="color:#f39c12;">🎯 SKENARIO EKSEKUSI MT5 SAAT DATA FOREX FACTORY KELUAR:</b><br>
+                                    • <b style="color:#e74c3c;">JIKA ACTUAL &gt; FORECAST (Actual >= +190K & Upah Naik / Angka Hijau di Forex Factory):</b><br>
+                                      &nbsp;&nbsp;Aksi MT5 &rarr; <b style="color:#e74c3c;">EKSEKUSI SELL INSTAN</b>. Entry: $2,668.00 - $2,675.00, SL: $2,686.00, TP1: $2,642.00, TP2: $2,620.00. Dolar AS menguat tajam, emas jatuh ke area Support.<br>
+                                    • <b style="color:#00E676;">JIKA ACTUAL &lt; FORECAST (Actual <= +130K atau Pengangguran >= 4.2% / Angka Merah di Forex Factory):</b><br>
+                                      &nbsp;&nbsp;Aksi MT5 &rarr; <b style="color:#00E676;">EKSEKUSI BUY INSTAN</b>. Entry: $2,642.00 - $2,650.00, SL: $2,630.00, TP1: $2,678.00, TP2: $2,705.00. Dolar AS tertekan, emas melesat rally ke Resistance.<br>
+                                    • <b style="color:#f39c12;">JIKA DATA H-1 BERUBAH ARAH:</b> Pantau indikator leading di bawah ini sebelum open posisi pre-news!
+                                </div>
+                            </div>
+
+                            <!-- ==================== 5 ASPEK ANALISIS MENDALAM ==================== -->
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#00E676; font-weight:bold; margin:0 0 6px 0; font-size:13px;">🏛️ 1. ANALISA FUNDAMENTAL MAKRO (The Fed, Suku Bunga &amp; Dolar)</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• <b>Mandat Ganda The Fed:</b> Jika penyerapan kerja melemah (<130K) atau pengangguran naik (>=4.2%), The Fed dipaksa memangkas bunga secara agresif -> Emas meledak reli naik.<br>• Sebaliknya jika NFP >200K, Dolar mengamuk naik dan emas anjlok drastis.</div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#3498db; font-weight:bold; margin:0 0 6px 0; font-size:13px;">📊 2. ANALISA TEKNIKAL XAU/USD &amp; SMART MONEY CONCEPTS (SMC)</p>
+                                <div style="background:rgba(52,152,219,0.08); border:1px solid rgba(52,152,219,0.3); border-radius:8px; padding:10px; margin:8px 0;">
+                                    <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px;">
+                                        <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#00E676; box-shadow:0 0 8px #00E676;"></span>
+                                        <b style="color:#3498db; font-size:11px;">⚡ RADAR TEKNIKAL REAL-TIME (TICK LIVE &amp; STRUKTUR M1/M5)</b>
+                                    </div>
+                                    <div id="tech-desc-nfp" style="color:#c9d1d9; font-size:11px; line-height:1.7;">
+                                        Memuat analisa teknikal real-time...
+                                    </div>
+                                </div>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• Volatilitas menit pertama sangat tinggi dengan potensi Whipsaw. Tunggu Liquidity Sweep di bawah low atau di atas high M5 selesai, lalu eksekusi di area FVG M15.</div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#e74c3c; font-weight:bold; margin:0 0 6px 0; font-size:13px;">🌍 3. ANALISA GEOPOLITIK &amp; SAFE-HAVEN CAPITAL FLOW</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• Kerapuhan pasar tenaga kerja AS memicu penurunan kepercayaan terhadap Dolar, mempercepat diversifikasi modal ke emas fisik.</div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#f39c12; font-weight:bold; margin:0 0 6px 0; font-size:13px;">🔍 4. DATA-DATA TERKAIT &amp; DETEKTOR PERUBAHAN ARAH H-1</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• <b>Pengecekan Kritis H-2 & H-1 (2-3 Des):</b><br>1. H-2: <i>ADP Employment</i> & <i>ISM Services Employment</i>.<br>2. H-1: <i>Weekly Initial Jobless Claims</i>.<br>👉 <b>ATURAN PERUBAHAN ARAH:</b> Jika di H-1 Jobless Claims naik tajam di atas 240K dan ADP < 120K, sinyal Pre-News 100% <b>BERUBAH JADI STRONG BUY EMAS</b>!</div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px;">
+                                <p style="color:#9b59b6; font-weight:bold; margin:0 0 6px 0; font-size:13px;">⚡ 5. BERITA TERUPDATE REAL-TIME &amp; SENTIMEN WALL STREET</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• Waspadai angka revisi (net revisions) dua bulan sebelumnya yang sering memicu pembalikan arah tajam (V-reversal).</div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <!-- ========== EVENT: FOMC ========== -->
+                    <div onclick="toggleMateri('news-fomc')" style="background:rgba(255,255,255,0.05); border-radius:10px; padding:14px; margin-bottom:10px; border-left:4px solid #e74c3c; cursor:pointer;">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <div>
+                                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                                    <span style="color:#f39c12; font-size:11px; font-weight:bold;">📅 9 DESEMBER 2026 | 02:00 & 02:30 WIB</span>
+                                    <span id="countdown-fomc" style="background:rgba(243,156,18,0.15); color:#f39c12; font-family:monospace; padding:2px 6px; border-radius:4px; font-size:10px; font-weight:bold; border:1px solid rgba(243,156,18,0.3);">⏳ Menghitung...</span>
+                                </div>
+                                <h4 style="color:white; margin:4px 0 0;">🔴 FOMC Interest Rate Decision & Press Conference</h4>
+                                <div style="margin-top:8px;">
+                                    <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:bold;">
+                                        <span id="val-sell-fomc" style="color:#e74c3c;">🔻 SELL 50%</span>
+                                        <span id="verdict-fomc" style="color:#f39c12;">NETRAL / WAIT</span>
+                                        <span id="val-buy-fomc" style="color:#00E676;">🔺 BUY 50%</span>
+                                    </div>
+                                    <div style="display:flex; height:8px; border-radius:4px; overflow:hidden; margin:6px 0;">
+                                        <div id="bar-sell-fomc" style="width:50%; background:#e74c3c; transition:width 0.5s ease;"></div>
+                                        <div id="bar-buy-fomc" style="width:50%; background:#00E676; transition:width 0.5s ease;"></div>
+                                    </div>
+                                </div>
+                                <div style="margin-top:8px; font-size:11px;">
+                                    <table style="width:100%; border-collapse:collapse; text-align:center;">
+                                        <tr style="color:#8b949e;">
+                                            <td style="text-align:left; padding:2px 0;">Data Forex Factory</td>
+                                            <td>Previous</td>
+                                            <td>Forecast</td>
+                                            <td>Actual</td>
+                                        </tr>
+                                        <tr style="border-top:1px solid rgba(255,255,255,0.08);">
+                                            <td style="text-align:left; color:#8b949e; padding:3px 4px 3px 0;">Headline USD (FOMC)</td>
+                                            <td id="cell-prev-fomc" style="color:white; font-weight:bold;">5.00%</td>
+                                            <td id="cell-fc-fomc" style="color:#f39c12; font-weight:bold;">5.00%</td>
+                                            <td id="cell-act-fomc" style="color:#8b949e;">Belum rilis</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <span style="background:#e74c3c; color:white; padding:2px 8px; border-radius:4px; font-size:10px; font-weight:bold;">MAXIMUM IMPACT</span>
+                        </div>
+                    </div>
+
+                    <div id="news-fomc" style="display:none;">
+                        <div class="card" style="padding:18px; margin-bottom:12px; border:1px solid rgba(243,156,18,0.25); background:rgba(13,17,23,0.95);">
+                            
+                            <!-- ==================== KARTU REKOMENDASI EKSEKUSI MT5 ==================== -->
+                            <div id="mt5-box-fomc" style="background:linear-gradient(135deg, rgba(243,156,18,0.12), rgba(13,17,23,0.98)); border:2px solid #f39c12; border-radius:12px; padding:16px; margin-bottom:15px; box-shadow:0 4px 20px rgba(0,0,0,0.4);">
+                                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                                    <span style="font-size:11px; background:#f39c12; color:#0d1117; padding:3px 8px; border-radius:6px; font-weight:bold;">⚡ KEPUTUSAN MT5 PRE-NEWS &amp; POST-NEWS</span>
+                                    <span id="mt5-badge-fomc" style="font-size:13px; font-weight:bold; color:#f39c12;">⚖️ BIAS PRE-NEWS: NETRAL / TUNGGU DOT PLOT & POWELL</span>
+                                </div>
+                                <div style="color:#c9d1d9; font-size:12px; margin-top:8px; line-height:1.6;" id="mt5-reason-fomc">
+                                    <b>Korelasi Angka:</b> Previous: <b>5.00%</b> | Forecast Konsensus: <b>5.00% (Hold) / 4.75% (Cut)</b>.<br>
+                                    <span style="color:#f39c12;">Analisis Pre-News:</span> Perdebatan sengit proyeksi suku bunga The Fed 2027 pada grafik Dot Plot. Volatilitas sangat tinggi (300-600 pips).
+                                </div>
+                                
+                                <!-- Grid Parameter Order MT5 -->
+                                <div style="margin-top:12px; display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; text-align:center;">
+                                    <div style="background:rgba(255,255,255,0.05); padding:8px; border-radius:8px; border:1px solid rgba(255,255,255,0.1);">
+                                        <div style="font-size:10px; color:#8b949e; font-weight:bold;">ENTRY AREA</div>
+                                        <b id="mt5-entry-fomc" style="color:white; font-size:12px;">$2,655.00 - $2,665.00</b>
+                                    </div>
+                                    <div style="background:rgba(231,76,60,0.1); border:1px solid rgba(231,76,60,0.3); padding:8px; border-radius:8px;">
+                                        <div style="font-size:10px; color:#e74c3c; font-weight:bold;">STOP LOSS (SL)</div>
+                                        <b id="mt5-sl-fomc" style="color:#e74c3c; font-size:12px;">$2,638.00</b>
+                                    </div>
+                                    <div style="background:rgba(0,230,118,0.1); border:1px solid rgba(0,230,118,0.3); padding:8px; border-radius:8px;">
+                                        <div style="font-size:10px; color:#00E676; font-weight:bold;">TAKE PROFIT 1</div>
+                                        <b id="mt5-tp1-fomc" style="color:#00E676; font-size:12px;">$2,700.00</b>
+                                    </div>
+                                    <div style="background:rgba(0,230,118,0.1); border:1px solid rgba(0,230,118,0.3); padding:8px; border-radius:8px;">
+                                        <div style="font-size:10px; color:#00E676; font-weight:bold;">TAKE PROFIT 2</div>
+                                        <b id="mt5-tp2-fomc" style="color:#00E676; font-size:12px;">$2,735.00</b>
+                                    </div>
+                                </div>
+
+                                <!-- Panduan Eksekusi Riil di MT5 -->
+                                <div style="margin-top:12px; background:rgba(0,0,0,0.5); padding:10px 12px; border-radius:8px; font-size:11px; line-height:1.7; border-left:3px solid #f39c12;">
+                                    <b style="color:#f39c12;">🎯 SKENARIO EKSEKUSI MT5 SAAT DATA FOREX FACTORY KELUAR:</b><br>
+                                    • <b style="color:#e74c3c;">JIKA ACTUAL &gt; FORECAST (Hawkish Hold + Dot Plot Naik / Angka Hijau di Forex Factory):</b><br>
+                                      &nbsp;&nbsp;Aksi MT5 &rarr; <b style="color:#e74c3c;">EKSEKUSI SELL INSTAN</b>. Entry: $2,675.00 - $2,685.00, SL: $2,705.00, TP1: $2,635.00, TP2: $2,600.00. Dolar AS menguat tajam, emas jatuh ke area Support.<br>
+                                    • <b style="color:#00E676;">JIKA ACTUAL &lt; FORECAST (Cut 25 bps + Powell Dovish / Angka Merah di Forex Factory):</b><br>
+                                      &nbsp;&nbsp;Aksi MT5 &rarr; <b style="color:#00E676;">EKSEKUSI BUY INSTAN</b>. Entry: $2,655.00 - $2,665.00, SL: $2,638.00, TP1: $2,700.00, TP2: $2,735.00. Dolar AS tertekan, emas melesat rally ke Resistance.<br>
+                                    • <b style="color:#f39c12;">JIKA DATA H-1 BERUBAH ARAH:</b> Pantau indikator leading di bawah ini sebelum open posisi pre-news!
+                                </div>
+                            </div>
+
+                            <!-- ==================== 5 ASPEK ANALISIS MENDALAM ==================== -->
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#00E676; font-weight:bold; margin:0 0 6px 0; font-size:13px;">🏛️ 1. ANALISA FUNDAMENTAL MAKRO (The Fed, Suku Bunga &amp; Dolar)</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• <b>Keputusan Moneter & Dot Plot:</b> Jika The Fed Hawkish (Dot Plot suku bunga tetap tinggi) -> DXY tembus 107 -> Emas jatuh $30-$50.<br>• Jika Dovish (Pangkas bunga / Dot Plot turun agresif) -> Dolar anjlok -> Emas melesat mencetak rekor baru.</div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#3498db; font-weight:bold; margin:0 0 6px 0; font-size:13px;">📊 2. ANALISA TEKNIKAL XAU/USD &amp; SMART MONEY CONCEPTS (SMC)</p>
+                                <div style="background:rgba(52,152,219,0.08); border:1px solid rgba(52,152,219,0.3); border-radius:8px; padding:10px; margin:8px 0;">
+                                    <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px;">
+                                        <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#00E676; box-shadow:0 0 8px #00E676;"></span>
+                                        <b style="color:#3498db; font-size:11px;">⚡ RADAR TEKNIKAL REAL-TIME (TICK LIVE &amp; STRUKTUR M1/M5)</b>
+                                    </div>
+                                    <div id="tech-desc-fomc" style="color:#c9d1d9; font-size:11px; line-height:1.7;">
+                                        Memuat analisa teknikal real-time...
+                                    </div>
+                                </div>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• Rentang harian FOMC mencapai $40-$60. Hindari memasang pending order sebelum konferensi pers Jerome Powell pukul 02:30 WIB dimulai.</div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#e74c3c; font-weight:bold; margin:0 0 6px 0; font-size:13px;">🌍 3. ANALISA GEOPOLITIK &amp; SAFE-HAVEN CAPITAL FLOW</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• Kebijakan suku bunga AS memicu perpindahan modal antar benua, mendorong bank sentral Asia menambah cadangan devisa non-dolar.</div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#f39c12; font-weight:bold; margin:0 0 6px 0; font-size:13px;">🔍 4. DATA-DATA TERKAIT &amp; DETEKTOR PERUBAHAN ARAH H-1</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• <b>Pengecekan Kritis H-1 (8 Des):</b> Pantau <i>Fed Funds Futures</i> di CME FedWatch.<br>👉 <b>ATURAN PERUBAHAN ARAH:</b> Jika di H-1 probabilitas pemangkasan bunga naik di atas 80%, sinyal Pre-News <b>BERUBAH MENJADI STRONG BUY</b>!</div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px;">
+                                <p style="color:#9b59b6; font-weight:bold; margin:0 0 6px 0; font-size:13px;">⚡ 5. BERITA TERUPDATE REAL-TIME &amp; SENTIMEN WALL STREET</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• Cermati pilihan kata Jerome Powell: "Restrictive stance", "Neutral rate", "Dual mandate risks".</div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <!-- ========== EVENT: CPI ========== -->
+                    <div onclick="toggleMateri('news-cpi')" style="background:rgba(255,255,255,0.05); border-radius:10px; padding:14px; margin-bottom:10px; border-left:4px solid #e74c3c; cursor:pointer;">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <div>
+                                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                                    <span style="color:#f39c12; font-size:11px; font-weight:bold;">📅 10 DESEMBER 2026 | 20:30 WIB</span>
+                                    <span id="countdown-cpi" style="background:rgba(243,156,18,0.15); color:#f39c12; font-family:monospace; padding:2px 6px; border-radius:4px; font-size:10px; font-weight:bold; border:1px solid rgba(243,156,18,0.3);">⏳ Menghitung...</span>
+                                </div>
+                                <h4 style="color:white; margin:4px 0 0;">🔴 CPI (Consumer Price Index) — Inflasi Konsumen Utama</h4>
+                                <div style="margin-top:8px;">
+                                    <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:bold;">
+                                        <span id="val-sell-cpi" style="color:#e74c3c;">🔻 SELL 50%</span>
+                                        <span id="verdict-cpi" style="color:#f39c12;">NETRAL / WAIT</span>
+                                        <span id="val-buy-cpi" style="color:#00E676;">🔺 BUY 50%</span>
+                                    </div>
+                                    <div style="display:flex; height:8px; border-radius:4px; overflow:hidden; margin:6px 0;">
+                                        <div id="bar-sell-cpi" style="width:50%; background:#e74c3c; transition:width 0.5s ease;"></div>
+                                        <div id="bar-buy-cpi" style="width:50%; background:#00E676; transition:width 0.5s ease;"></div>
+                                    </div>
+                                </div>
+                                <div style="margin-top:8px; font-size:11px;">
+                                    <table style="width:100%; border-collapse:collapse; text-align:center;">
+                                        <tr style="color:#8b949e;">
+                                            <td style="text-align:left; padding:2px 0;">Data Forex Factory</td>
+                                            <td>Previous</td>
+                                            <td>Forecast</td>
+                                            <td>Actual</td>
+                                        </tr>
+                                        <tr style="border-top:1px solid rgba(255,255,255,0.08);">
+                                            <td style="text-align:left; color:#8b949e; padding:3px 4px 3px 0;">Headline USD (CPI)</td>
+                                            <td id="cell-prev-cpi" style="color:white; font-weight:bold;">+0.4%</td>
+                                            <td id="cell-fc-cpi" style="color:#f39c12; font-weight:bold;">+0.3%</td>
+                                            <td id="cell-act-cpi" style="color:#8b949e;">Belum rilis</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <span style="background:#e74c3c; color:white; padding:2px 8px; border-radius:4px; font-size:10px; font-weight:bold;">VERY HIGH IMPACT</span>
+                        </div>
+                    </div>
+
+                    <div id="news-cpi" style="display:none;">
+                        <div class="card" style="padding:18px; margin-bottom:12px; border:1px solid rgba(243,156,18,0.25); background:rgba(13,17,23,0.95);">
+                            
+                            <!-- ==================== KARTU REKOMENDASI EKSEKUSI MT5 ==================== -->
+                            <div id="mt5-box-cpi" style="background:linear-gradient(135deg, rgba(243,156,18,0.12), rgba(13,17,23,0.98)); border:2px solid #f39c12; border-radius:12px; padding:16px; margin-bottom:15px; box-shadow:0 4px 20px rgba(0,0,0,0.4);">
+                                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                                    <span style="font-size:11px; background:#f39c12; color:#0d1117; padding:3px 8px; border-radius:6px; font-weight:bold;">⚡ KEPUTUSAN MT5 PRE-NEWS &amp; POST-NEWS</span>
+                                    <span id="mt5-badge-cpi" style="font-size:13px; font-weight:bold; color:#00E676;">🟢 BIAS PRE-NEWS: CONDONG BUY (Forecast < Previous)</span>
+                                </div>
+                                <div style="color:#c9d1d9; font-size:12px; margin-top:8px; line-height:1.6;" id="mt5-reason-cpi">
+                                    <b>Korelasi Angka:</b> Previous: <b>+0.4% m/m | Core +0.3% | 2.6% y/y</b> | Forecast Konsensus: <b>+0.3% m/m | Core +0.3%</b>.<br>
+                                    <span style="color:#f39c12;">Analisis Pre-News:</span> Forecast memprediksi inflasi bulanan melandai ke +0.3%. Data PPI yang rilis dingin di 0.3% menjadi bukti kuat bahwa tekanan inflasi di H-1 sudah mereda.
+                                </div>
+                                
+                                <!-- Grid Parameter Order MT5 -->
+                                <div style="margin-top:12px; display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; text-align:center;">
+                                    <div style="background:rgba(255,255,255,0.05); padding:8px; border-radius:8px; border:1px solid rgba(255,255,255,0.1);">
+                                        <div style="font-size:10px; color:#8b949e; font-weight:bold;">ENTRY AREA</div>
+                                        <b id="mt5-entry-cpi" style="color:white; font-size:12px;">$2,652.00 - $2,660.00</b>
+                                    </div>
+                                    <div style="background:rgba(231,76,60,0.1); border:1px solid rgba(231,76,60,0.3); padding:8px; border-radius:8px;">
+                                        <div style="font-size:10px; color:#e74c3c; font-weight:bold;">STOP LOSS (SL)</div>
+                                        <b id="mt5-sl-cpi" style="color:#e74c3c; font-size:12px;">$2,638.00</b>
+                                    </div>
+                                    <div style="background:rgba(0,230,118,0.1); border:1px solid rgba(0,230,118,0.3); padding:8px; border-radius:8px;">
+                                        <div style="font-size:10px; color:#00E676; font-weight:bold;">TAKE PROFIT 1</div>
+                                        <b id="mt5-tp1-cpi" style="color:#00E676; font-size:12px;">$2,688.00</b>
+                                    </div>
+                                    <div style="background:rgba(0,230,118,0.1); border:1px solid rgba(0,230,118,0.3); padding:8px; border-radius:8px;">
+                                        <div style="font-size:10px; color:#00E676; font-weight:bold;">TAKE PROFIT 2</div>
+                                        <b id="mt5-tp2-cpi" style="color:#00E676; font-size:12px;">$2,715.00</b>
+                                    </div>
+                                </div>
+
+                                <!-- Panduan Eksekusi Riil di MT5 -->
+                                <div style="margin-top:12px; background:rgba(0,0,0,0.5); padding:10px 12px; border-radius:8px; font-size:11px; line-height:1.7; border-left:3px solid #f39c12;">
+                                    <b style="color:#f39c12;">🎯 SKENARIO EKSEKUSI MT5 SAAT DATA FOREX FACTORY KELUAR:</b><br>
+                                    • <b style="color:#e74c3c;">JIKA ACTUAL &gt; FORECAST (Core CPI >= +0.4% / Angka Hijau di Forex Factory):</b><br>
+                                      &nbsp;&nbsp;Aksi MT5 &rarr; <b style="color:#e74c3c;">EKSEKUSI SELL INSTAN</b>. Entry: $2,670.00 - $2,676.00, SL: $2,690.00, TP1: $2,642.00, TP2: $2,620.00. Dolar AS menguat tajam, emas jatuh ke area Support.<br>
+                                    • <b style="color:#00E676;">JIKA ACTUAL &lt; FORECAST (Core CPI <= +0.2% / Angka Merah di Forex Factory):</b><br>
+                                      &nbsp;&nbsp;Aksi MT5 &rarr; <b style="color:#00E676;">EKSEKUSI BUY INSTAN</b>. Entry: $2,652.00 - $2,660.00, SL: $2,638.00, TP1: $2,688.00, TP2: $2,715.00. Dolar AS tertekan, emas melesat rally ke Resistance.<br>
+                                    • <b style="color:#f39c12;">JIKA DATA H-1 BERUBAH ARAH:</b> Pantau indikator leading di bawah ini sebelum open posisi pre-news!
+                                </div>
+                            </div>
+
+                            <!-- ==================== 5 ASPEK ANALISIS MENDALAM ==================== -->
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#00E676; font-weight:bold; margin:0 0 6px 0; font-size:13px;">🏛️ 1. ANALISA FUNDAMENTAL MAKRO (The Fed, Suku Bunga &amp; Dolar)</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• <b>Daya Beli & Suku Bunga Riil:</b> Inflasi konsumen yang melandai menurunkan suku bunga riil (real yield), secara mekanis memicu dorongan beli instan pada emas batangan.</div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#3498db; font-weight:bold; margin:0 0 6px 0; font-size:13px;">📊 2. ANALISA TEKNIKAL XAU/USD &amp; SMART MONEY CONCEPTS (SMC)</p>
+                                <div style="background:rgba(52,152,219,0.08); border:1px solid rgba(52,152,219,0.3); border-radius:8px; padding:10px; margin:8px 0;">
+                                    <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px;">
+                                        <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#00E676; box-shadow:0 0 8px #00E676;"></span>
+                                        <b style="color:#3498db; font-size:11px;">⚡ RADAR TEKNIKAL REAL-TIME (TICK LIVE &amp; STRUKTUR M1/M5)</b>
+                                    </div>
+                                    <div id="tech-desc-cpi" style="color:#c9d1d9; font-size:11px; line-height:1.7;">
+                                        Memuat analisa teknikal real-time...
+                                    </div>
+                                </div>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• Impuls vertikal instan. Penembusan Resistance 1 intraday dalam 1 menit pertama biasanya memicu reli lanjutan hingga penutupan sesi New York.</div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#e74c3c; font-weight:bold; margin:0 0 6px 0; font-size:13px;">🌍 3. ANALISA GEOPOLITIK &amp; SAFE-HAVEN CAPITAL FLOW</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• Kekhawatiran tarif impor yang memicu risiko inflasi luar negeri (imported inflation).</div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#f39c12; font-weight:bold; margin:0 0 6px 0; font-size:13px;">🔍 4. DATA-DATA TERKAIT &amp; DETEKTOR PERUBAHAN ARAH H-1</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• <b>Pengecekan Kritis H-1 (9 Des):</b><br>1. <b>Data PPI:</b> PPI telah rilis dingin di 0.3% (Actual < FC), membuktikan biaya input konsumen turun.<br>2. Pantau harga bensin ritel harian AAA.<br>👉 Bukti H-1 ini <b>MEMPERKUAT SINYAL BUY EMAS PRE-NEWS</b>!</div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px;">
+                                <p style="color:#9b59b6; font-weight:bold; margin:0 0 6px 0; font-size:13px;">⚡ 5. BERITA TERUPDATE REAL-TIME &amp; SENTIMEN WALL STREET</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• Analis Wall Street mencermati komponen SuperCore CPI (inflasi jasa inti di luar sektor perumahan).</div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <!-- ========== EVENT: GDP2 ========== -->
+                    <div onclick="toggleMateri('news-gdp2')" style="background:rgba(255,255,255,0.05); border-radius:10px; padding:14px; margin-bottom:10px; border-left:4px solid #e74c3c; cursor:pointer;">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <div>
+                                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                                    <span style="color:#f39c12; font-size:11px; font-weight:bold;">📅 23 DESEMBER 2026 | 20:30 WIB</span>
+                                    <span id="countdown-gdp2" style="background:rgba(243,156,18,0.15); color:#f39c12; font-family:monospace; padding:2px 6px; border-radius:4px; font-size:10px; font-weight:bold; border:1px solid rgba(243,156,18,0.3);">⏳ Menghitung...</span>
+                                </div>
+                                <h4 style="color:white; margin:4px 0 0;">🔴 GDP Final Q3 + Core PCE November — Double Release Akhir Tahun</h4>
+                                <div style="margin-top:8px;">
+                                    <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:bold;">
+                                        <span id="val-sell-gdp2" style="color:#e74c3c;">🔻 SELL 50%</span>
+                                        <span id="verdict-gdp2" style="color:#f39c12;">NETRAL / WAIT</span>
+                                        <span id="val-buy-gdp2" style="color:#00E676;">🔺 BUY 50%</span>
+                                    </div>
+                                    <div style="display:flex; height:8px; border-radius:4px; overflow:hidden; margin:6px 0;">
+                                        <div id="bar-sell-gdp2" style="width:50%; background:#e74c3c; transition:width 0.5s ease;"></div>
+                                        <div id="bar-buy-gdp2" style="width:50%; background:#00E676; transition:width 0.5s ease;"></div>
+                                    </div>
+                                </div>
+                                <div style="margin-top:8px; font-size:11px;">
+                                    <table style="width:100%; border-collapse:collapse; text-align:center;">
+                                        <tr style="color:#8b949e;">
+                                            <td style="text-align:left; padding:2px 0;">Data Forex Factory</td>
+                                            <td>Previous</td>
+                                            <td>Forecast</td>
+                                            <td>Actual</td>
+                                        </tr>
+                                        <tr style="border-top:1px solid rgba(255,255,255,0.08);">
+                                            <td style="text-align:left; color:#8b949e; padding:3px 4px 3px 0;">Headline USD (GDP2)</td>
+                                            <td id="cell-prev-gdp2" style="color:white; font-weight:bold;">Final</td>
+                                            <td id="cell-fc-gdp2" style="color:#f39c12; font-weight:bold;">3.3%</td>
+                                            <td id="cell-act-gdp2" style="color:#8b949e;">Belum rilis</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <span style="background:#e74c3c; color:white; padding:2px 8px; border-radius:4px; font-size:10px; font-weight:bold;">VERY HIGH IMPACT</span>
+                        </div>
+                    </div>
+
+                    <div id="news-gdp2" style="display:none;">
+                        <div class="card" style="padding:18px; margin-bottom:12px; border:1px solid rgba(243,156,18,0.25); background:rgba(13,17,23,0.95);">
+                            
+                            <!-- ==================== KARTU REKOMENDASI EKSEKUSI MT5 ==================== -->
+                            <div id="mt5-box-gdp2" style="background:linear-gradient(135deg, rgba(243,156,18,0.12), rgba(13,17,23,0.98)); border:2px solid #f39c12; border-radius:12px; padding:16px; margin-bottom:15px; box-shadow:0 4px 20px rgba(0,0,0,0.4);">
+                                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                                    <span style="font-size:11px; background:#f39c12; color:#0d1117; padding:3px 8px; border-radius:6px; font-weight:bold;">⚡ KEPUTUSAN MT5 PRE-NEWS &amp; POST-NEWS</span>
+                                    <span id="mt5-badge-gdp2" style="font-size:13px; font-weight:bold; color:#00E676;">🟢 BIAS PRE-NEWS: CONDONG BUY (Santa Claus Rally)</span>
+                                </div>
+                                <div style="color:#c9d1d9; font-size:12px; margin-top:8px; line-height:1.6;" id="mt5-reason-gdp2">
+                                    <b>Korelasi Angka:</b> Previous: <b>3.4%</b> | Forecast Konsensus: <b>3.3%</b>.<br>
+                                    <span style="color:#f39c12;">Analisis Pre-News:</span> Laporan penutup kuartal 3 menjelang libur Natal. Likuiditas tipis pasar akhir tahun mendukung pola reli musiman emas.
+                                </div>
+                                
+                                <!-- Grid Parameter Order MT5 -->
+                                <div style="margin-top:12px; display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; text-align:center;">
+                                    <div style="background:rgba(255,255,255,0.05); padding:8px; border-radius:8px; border:1px solid rgba(255,255,255,0.1);">
+                                        <div style="font-size:10px; color:#8b949e; font-weight:bold;">ENTRY AREA</div>
+                                        <b id="mt5-entry-gdp2" style="color:white; font-size:12px;">$2,658.00 - $2,664.00</b>
+                                    </div>
+                                    <div style="background:rgba(231,76,60,0.1); border:1px solid rgba(231,76,60,0.3); padding:8px; border-radius:8px;">
+                                        <div style="font-size:10px; color:#e74c3c; font-weight:bold;">STOP LOSS (SL)</div>
+                                        <b id="mt5-sl-gdp2" style="color:#e74c3c; font-size:12px;">$2,644.00</b>
+                                    </div>
+                                    <div style="background:rgba(0,230,118,0.1); border:1px solid rgba(0,230,118,0.3); padding:8px; border-radius:8px;">
+                                        <div style="font-size:10px; color:#00E676; font-weight:bold;">TAKE PROFIT 1</div>
+                                        <b id="mt5-tp1-gdp2" style="color:#00E676; font-size:12px;">$2,690.00</b>
+                                    </div>
+                                    <div style="background:rgba(0,230,118,0.1); border:1px solid rgba(0,230,118,0.3); padding:8px; border-radius:8px;">
+                                        <div style="font-size:10px; color:#00E676; font-weight:bold;">TAKE PROFIT 2</div>
+                                        <b id="mt5-tp2-gdp2" style="color:#00E676; font-size:12px;">$2,718.00</b>
+                                    </div>
+                                </div>
+
+                                <!-- Panduan Eksekusi Riil di MT5 -->
+                                <div style="margin-top:12px; background:rgba(0,0,0,0.5); padding:10px 12px; border-radius:8px; font-size:11px; line-height:1.7; border-left:3px solid #f39c12;">
+                                    <b style="color:#f39c12;">🎯 SKENARIO EKSEKUSI MT5 SAAT DATA FOREX FACTORY KELUAR:</b><br>
+                                    • <b style="color:#e74c3c;">JIKA ACTUAL &gt; FORECAST (Actual >= 3.5% / Angka Hijau di Forex Factory):</b><br>
+                                      &nbsp;&nbsp;Aksi MT5 &rarr; <b style="color:#e74c3c;">EKSEKUSI SELL INSTAN</b>. Entry: $2,672.00 - $2,678.00, SL: $2,690.00, TP1: $2,650.00, TP2: $2,630.00. Dolar AS menguat tajam, emas jatuh ke area Support.<br>
+                                    • <b style="color:#00E676;">JIKA ACTUAL &lt; FORECAST (Actual <= 3.1% / Angka Merah di Forex Factory):</b><br>
+                                      &nbsp;&nbsp;Aksi MT5 &rarr; <b style="color:#00E676;">EKSEKUSI BUY INSTAN</b>. Entry: $2,658.00 - $2,664.00, SL: $2,644.00, TP1: $2,690.00, TP2: $2,718.00. Dolar AS tertekan, emas melesat rally ke Resistance.<br>
+                                    • <b style="color:#f39c12;">JIKA DATA H-1 BERUBAH ARAH:</b> Pantau indikator leading di bawah ini sebelum open posisi pre-news!
+                                </div>
+                            </div>
+
+                            <!-- ==================== 5 ASPEK ANALISIS MENDALAM ==================== -->
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#00E676; font-weight:bold; margin:0 0 6px 0; font-size:13px;">🏛️ 1. ANALISA FUNDAMENTAL MAKRO (The Fed, Suku Bunga &amp; Dolar)</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• <b>Penutup Buku Kuartal:</b> Penyesuaian akhir laba korporasi dan pendapatan riil perorangan AS.<br>• <b>Dampak Suku Bunga:</b> Stabilitas angka GDP di bawah potensi inflasi memicu optimisme pemangkasan bunga di kuartal 1 tahun depan.</div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#3498db; font-weight:bold; margin:0 0 6px 0; font-size:13px;">📊 2. ANALISA TEKNIKAL XAU/USD &amp; SMART MONEY CONCEPTS (SMC)</p>
+                                <div style="background:rgba(52,152,219,0.08); border:1px solid rgba(52,152,219,0.3); border-radius:8px; padding:10px; margin:8px 0;">
+                                    <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px;">
+                                        <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#00E676; box-shadow:0 0 8px #00E676;"></span>
+                                        <b style="color:#3498db; font-size:11px;">⚡ RADAR TEKNIKAL REAL-TIME (TICK LIVE &amp; STRUKTUR M1/M5)</b>
+                                    </div>
+                                    <div id="tech-desc-gdp2" style="color:#c9d1d9; font-size:11px; line-height:1.7;">
+                                        Memuat analisa teknikal real-time...
+                                    </div>
+                                </div>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• Pola musiman Santa Claus Rally pada emas didukung oleh penataan portofolio akhir tahun (Year-End Window Dressing). Resistance berada di $2,690 - $2,720.</div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#e74c3c; font-weight:bold; margin:0 0 6px 0; font-size:13px;">🌍 3. ANALISA GEOPOLITIK &amp; SAFE-HAVEN CAPITAL FLOW</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• Risiko geopolitik penutupan tahun anggaran global memperkuat diversifikasi devisa ke emas batangan.</div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:14px; margin-bottom:12px;">
+                                <p style="color:#f39c12; font-weight:bold; margin:0 0 6px 0; font-size:13px;">🔍 4. DATA-DATA TERKAIT &amp; DETEKTOR PERUBAHAN ARAH H-1</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• <b>Pengecekan Kritis H-1 (22 Des):</b> Pantau <i>Final Wholesale Inventories</i> & <i>Consumer Confidence</i>.<br>👉 Jika inventaris menumpuk di H-1, proyeksi GDP final rawan direvisi turun -> <b>Memperkuat Sinyal BUY Emas</b>!</div>
+                            </div>
+
+                            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px;">
+                                <p style="color:#9b59b6; font-weight:bold; margin:0 0 6px 0; font-size:13px;">⚡ 5. BERITA TERUPDATE REAL-TIME &amp; SENTIMEN WALL STREET</p>
+                                <div style="color:#c9d1d9; font-size:12px; line-height:1.8;">• Penurunan volume transaksi pasar New York menjelang perayaan Natal.</div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <!-- ===================== RINGKASAN CHEAT SHEET (Dinonaktifkan Sementara) ===================== -->
+                <!--
+                <div class="card" style="margin-top:15px; padding:20px; border:1px solid rgba(243,156,18,0.3);">
+                    <h3 style="color:#f39c12; margin-bottom:10px;">⚡ Cheat Sheet Cepat: Arah Sinyal Setiap News</h3>
+                    <div style="font-size:12px; line-height:2.0; color:#8b949e;">
+                        <p><b style="color:white;">1. NFP (Non-Farm Payrolls):</b> Naik = <b style="color:#e74c3c;">SELL</b> | Turun = <b style="color:#00E676;">BUY</b></p>
+                        <p><b style="color:white;">2. CPI (Inflasi Konsumen):</b> Naik = <b style="color:#e74c3c;">SELL</b> | Turun = <b style="color:#00E676;">BUY</b></p>
+                        <p><b style="color:white;">3. PPI (Inflasi Produsen):</b> Naik = <b style="color:#e74c3c;">SELL</b> | Turun = <b style="color:#00E676;">BUY</b></p>
+                        <p><b style="color:white;">4. Retail Sales (Belanja Ritel):</b> Naik = <b style="color:#e74c3c;">SELL</b> | Turun = <b style="color:#00E676;">BUY</b></p>
+                        <p><b style="color:white;">5. FOMC (Suku Bunga The Fed):</b> Hawkish = <b style="color:#e74c3c;">SELL</b> | Dovish = <b style="color:#00E676;">BUY</b></p>
+                        <p><b style="color:white;">6. PCE (Inflasi Favorit Fed):</b> Naik = <b style="color:#e74c3c;">SELL</b> | Turun = <b style="color:#00E676;">BUY</b></p>
+                        <p><b style="color:white;">7. GDP (Pertumbuhan Ekonomi):</b> Naik = <b style="color:#e74c3c;">SELL</b> | Turun = <b style="color:#00E676;">BUY</b></p>
+                        <hr style="border-color:rgba(255,255,255,0.1); margin:8px 0;">
+                        <p><b style="color:white;">🏦 Obligasi (Yield US10Y) & DXY:</b> Naik = <b style="color:#e74c3c;">SELL Emas</b> | Turun = <b style="color:#00E676;">BUY Emas</b></p>
+                        <p><b style="color:white;">🌍 Geopolitik (Perang / Tarif):</b> Memanas = <b style="color:#00E676;">BUY Emas</b> | Damai = <b style="color:#e74c3c;">SELL Emas</b></p>
+                    </div>
+                </div>
+                -->
+
+                </div>
+
+                <!-- ===================== LIVE FINANCIAL & GEOPOLITICAL NEWS WIRE (TRADINGVIEW) ===================== -->
+                <div class="card" style="margin-top:20px; padding:18px; border:1px solid rgba(255,255,255,0.1);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                        <h3 style="color:#f39c12; margin:0; font-size:14px; display:flex; align-items:center; gap:8px;">
+                            <i class="fas fa-rss" style="color:#f39c12;"></i> Live News Wire & Flash Berita Pasar
+                        </h3>
+                        <span style="color:#00E676; font-size:10px; font-weight:bold;">● LIVE FEED</span>
+                    </div>
+                    <p style="color:#8b949e; font-size:11px; margin-bottom:12px;">Berita ekonomi makro, geopolitik, kebijakan bank sentral dan komoditas real-time langsung dari sumber pasar global.</p>
+                    <div id="live-news-timeline-container" style="height:420px; border-radius:8px; overflow:hidden;"></div>
+                </div>
+
+            </section>
+
+            <!-- Halaman Materi -->
+            <section id="materi" class="page">
+                <h2 class="page-title">Materi Edukasi</h2>
+
+                <!-- Materi 1: SMC -->
+                <div class="card materi-card" onclick="toggleMateri('materi1')">
+                    <i class="fas fa-book-open"></i>
+                    <div class="materi-info">
+                        <h3>Dasar Smart Money Concepts</h3>
+                        <p>Pelajari apa itu BOS, CHoCH, dan Order Block.</p>
+                    </div>
+                    <button class="btn-read">Baca</button>
+                </div>
+                <div id="materi1" class="materi-content" style="display:none;">
+                    <div class="card" style="padding:20px;">
+                        <h3 style="color:#00E676;">📘 Smart Money Concepts (SMC)</h3>
+                        <p style="color:#8b949e; line-height:1.8; margin-top:10px;">
+                            <b style="color:white;">Smart Money Concepts (SMC)</b> adalah pendekatan analisis teknikal yang berfokus pada pergerakan harga yang digerakkan oleh institusi besar (bank, hedge fund, market maker) — bukan oleh trader ritel biasa.
+                        </p>
+                        <h4 style="color:#f39c12; margin-top:15px;">🔹 BOS (Break of Structure)</h4>
+                        <p style="color:#8b949e; line-height:1.8;">
+                            BOS terjadi ketika harga <b style="color:white;">menembus level tertinggi (Higher High)</b> dalam tren naik, atau <b style="color:white;">menembus level terendah (Lower Low)</b> dalam tren turun. BOS mengkonfirmasi bahwa tren saat ini masih berlanjut. Contoh: Jika XAUUSD sedang uptrend dan harga menembus high sebelumnya, itu adalah BOS — sinyal bahwa buyer masih dominan.
+                        </p>
+                        <h4 style="color:#f39c12; margin-top:15px;">🔹 CHoCH (Change of Character)</h4>
+                        <p style="color:#8b949e; line-height:1.8;">
+                            CHoCH adalah kebalikan dari BOS. CHoCH terjadi ketika harga <b style="color:white;">gagal meneruskan tren</b> dan justru menembus struktur ke arah berlawanan. Ini adalah sinyal awal bahwa <b style="color:white;">tren akan berbalik arah (reversal)</b>. Contoh: Dalam uptrend, jika harga tiba-tiba menembus low sebelumnya, itu CHoCH — peringatan bahwa seller mulai mengambil alih.
+                        </p>
+                        <h4 style="color:#f39c12; margin-top:15px;">🔹 Order Block (OB)</h4>
+                        <p style="color:#8b949e; line-height:1.8;">
+                            Order Block adalah <b style="color:white;">zona harga tempat institusi besar menempatkan order dalam jumlah masif</b>. Biasanya terlihat sebagai candle terakhir sebelum pergerakan besar terjadi. Zona ini sering menjadi area di mana harga akan kembali (pullback) sebelum melanjutkan tren. Trader SMC menggunakan Order Block sebagai area entry yang presisi.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Materi 2: FVG -->
+                <div class="card materi-card" onclick="toggleMateri('materi2')">
+                    <i class="fas fa-chart-area"></i>
+                    <div class="materi-info">
+                        <h3>Memahami Fair Value Gap (FVG)</h3>
+                        <p>Cara entry sniper menggunakan FVG di TF M5.</p>
+                    </div>
+                    <button class="btn-read">Baca</button>
+                </div>
+                <div id="materi2" class="materi-content" style="display:none;">
+                    <div class="card" style="padding:20px;">
+                        <h3 style="color:#00E676;">📘 Fair Value Gap (FVG)</h3>
+                        <p style="color:#8b949e; line-height:1.8; margin-top:10px;">
+                            <b style="color:white;">Fair Value Gap (FVG)</b> adalah celah harga yang terbentuk ketika terjadi pergerakan impulsif yang sangat kuat, sehingga meninggalkan "gap" di antara 3 candle berturut-turut.
+                        </p>
+                        <h4 style="color:#f39c12; margin-top:15px;">🔹 Cara Mengidentifikasi FVG</h4>
+                        <p style="color:#8b949e; line-height:1.8;">
+                            Amati 3 candle berturut-turut. FVG Bullish terbentuk ketika <b style="color:white;">high candle ke-1 TIDAK menyentuh low candle ke-3</b>. Celah di antara keduanya adalah FVG. Ini menunjukkan bahwa pasar bergerak terlalu cepat dan belum sepenuhnya "mengisi" area tersebut.
+                        </p>
+                        <h4 style="color:#f39c12; margin-top:15px;">🔹 Cara Entry dengan FVG</h4>
+                        <p style="color:#8b949e; line-height:1.8;">
+                            Gunakan timeframe M5 atau M15. Tunggu harga <b style="color:white;">melakukan pullback (retrace) ke zona FVG</b>. Ketika harga menyentuh zona tersebut dan menunjukkan rejection (penolakan), itulah momen entry yang optimal. Pasang Stop Loss di bawah FVG zone dan Take Profit di high/low terdekat.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Materi 3: Risk Management -->
+                <div class="card materi-card" onclick="toggleMateri('materi3')">
+                    <i class="fas fa-shield-alt"></i>
+                    <div class="materi-info">
+                        <h3>Manajemen Risiko (Risk-Reward)</h3>
+                        <p>Rahasia konsisten profit meski winrate 40%.</p>
+                    </div>
+                    <button class="btn-read">Baca</button>
+                </div>
+                <div id="materi3" class="materi-content" style="display:none;">
+                    <div class="card" style="padding:20px;">
+                        <h3 style="color:#00E676;">📘 Manajemen Risiko & Risk-Reward Ratio</h3>
+                        <p style="color:#8b949e; line-height:1.8; margin-top:10px;">
+                            <b style="color:white;">Manajemen Risiko</b> adalah pondasi utama dalam trading. Tanpa manajemen risiko, bahkan strategi terbaik pun akan berujung pada kerugian besar (margin call).
+                        </p>
+                        <h4 style="color:#f39c12; margin-top:15px;">🔹 Aturan 1-2% Risk Per Trade</h4>
+                        <p style="color:#8b949e; line-height:1.8;">
+                            Jangan pernah mempertaruhkan lebih dari <b style="color:white;">1-2% dari total modal</b> dalam satu posisi trading. Contoh: Jika modal Anda $1.000, maka risiko maksimal per trade adalah $10-$20. Dengan aturan ini, Anda bisa mengalami 10 kali loss berturut-turut dan masih memiliki 80% modal.
+                        </p>
+                        <h4 style="color:#f39c12; margin-top:15px;">🔹 Risk-Reward Ratio (RRR)</h4>
+                        <p style="color:#8b949e; line-height:1.8;">
+                            RRR adalah perbandingan antara potensi kerugian (Stop Loss) dan potensi keuntungan (Take Profit). <b style="color:white;">RRR minimum yang disarankan adalah 1:2</b>. Artinya, jika SL Anda 10 pip, maka TP minimal harus 20 pip. Dengan RRR 1:2, Anda hanya perlu menang 40% dari total trade untuk tetap profit.
+                        </p>
+                        <h4 style="color:#f39c12; margin-top:15px;">🔹 Simulasi Profit</h4>
+                        <p style="color:#8b949e; line-height:1.8;">
+                            Dari 10 trade dengan RRR 1:2 dan risk $10/trade:<br>
+                            • 4 WIN × $20 = <b style="color:#00E676;">+$80</b><br>
+                            • 6 LOSS × $10 = <b style="color:#e74c3c;">-$60</b><br>
+                            • <b style="color:white;">Net Profit = +$20</b> (meski winrate hanya 40%!)
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Materi 4: Support & Resistance -->
+                <div class="card materi-card" onclick="toggleMateri('materi4')">
+                    <i class="fas fa-layer-group"></i>
+                    <div class="materi-info">
+                        <h3>Support & Resistance</h3>
+                        <p>Fondasi utama dalam membaca pergerakan harga.</p>
+                    </div>
+                    <button class="btn-read">Baca</button>
+                </div>
+                <div id="materi4" class="materi-content" style="display:none;">
+                    <div class="card" style="padding:20px;">
+                        <h3 style="color:#00E676;">📘 Support & Resistance</h3>
+                        <p style="color:#8b949e; line-height:1.8; margin-top:10px;">
+                            <b style="color:white;">Support</b> adalah level harga di mana tekanan beli cukup kuat untuk menghentikan penurunan harga. <b style="color:white;">Resistance</b> adalah level harga di mana tekanan jual cukup kuat untuk menghentikan kenaikan harga.
+                        </p>
+                        <h4 style="color:#f39c12; margin-top:15px;">🔹 Cara Menentukan S&R</h4>
+                        <p style="color:#8b949e; line-height:1.8;">
+                            Cari area di mana harga <b style="color:white;">berulang kali memantul (bounce)</b>. Semakin sering harga menguji (test) sebuah level tanpa menembusnya, semakin kuat level tersebut. Gunakan timeframe H1 atau H4 untuk menentukan S&R mayor, lalu gunakan M15 untuk entry presisi.
+                        </p>
+                        <h4 style="color:#f39c12; margin-top:15px;">🔹 Strategi Trading dengan S&R</h4>
+                        <p style="color:#8b949e; line-height:1.8;">
+                            <b style="color:#00E676;">Buy di Support:</b> Ketika harga mendekati level support dan menunjukkan candle rejection (pin bar, engulfing), itu sinyal beli.<br>
+                            <b style="color:#e74c3c;">Sell di Resistance:</b> Ketika harga mendekati resistance dan menunjukkan rejection, itu sinyal jual.<br>
+                            <b style="color:white;">Breakout:</b> Jika harga menembus S&R dengan volume besar, level tersebut berubah fungsi (support menjadi resistance, dan sebaliknya).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Materi 5: Pola Candlestick -->
+                                <div class="card materi-card" onclick="toggleMateri('materi5')">
+                    <i class="fas fa-fire"></i>
+                    <div class="materi-info">
+                        <h3>Pola Candlestick Penting &amp; Bentuk Visual</h3>
+                        <p>Kamus visual pola candle, anatomi, dan sinyal reversal.</p>
+                    </div>
+                    <button class="btn-read">Baca</button>
+                </div>
+                <div id="materi5" class="materi-content" style="display:none;">
+                    <div class="card" style="padding:20px;">
+                        <h3 style="color:#00E676; margin-bottom:6px;">📘 Panduan Visual Pola Candlestick Trading</h3>
+                        <p style="color:#8b949e; line-height:1.8; font-size:12px; margin-bottom:16px;">
+                            Candlestick adalah bahasa visual pasar yang merekam psikologi pertarungan antara <b style="color:#00E676;">Buyer (Pembeli)</b> dan <b style="color:#e74c3c;">Seller (Penjual)</b>. Memahami bentuk candle membantu Anda memprediksi arah pembalikan tren (reversal) dan kelanjutan momentum (continuation).
+                        </p>
+
+                        <!-- ==================== 1. ANATOMI CANDLESTICK ==================== -->
+                        <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:14px; margin-bottom:16px;">
+                            <h4 style="color:#f39c12; margin:0 0 10px 0; font-size:13px; display:flex; align-items:center; gap:6px;">
+                                <span>🕯️</span> 1. ANATOMI DASAR CANDLESTICK (BULLISH VS BEARISH)
+                            </h4>
+                            <div style="display:flex; justify-content:space-around; align-items:center; padding:10px 0; background:rgba(0,0,0,0.3); border-radius:8px; margin-bottom:10px;">
+                                <!-- SVG Bullish Candle -->
+                                <div style="text-align:center;">
+                                    <svg width="70" height="120" viewBox="0 0 70 120">
+                                        <!-- Upper wick -->
+                                        <line x1="35" y1="10" x2="35" y2="35" stroke="#00E676" stroke-width="2"/>
+                                        <text x="35" y="8" fill="#8b949e" font-size="7" text-anchor="middle">High</text>
+                                        <!-- Body -->
+                                        <rect x="20" y="35" width="30" height="50" fill="#00E676" rx="2"/>
+                                        <text x="16" y="42" fill="#00E676" font-size="7" text-anchor="end">Close</text>
+                                        <text x="16" y="80" fill="#00E676" font-size="7" text-anchor="end">Open</text>
+                                        <text x="35" y="62" fill="#0d1117" font-size="8" font-weight="bold" text-anchor="middle">BUY</text>
+                                        <!-- Lower wick -->
+                                        <line x1="35" y1="85" x2="35" y2="110" stroke="#00E676" stroke-width="2"/>
+                                        <text x="35" y="118" fill="#8b949e" font-size="7" text-anchor="middle">Low</text>
+                                    </svg>
+                                    <div style="color:#00E676; font-size:11px; font-weight:bold; margin-top:2px;">BULLISH (Naik)</div>
+                                    <div style="color:#8b949e; font-size:9px;">Close &gt; Open</div>
+                                </div>
+                                <!-- SVG Bearish Candle -->
+                                <div style="text-align:center;">
+                                    <svg width="70" height="120" viewBox="0 0 70 120">
+                                        <!-- Upper wick -->
+                                        <line x1="35" y1="10" x2="35" y2="35" stroke="#e74c3c" stroke-width="2"/>
+                                        <text x="35" y="8" fill="#8b949e" font-size="7" text-anchor="middle">High</text>
+                                        <!-- Body -->
+                                        <rect x="20" y="35" width="30" height="50" fill="#e74c3c" rx="2"/>
+                                        <text x="54" y="42" fill="#e74c3c" font-size="7" text-anchor="start">Open</text>
+                                        <text x="54" y="80" fill="#e74c3c" font-size="7" text-anchor="start">Close</text>
+                                        <text x="35" y="62" fill="white" font-size="8" font-weight="bold" text-anchor="middle">SELL</text>
+                                        <!-- Lower wick -->
+                                        <line x1="35" y1="85" x2="35" y2="110" stroke="#e74c3c" stroke-width="2"/>
+                                        <text x="35" y="118" fill="#8b949e" font-size="7" text-anchor="middle">Low</text>
+                                    </svg>
+                                    <div style="color:#e74c3c; font-size:11px; font-weight:bold; margin-top:2px;">BEARISH (Turun)</div>
+                                    <div style="color:#8b949e; font-size:9px;">Close &lt; Open</div>
+                                </div>
+                            </div>
+                            <div style="color:#c9d1d9; font-size:11px; line-height:1.7;">
+                                • <b style="color:white;">Real Body (Badan):</b> Rentang antara harga pembukaan (Open) dan penutupan (Close). Semakin tebal body, semakin kuat dominasi pihak tersebut.<br>
+                                • <b style="color:white;">Wick / Shadow (Sumbu/Ekor):</b> Jejak harga tertinggi (High) dan terendah (Low). Sumbu panjang mengindikasikan adanya <i>rejection</i> (penolakan harga) oleh pihak lawan.
+                            </div>
+                        </div>
+
+                        <!-- ==================== 2. POLA SINGLE CANDLE (REVERSAL TUNGGAL) ==================== -->
+                        <h4 style="color:#f39c12; margin:16px 0 10px 0; font-size:13px;">🔹 POLA REVERSAL TUNGGAL (SINGLE CANDLE)</h4>
+
+                        <!-- Pola 1: Hammer -->
+                        <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(0,230,118,0.25); border-radius:10px; padding:12px; margin-bottom:10px; display:flex; gap:12px; align-items:center;">
+                            <div style="flex-shrink:0; width:55px; text-align:center; background:rgba(0,0,0,0.4); padding:6px 0; border-radius:6px;">
+                                <svg width="45" height="75" viewBox="0 0 45 75">
+                                    <line x1="22" y1="8" x2="22" y2="15" stroke="#00E676" stroke-width="1.5"/>
+                                    <rect x="13" y="15" width="18" height="15" fill="#00E676" rx="2"/>
+                                    <line x1="22" y1="30" x2="22" y2="70" stroke="#00E676" stroke-width="2"/>
+                                </svg>
+                                <span style="font-size:9px; color:#00E676; font-weight:bold; display:block;">HAMMER</span>
+                            </div>
+                            <div style="flex-grow:1;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
+                                    <b style="color:#00E676; font-size:12px;">Hammer (Palu Bullish)</b>
+                                    <span style="background:rgba(0,230,118,0.2); color:#00E676; font-size:9px; padding:2px 6px; border-radius:4px; font-weight:bold;">SINYAL: BUY</span>
+                                </div>
+                                <div style="color:#c9d1d9; font-size:11px; line-height:1.6;">
+                                    • <b>Ciri:</b> Body kecil di puncak, ekor bawah sangat panjang (minimal 2x panjang body), ekor atas sangat pendek/tidak ada.<br>
+                                    • <b>Makna:</b> Seller sempat menekan harga jatuh, namun Buyer membalas dengan kekuatan masif. Muncul di area <b>Support / Order Block Demand</b> menandakan konfirmasi pembalikan naik (*Bullish Reversal*).
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pola 2: Shooting Star -->
+                        <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(231,76,60,0.25); border-radius:10px; padding:12px; margin-bottom:10px; display:flex; gap:12px; align-items:center;">
+                            <div style="flex-shrink:0; width:55px; text-align:center; background:rgba(0,0,0,0.4); padding:6px 0; border-radius:6px;">
+                                <svg width="45" height="75" viewBox="0 0 45 75">
+                                    <line x1="22" y1="5" x2="22" y2="45" stroke="#e74c3c" stroke-width="2"/>
+                                    <rect x="13" y="45" width="18" height="15" fill="#e74c3c" rx="2"/>
+                                    <line x1="22" y1="60" x2="22" y2="67" stroke="#e74c3c" stroke-width="1.5"/>
+                                </svg>
+                                <span style="font-size:9px; color:#e74c3c; font-weight:bold; display:block;">SHOOTING</span>
+                            </div>
+                            <div style="flex-grow:1;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
+                                    <b style="color:#e74c3c; font-size:12px;">Shooting Star (Bintang Jatuh Bearish)</b>
+                                    <span style="background:rgba(231,76,60,0.2); color:#e74c3c; font-size:9px; padding:2px 6px; border-radius:4px; font-weight:bold;">SINYAL: SELL</span>
+                                </div>
+                                <div style="color:#c9d1d9; font-size:11px; line-height:1.6;">
+                                    • <b>Ciri:</b> Ekor atas sangat panjang ke atas, body kecil di dasar, ekor bawah sangat pendek/nihil.<br>
+                                    • <b>Makna:</b> Buyer mencoba memecahkan harga baru ke atas, namun dihantam oleh aksi jual institusional. Terbentuk di area <b>Resistance / Supply Zone</b> menandakan pembalikan turun tajam.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pola 3: Doji & Dragonfly/Gravestone -->
+                        <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(243,156,18,0.25); border-radius:10px; padding:12px; margin-bottom:14px; display:flex; gap:12px; align-items:center;">
+                            <div style="flex-shrink:0; width:55px; text-align:center; background:rgba(0,0,0,0.4); padding:6px 0; border-radius:6px;">
+                                <svg width="45" height="75" viewBox="0 0 45 75">
+                                    <line x1="22" y1="8" x2="22" y2="67" stroke="#f39c12" stroke-width="2"/>
+                                    <line x1="12" y1="37" x2="32" y2="37" stroke="#f39c12" stroke-width="3"/>
+                                </svg>
+                                <span style="font-size:9px; color:#f39c12; font-weight:bold; display:block;">DOJI</span>
+                            </div>
+                            <div style="flex-grow:1;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
+                                    <b style="color:#f39c12; font-size:12px;">Doji (Keseimbangan / Indecision)</b>
+                                    <span style="background:rgba(243,156,18,0.2); color:#f39c12; font-size:9px; padding:2px 6px; border-radius:4px; font-weight:bold;">WAIT / REVERSAL</span>
+                                </div>
+                                <div style="color:#c9d1d9; font-size:11px; line-height:1.6;">
+                                    • <b>Ciri:</b> Harga Open dan Close hampir persis sama (body berupa garis tipis).<br>
+                                    • <b>Makna:</b> Kekuatan Buyer dan Seller seimbang 50:50. Jika muncul setelah tren panjang, menandakan tren mulai melemah dan rawan berbalik arah. Tunggu konfirmasi candle berikutnya sebelum entri.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ==================== 3. POLA DUA CANDLE (ENGULFING & TWEEZER) ==================== -->
+                        <h4 style="color:#f39c12; margin:16px 0 10px 0; font-size:13px;">🔹 POLA GANDA (DUAL CANDLE REVERSAL)</h4>
+
+                        <!-- Bullish Engulfing -->
+                        <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(0,230,118,0.25); border-radius:10px; padding:12px; margin-bottom:10px; display:flex; gap:12px; align-items:center;">
+                            <div style="flex-shrink:0; width:55px; text-align:center; background:rgba(0,0,0,0.4); padding:6px 0; border-radius:6px;">
+                                <svg width="50" height="75" viewBox="0 0 50 75">
+                                    <!-- Candle 1 Merah Kecil -->
+                                    <line x1="15" y1="20" x2="15" y2="55" stroke="#e74c3c" stroke-width="1.5"/>
+                                    <rect x="10" y="27" width="10" height="20" fill="#e74c3c" rx="1"/>
+                                    <!-- Candle 2 Hijau Besar -->
+                                    <line x1="35" y1="8" x2="35" y2="67" stroke="#00E676" stroke-width="1.5"/>
+                                    <rect x="27" y="15" width="16" height="45" fill="#00E676" rx="2"/>
+                                </svg>
+                                <span style="font-size:9px; color:#00E676; font-weight:bold; display:block;">B-ENGULFING</span>
+                            </div>
+                            <div style="flex-grow:1;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
+                                    <b style="color:#00E676; font-size:12px;">Bullish Engulfing</b>
+                                    <span style="background:rgba(0,230,118,0.2); color:#00E676; font-size:9px; padding:2px 6px; border-radius:4px; font-weight:bold;">SINYAL: KUAT BUY</span>
+                                </div>
+                                <div style="color:#c9d1d9; font-size:11px; line-height:1.6;">
+                                    • <b>Ciri:</b> Candle merah kecil diikuti oleh candle hijau bertubuh besar yang sepenuhnya "menelan" (engulf) badan candle merah sebelumnya.<br>
+                                    • <b>Aksi Trading:</b> Menandakan pergeseran kontrol mutlak ke tangan Buyer. Area Open candle hijau menjadi zona Order Block ideal untuk penempatan Stop Loss.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bearish Engulfing -->
+                        <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(231,76,60,0.25); border-radius:10px; padding:12px; margin-bottom:14px; display:flex; gap:12px; align-items:center;">
+                            <div style="flex-shrink:0; width:55px; text-align:center; background:rgba(0,0,0,0.4); padding:6px 0; border-radius:6px;">
+                                <svg width="50" height="75" viewBox="0 0 50 75">
+                                    <!-- Candle 1 Hijau Kecil -->
+                                    <line x1="15" y1="20" x2="15" y2="55" stroke="#00E676" stroke-width="1.5"/>
+                                    <rect x="10" y="27" width="10" height="20" fill="#00E676" rx="1"/>
+                                    <!-- Candle 2 Merah Besar -->
+                                    <line x1="35" y1="8" x2="35" y2="67" stroke="#e74c3c" stroke-width="1.5"/>
+                                    <rect x="27" y="15" width="16" height="45" fill="#e74c3c" rx="2"/>
+                                </svg>
+                                <span style="font-size:9px; color:#e74c3c; font-weight:bold; display:block;">S-ENGULFING</span>
+                            </div>
+                            <div style="flex-grow:1;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
+                                    <b style="color:#e74c3c; font-size:12px;">Bearish Engulfing</b>
+                                    <span style="background:rgba(231,76,60,0.2); color:#e74c3c; font-size:9px; padding:2px 6px; border-radius:4px; font-weight:bold;">SINYAL: KUAT SELL</span>
+                                </div>
+                                <div style="color:#c9d1d9; font-size:11px; line-height:1.6;">
+                                    • <b>Ciri:</b> Candle hijau kecil ditelan secara agresif oleh candle merah tebal.<br>
+                                    • <b>Aksi Trading:</b> Menandakan pembongkaran posisi beli oleh institusi besar. Sinyal entri Sell optimal diambil saat harga melakukan retest tipis ke 50% body candle merah.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ==================== 4. POLA TIGA CANDLE (MORNING & EVENING STAR) ==================== -->
+                        <h4 style="color:#f39c12; margin:16px 0 10px 0; font-size:13px;">🔹 POLA TIGA CANDLE (STAR FORMATION)</h4>
+
+                        <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:12px; margin-bottom:14px;">
+                            <div style="display:flex; justify-content:space-around; align-items:center; padding:10px 0; background:rgba(0,0,0,0.3); border-radius:8px; margin-bottom:8px;">
+                                <!-- Morning Star -->
+                                <div style="text-align:center;">
+                                    <svg width="75" height="70" viewBox="0 0 75 70">
+                                        <!-- C1 Red -->
+                                        <line x1="16" y1="10" x2="16" y2="50" stroke="#e74c3c" stroke-width="1.5"/>
+                                        <rect x="11" y="15" width="10" height="28" fill="#e74c3c" rx="1"/>
+                                        <!-- C2 Small Star -->
+                                        <line x1="38" y1="42" x2="38" y2="65" stroke="#f39c12" stroke-width="1.5"/>
+                                        <rect x="33" y="48" width="10" height="8" fill="#f39c12" rx="1"/>
+                                        <!-- C3 Green -->
+                                        <line x1="60" y1="12" x2="60" y2="52" stroke="#00E676" stroke-width="1.5"/>
+                                        <rect x="55" y="18" width="10" height="28" fill="#00E676" rx="1"/>
+                                    </svg>
+                                    <div style="color:#00E676; font-size:10px; font-weight:bold;">MORNING STAR</div>
+                                    <span style="font-size:8.5px; color:#00E676;">Bullish Reversal (BUY)</span>
+                                </div>
+                                <!-- Evening Star -->
+                                <div style="text-align:center;">
+                                    <svg width="75" height="70" viewBox="0 0 75 70">
+                                        <!-- C1 Green -->
+                                        <line x1="16" y1="18" x2="16" y2="58" stroke="#00E676" stroke-width="1.5"/>
+                                        <rect x="11" y="24" width="10" height="28" fill="#00E676" rx="1"/>
+                                        <!-- C2 Small Star -->
+                                        <line x1="38" y1="5" x2="38" y2="28" stroke="#f39c12" stroke-width="1.5"/>
+                                        <rect x="33" y="12" width="10" height="8" fill="#f39c12" rx="1"/>
+                                        <!-- C3 Red -->
+                                        <line x1="60" y1="18" x2="60" y2="58" stroke="#e74c3c" stroke-width="1.5"/>
+                                        <rect x="55" y="24" width="10" height="28" fill="#e74c3c" rx="1"/>
+                                    </svg>
+                                    <div style="color:#e74c3c; font-size:10px; font-weight:bold;">EVENING STAR</div>
+                                    <span style="font-size:8.5px; color:#e74c3c;">Bearish Reversal (SELL)</span>
+                                </div>
+                            </div>
+                            <div style="color:#c9d1d9; font-size:11px; line-height:1.7;">
+                                • <b style="color:#00E676;">Morning Star:</b> Candle merah panjang &rarr; candle kecil di lembah (tanda lelah) &rarr; candle hijau panjang yang menembus lebih dari 50% candle merah. Sinyal beli terkonfirmasi kuat.<br>
+                                • <b style="color:#e74c3c;">Evening Star:</b> Candle hijau panjang &rarr; candle kecil di puncak &rarr; candle merah panjang yang anjlok ke bawah. Sinyal jual terkonfirmasi kuat.
+                            </div>
+                        </div>
+
+                        <!-- ==================== 5. CANDLE KHUSUS SMC (LIQUIDITY SWEEP) ==================== -->
+                        <div style="background:rgba(47,129,247,0.08); border:1px solid rgba(47,129,247,0.3); border-radius:10px; padding:12px;">
+                            <h4 style="color:#2f81f7; margin:0 0 6px 0; font-size:13px; display:flex; align-items:center; gap:6px;">
+                                <span>🎯</span> 5. CANDLE KHUSUS SMART MONEY: LIQUIDITY SWEEP &amp; FVG
+                            </h4>
+                            <div style="color:#c9d1d9; font-size:11px; line-height:1.7;">
+                                • <b style="color:white;">Liquidity Sweep (Stop Hunt):</b> Candle dengan ekor sangat panjang yang sengaja menembus level High/Low sebelumnya untuk memicu Stop Loss trader ritel, namun penutupan body-nya ditarik kembali ke dalam rentang. Ini adalah sinyal bahwa institusi telah selesai mengumpulkan likuiditas.<br>
+                                • <b style="color:white;">Imbalance / Displacement:</b> Candle raksasa dengan body penuh tanpa sumbu panjang yang muncul sesaat setelah rilis berita makroekonomi (seperti NFP atau CPI). Candle ini meninggalkan celah Fair Value Gap (FVG) yang menjadi target retest harga berikutnya.
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Halaman Akun -->
+            <section id="account" class="page">
+                
+                <!-- Tampilan Login / Register -->
+                <div id="login-container" style="display: none; padding: 20px; text-align: center;">
+                    <i class="fas fa-user-shield" style="font-size: 60px; color: #f39c12; margin-bottom: 20px; margin-top: 30px;"></i>
+                    <h2 style="color: white; margin-bottom: 25px;">Masuk / Daftar Akun</h2>
+                    <input type="text" id="login-name" placeholder="Nama Lengkap Anda" style="width: 100%; padding: 15px; margin-bottom: 15px; background: #0d1117; border: 1px solid #30363d; color: white; border-radius: 8px; font-size: 16px;">
+                    <input type="text" id="login-password" placeholder="Kata Sandi" autocomplete="off" style="-webkit-text-security: disc; width: 100%; padding: 15px; margin-bottom: 25px; background: #0d1117; border: 1px solid #30363d; color: white; border-radius: 8px; font-size: 16px;">
+                    <button onclick="handleLogin()" style="width: 100%; padding: 15px; background: #f39c12; color: #0d1117; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; font-size: 16px;">Mulai Trading Sekarang</button>
+                    <p style="color: #8b949e; margin-top: 20px; font-size: 13px; line-height: 1.5;">Aplikasi ini dilindungi oleh Enkripsi PWA. Data akun Anda tersimpan aman secara lokal di perangkat ini.</p>
+                </div>
+
+                <!-- Tampilan Profil -->
+                <div id="profile-container" style="display: none;">
+                    <div class="profile-header">
+                        <div class="avatar"><i class="fas fa-user-circle"></i></div>
+                        <h2 id="profile-name">Fikri Adam</h2>
+                        <p>Trader Eksklusif - SmartTrade AI</p>
+                        <span class="badge-vip">Member VIP</span>
+                    </div>
+                    <div class="menu-list">
+                        <div class="menu-item" onclick="openModal('modal-pengaturan')">
+                            <i class="fas fa-cog"></i> Pengaturan
+                        </div>
+                        <div class="menu-item" onclick="openModal('modal-bantuan')">
+                            <i class="fas fa-headset"></i> Bantuan & Support
+                        </div>
+                        <div class="menu-item" onclick="openModal('modal-tentang')">
+                            <i class="fas fa-info-circle"></i> Tentang Aplikasi
+                        </div>
+                        <div class="menu-item logout" onclick="handleLogout()">
+                            <i class="fas fa-sign-out-alt"></i> Keluar
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- ==================== MODALS ==================== -->
+
+        <!-- MODAL: Pengaturan -->
+        <div id="modal-pengaturan" class="modal-overlay" onclick="closeModal(event, 'modal-pengaturan')">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-cog"></i> Pengaturan</h3>
+                    <button class="modal-close" onclick="closeModalForce('modal-pengaturan')">&times;</button>
+                </div>
+                <div class="modal-body" style="color: white; line-height: 1.6;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom:1px solid #30363d; padding-bottom:10px;">
+                        <span>Notifikasi Sinyal Baru</span>
+                        <input type="checkbox" checked style="width:20px; height:20px;">
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom:1px solid #30363d; padding-bottom:10px;">
+                        <span>Mode Gelap (Dark Mode)</span>
+                        <input type="checkbox" checked style="width:20px; height:20px;">
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom:1px solid #30363d; padding-bottom:10px;">
+                        <span>Suara Peringatan</span>
+                        <input type="checkbox" checked style="width:20px; height:20px;">
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom:1px solid #30363d; padding-bottom:10px;">
+                        <span>Update Harga Live</span>
+                        <span style="color:var(--primary); font-size:0.8rem;">2 Detik (Tercepat)</span>
+                    </div>
+                    <p style="font-size:0.8rem; color:var(--text-muted); text-align:center; margin-top:20px;">Semua pengaturan telah dioptimalkan secara otomatis untuk akun VIP.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: Bantuan & Support -->
+        <div id="modal-bantuan" class="modal-overlay" onclick="closeModal(event, 'modal-bantuan')">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-headset"></i> Bantuan & Support</h3>
+                    <button class="modal-close" onclick="closeModalForce('modal-bantuan')">&times;</button>
+                </div>
+                <div class="modal-body" style="color: white; line-height: 1.6;">
+                    <p>Butuh bantuan teknis atau memiliki pertanyaan seputar cara menggunakan sinyal?</p>
+                    <div style="background:var(--bg-color); padding:15px; border-radius:8px; margin-top:15px; text-align:center;">
+                        <i class="fab fa-whatsapp" style="font-size:2rem; color:#25D366; margin-bottom:10px;"></i>
+                        <h4 style="margin-bottom:5px;">Customer Service 24/7</h4>
+                        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:15px;">Tim kami siap membantu Anda kapan saja.</p>
+                        <button style="background:#25D366; color:white; border:none; padding:10px 20px; border-radius:5px; font-weight:bold; cursor:pointer; width:100%;">Hubungi via WhatsApp</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: Tentang Aplikasi -->
+        <div id="modal-tentang" class="modal-overlay" onclick="closeModal(event, 'modal-tentang')">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-info-circle"></i> Tentang Aplikasi</h3>
+                    <button class="modal-close" onclick="closeModalForce('modal-tentang')">&times;</button>
+                </div>
+                <div class="modal-body" style="color: white; line-height: 1.6; text-align:center;">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1000/1000185.png" width="80" style="margin-bottom:15px; filter: drop-shadow(0 0 10px var(--primary));">
+                    <h3 style="margin-bottom:5px; color:var(--primary);">SmartTrade Zone Signal</h3>
+                    <p style="font-size:0.9rem; margin-bottom:20px;">Versi 2.0 (Pro Edition)</p>
+                    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:15px; text-align:left;">
+                        Aplikasi ini dikembangkan oleh <strong>Fikri Adam</strong> sebagai bagian dari tugas perkuliahan <strong>Intelligent System</strong> (Dosen: Desti Fitriati, S. Kom., M. Kom) di Universitas Pancasila.
+                    </p>
+                    <p style="font-size:0.85rem; color:var(--text-muted); text-align:left;">
+                        Sistem ini menggunakan algoritma deteksi Price Action dan zona Supply & Demand berbasis AI secara live dari bursa untuk memberikan sinyal yang presisi.
+                    </p>
+                    <div style="margin-top:20px; font-size:0.7rem; color:#666;">&copy; 2026 Hak Cipta Dilindungi.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: Kalender Ekonomi Real-Time -->
+        <div id="modal-kalender" class="modal-overlay" onclick="closeModal(event, 'modal-kalender')">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-calendar"></i> Kalender Ekonomi</h3>
+                    <button class="modal-close" onclick="closeModalForce('modal-kalender')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="econ-calendar" style="height:500px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: Riwayat Signal -->
+        <div id="modal-riwayat" class="modal-overlay" onclick="closeModal(event, 'modal-riwayat')">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-history"></i> Riwayat Signal</h3>
+                    <button class="modal-close" onclick="closeModalForce('modal-riwayat')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="signal-history">
+                        <!-- Will be populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: Berita Ekonomi -->
+        <div id="modal-berita" class="modal-overlay" onclick="closeModal(event, 'modal-berita')">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-newspaper"></i> Berita Pasar</h3>
+                    <button class="modal-close" onclick="closeModalForce('modal-berita')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="news-timeline" style="height:500px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: Kalkulator Money Management -->
+        <div id="modal-kalkulator" class="modal-overlay" onclick="closeModal(event, 'modal-kalkulator')">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-calculator"></i> Kalkulator Risiko</h3>
+                    <button class="modal-close" onclick="closeModalForce('modal-kalkulator')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="calc-form">
+                        <label>Saldo Akun (USD)</label>
+                        <input type="number" id="calc-balance" placeholder="1000" value="1000">
+                        
+                        <label>Risiko per Trade (%)</label>
+                        <input type="number" id="calc-risk" placeholder="2" value="2" step="0.5">
+                        
+                        <label>Stop Loss (Pips / Points)</label>
+                        <input type="number" id="calc-sl" placeholder="100" value="100">
+                        
+                        <label>Instrumen</label>
+                        <select id="calc-instrument">
+                            <option value="xau">XAUUSD (Emas)</option>
+                            <option value="btc">BTCUSD (Bitcoin)</option>
+                            <option value="forex">Forex (EUR/GBP/dll)</option>
+                        </select>
+                        
+                        <button class="btn-calc" onclick="calculateRisk()">Hitung</button>
+                        
+                        <div id="calc-result" class="calc-result" style="display:none;">
+                            <div class="result-item">
+                                <span>Risiko Maksimal ($)</span>
+                                <strong id="res-risk">-</strong>
+                            </div>
+                            <div class="result-item">
+                                <span>Lot Size yang Aman</span>
+                                <strong id="res-lot">-</strong>
+                            </div>
+                            <div class="result-item">
+                                <span>Potensi Profit (1:2 RR)</span>
+                                <strong id="res-profit" style="color: #00E676;">-</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="#" class="nav-item active" data-target="home">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </a>
+            <a href="#" class="nav-item" data-target="signal">
+                <i class="fas fa-bolt"></i>
+                <span>Signal</span>
+            </a>
+            <a href="#" class="nav-item" data-target="analysis">
+                <i class="fas fa-chart-pie"></i>
+                <span>Analisis</span>
+            </a>
+            <a href="#" class="nav-item" data-target="materi">
+                <i class="fas fa-book"></i>
+                <span>Materi</span>
+            </a>
+            <a href="#" class="nav-item" data-target="account">
+                <i class="fas fa-user"></i>
+                <span>Akun</span>
+            </a>
+        </nav>
+    </div>
+    
+    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+    <script src="app.js"></script>
+    
+    <!-- Register Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('Service Worker terdaftar!', reg))
+                    .catch(err => console.log('Gagal mendaftar Service Worker', err));
+            });
+        }
+    </script>
+    <!-- PWA Install Script (Dinonaktifkan sementara sesuai permintaan) -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+
+        // Tombol INSTALL APLIKASI dinonaktifkan sementara.
+        // Dapat diaktifkan kembali kapan saja saat Anda ingin mendownload aplikasi.
+        /*
+        let deferredPrompt;
+        const installBtn = document.createElement('button');
+        installBtn.style.cssText = 'position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#00e676; color:#0d1117; border:none; padding:15px 30px; border-radius:30px; font-weight:bold; font-size:16px; box-shadow:0 4px 15px rgba(0,230,118,0.4); z-index:9999; display:none; cursor:pointer;';
+        installBtn.innerHTML = '<i class="fas fa-download"></i> INSTALL APLIKASI';
+        document.body.appendChild(installBtn);
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            installBtn.style.display = 'block';
+        });
+
+        installBtn.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    installBtn.style.display = 'none';
+                }
+                deferredPrompt = null;
+            }
+        });
+        */
+    </script>
+
+
+<script>
+// ===================== SISTEM TOGGLE MATERI EDUKASI =====================
+function toggleMateri(id) {
+    const el = document.getElementById(id);
+    if (el.style.display === 'none') {
+        el.style.display = 'block';
+        el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } else {
+        el.style.display = 'none';
+    }
+}
+</script>
+
+<script>
+// ===================== SISTEM TOAST NOTIFIKASI =====================
+function showToast(message) {
+    let toast = document.getElementById('custom-toast');
+    if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'custom-toast';
+        toast.style.cssText = 'position:fixed; bottom:80px; left:50%; transform:translateX(-50%); background:#f39c12; color:#0d1117; padding:12px 24px; border-radius:30px; font-weight:bold; font-size:14px; box-shadow:0 4px 15px rgba(243,156,18,0.4); z-index:10000; opacity:0; transition:opacity 0.3s ease; pointer-events:none; text-align:center; min-width:250px;';
+        document.body.appendChild(toast);
+    }
+    toast.innerText = message;
+    toast.style.opacity = '1';
+    setTimeout(() => {
+        toast.style.opacity = '0';
+    }, 3000);
+}
+
+// ===================== SISTEM LOGIN / REGISTER =====================
+const loginContainer = document.getElementById('login-container');
+const profileContainer = document.getElementById('profile-container');
+const profileName = document.getElementById('profile-name');
+
+function checkLoginStatus() {
+    const savedUser = localStorage.getItem('smartTradeUser');
+    const bottomNav = document.querySelector('.bottom-nav');
+    if (savedUser) {
+        profileName.innerText = savedUser;
+        loginContainer.style.display = 'none';
+        profileContainer.style.display = 'block';
+        if(bottomNav) bottomNav.style.display = 'flex';
+        if (document.getElementById('account').classList.contains('active') && document.getElementById('login-name').value !== '') { 
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('home').classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.querySelector('[data-target="home"]').classList.add('active');
+        }
+    } else {
+        loginContainer.style.display = 'block';
+        profileContainer.style.display = 'none';
+        if(bottomNav) bottomNav.style.display = 'none';
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('account').classList.add('active');
+    }
+}
+
+function handleLogin() {
+    const nameInput = document.getElementById('login-name').value.trim();
+    const passInput = document.getElementById('login-password').value.trim();
+    if (nameInput === '' || passInput === '') {
+        showToast('Silakan masukkan Nama Lengkap dan Kata Sandi!');
+        return;
+    }
+    localStorage.setItem('smartTradeUser', nameInput);
+    showToast('Berhasil Masuk! Selamat datang, ' + nameInput);
+    document.getElementById('login-name').value = '';
+    document.getElementById('login-password').value = '';
+    checkLoginStatus();
+}
+
+function handleLogout() {
+    // Buat modal konfirmasi custom (tanpa domain Vercel)
+    const overlay = document.createElement('div');
+    overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:99999;display:flex;align-items:center;justify-content:center;';
+    const box = document.createElement('div');
+    box.style.cssText = 'background:#1c2333;border-radius:16px;padding:30px;text-align:center;max-width:300px;width:85%;box-shadow:0 8px 30px rgba(0,0,0,0.5);';
+    box.innerHTML = '<div style="font-size:40px;margin-bottom:15px;">⚠️</div><h3 style="color:white;margin-bottom:10px;">Konfirmasi Keluar</h3><p style="color:#8b949e;margin-bottom:25px;font-size:14px;">Apakah Anda yakin ingin keluar dari aplikasi?</p><div style="display:flex;gap:10px;justify-content:center;"><button id="btn-batal" style="flex:1;padding:12px;border-radius:8px;border:1px solid #30363d;background:transparent;color:white;font-weight:bold;cursor:pointer;">Batal</button><button id="btn-keluar" style="flex:1;padding:12px;border-radius:8px;border:none;background:#e74c3c;color:white;font-weight:bold;cursor:pointer;">Keluar</button></div>';
+    overlay.appendChild(box);
+    document.body.appendChild(overlay);
+    document.getElementById('btn-batal').onclick = () => overlay.remove();
+    document.getElementById('btn-keluar').onclick = () => {
+        overlay.remove();
+        localStorage.removeItem('smartTradeUser');
+        checkLoginStatus();
+    };
+}
+checkLoginStatus();
+</script>
+</body>
+</html>
