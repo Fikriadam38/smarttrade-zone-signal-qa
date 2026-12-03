@@ -5,11 +5,11 @@
     },
     "item": [
       {
-        "id": "37d2deab-98c0-4ee8-b24a-2b7bc4e32317",
+        "id": "7c80f11b-592a-4a00-9e52-af0c65963e7e",
         "name": "01. Modul Auth & Health",
         "item": [
           {
-            "id": "62f54dbe-10df-44a0-88ec-1a5b4c7ccb11",
+            "id": "9cb8c8b7-56df-4b01-adf6-3f1569ccb62c",
             "name": "01.1 GET /api/health - Cek Status Staging Server (Positive)",
             "request": {
               "url": {
@@ -30,7 +30,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "f1a9a753-1d97-4e60-9d72-bbc20e7469bd",
+                  "id": "54147556-0aef-4616-8bdc-b4245bfe9974",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code harus 200 OK', () => pm.response.to.have.status(200));",
@@ -39,13 +39,13 @@
                     "pm.test('Respons sesuai JSON Schema Health', () => pm.response.to.have.jsonSchema(schema));",
                     "pm.test('Status service ok', () => pm.expect(pm.response.json().status).to.eql('ok'));"
                   ],
-                  "_lastExecutionId": "7b828843-d0f6-4798-98ba-71a5bf77bcb6"
+                  "_lastExecutionId": "0c25afd4-72a8-4dd8-a760-339ce702e33e"
                 }
               }
             ]
           },
           {
-            "id": "c86160ea-da8d-49a4-9feb-f21fceb21e25",
+            "id": "dc712bd5-f21a-4413-830e-75929ae1b2a0",
             "name": "01.2 POST /api/auth/register - Daftar User Valid (Positive)",
             "request": {
               "url": {
@@ -77,7 +77,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "8a2b90a7-6040-4b47-86d5-28326acb6e16",
+                  "id": "bcaa53d2-9ef4-426e-83b3-64069d6ce6c4",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 201 Created', () => pm.response.to.have.status(201));",
@@ -89,13 +89,13 @@
                     "  pm.expect(json.data.email).to.eql('new.trader@smarttrade.local');",
                     "});"
                   ],
-                  "_lastExecutionId": "eb0b35c0-7969-4209-9dfa-c5c9654b77f1"
+                  "_lastExecutionId": "f2d05a27-2264-4b5a-919a-d3f40b4bc56b"
                 }
               }
             ]
           },
           {
-            "id": "0f141616-2856-49d2-82c2-f7c96be10030",
+            "id": "253c484b-c7b6-4ff7-a2ca-423df4312294",
             "name": "01.3 POST /api/auth/register - Email Duplikat (Negative 409)",
             "request": {
               "url": {
@@ -127,19 +127,19 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "9601ea5f-bdf9-4da0-a357-dfb20e14a8b9",
+                  "id": "1a737811-1f51-41bf-8fd4-1f202c86e780",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 409 Conflict untuk email duplikat', () => pm.response.to.have.status(409));",
                     "pm.test('Pesan error status error', () => pm.expect(pm.response.json().status).to.eql('error'));"
                   ],
-                  "_lastExecutionId": "4a99547e-769b-4526-820c-71ea6406b4af"
+                  "_lastExecutionId": "35702399-18fb-4192-965d-132e9233a4e6"
                 }
               }
             ]
           },
           {
-            "id": "fc1dba51-f7ae-4e40-87e7-e0ce85edc2a8",
+            "id": "f054379b-a6ca-4dba-9ecf-565b146d3acf",
             "name": "01.4 POST /api/auth/login - Login & Request Chaining Token (Positive)",
             "request": {
               "url": {
@@ -171,7 +171,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "4e04fc45-322b-41d1-bf1c-5998c2b34248",
+                  "id": "2af9992d-9461-4d6d-a5aa-f7b092a2b539",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -184,13 +184,13 @@
                     "  pm.environment.set('token', res.token);",
                     "});"
                   ],
-                  "_lastExecutionId": "2be79708-254b-4426-b60a-aed5ed679e1a"
+                  "_lastExecutionId": "390b8bbd-1783-4efb-861a-ed00c0533989"
                 }
               }
             ]
           },
           {
-            "id": "2e5cce10-5fbd-4534-bc40-bab517292c20",
+            "id": "36e065e6-424b-48b8-9161-412ddfb36339",
             "name": "01.5 POST /api/auth/login - Password Salah (Negative 401)",
             "request": {
               "url": {
@@ -222,19 +222,19 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "cd35ee5d-be90-408b-94e5-8ae73230a664",
+                  "id": "16fee11f-4a10-4489-a788-3fefa96cf0ea",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 401 Unauthorized', () => pm.response.to.have.status(401));",
                     "pm.test('Respons memuat field error', () => pm.expect(pm.response.json().error).to.be.a('string'));"
                   ],
-                  "_lastExecutionId": "edd12717-f762-4b22-879b-95949180c733"
+                  "_lastExecutionId": "b7805e6d-28d8-4f7c-89ee-b737877920e2"
                 }
               }
             ]
           },
           {
-            "id": "89467e0b-8509-4490-b178-be018f6281e1",
+            "id": "b380fdd7-f1c6-406d-b1f3-ac45095b3ac9",
             "name": "01.6 GET /api/auth/profile - Chained Token Profil (Positive)",
             "request": {
               "url": {
@@ -262,7 +262,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "be3f72d9-b2ce-4c34-8351-8a8e0dc63337",
+                  "id": "017f258b-b605-4494-b211-0277bf265471",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 200 OK dengan Chained Bearer Token', () => pm.response.to.have.status(200));",
@@ -272,13 +272,13 @@
                     "  pm.expect(d.tier).to.eql('VIP');",
                     "});"
                   ],
-                  "_lastExecutionId": "ecb528cf-27d3-4966-a589-6085dd918642"
+                  "_lastExecutionId": "4a15813a-66d4-4f36-9cfd-02240cc5b141"
                 }
               }
             ]
           },
           {
-            "id": "31534852-45e3-4c48-a3d3-47a572a4ecb2",
+            "id": "b3fe10b8-9bd5-4e44-8969-76744f1d9169",
             "name": "01.7 GET /api/auth/profile - Tanpa Token (Negative 401)",
             "request": {
               "url": {
@@ -300,19 +300,19 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "b23cfdb2-74e1-4f8d-ba22-b854e01ef2cd",
+                  "id": "f8e5b7b8-88c1-4197-9ea7-9fc39431d368",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 401 saat tanpa Authorization header', () => pm.response.to.have.status(401));",
                     "pm.test('Status respons error', () => pm.expect(pm.response.json().status).to.eql('error'));"
                   ],
-                  "_lastExecutionId": "3549bf65-dbdd-4d73-b9cf-8ee238600133"
+                  "_lastExecutionId": "8c8d2993-7be3-4eb7-a87d-03e8d6c7aba8"
                 }
               }
             ]
           },
           {
-            "id": "39a6c605-ae25-487a-8769-13b7dd0365ab",
+            "id": "532cbeb3-f2b6-4108-b0b1-7f139352c322",
             "name": "01.8 GET /api/auth/profile?adminOnly=true - Akses Non-Admin (Negative 403)",
             "request": {
               "url": {
@@ -345,13 +345,13 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "1aa34925-bcb0-4832-b527-1850453ec19f",
+                  "id": "5e5ad72e-a804-4646-9498-e13c389a6c38",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 403 Forbidden saat bukan admin', () => pm.response.to.have.status(403));",
                     "pm.test('Pesan penolakan peran tampil', () => pm.expect(pm.response.json().error).to.include('403'));"
                   ],
-                  "_lastExecutionId": "0cdd63e1-111b-48fe-a6b5-b202d7d6c42f"
+                  "_lastExecutionId": "1558b1c2-47a1-4aa6-8249-3cc87db6d9d7"
                 }
               }
             ]
@@ -360,11 +360,11 @@
         "event": []
       },
       {
-        "id": "ef250f34-2ecc-4f99-8613-71e6c255e30d",
+        "id": "01677ca7-f20f-4a3f-9733-85de1457539b",
         "name": "02. Modul Signal, SMC & Risk Analysis",
         "item": [
           {
-            "id": "0594abd7-55d5-4551-a2ab-9b7fdbb17f3c",
+            "id": "ab8561d4-d0f4-42ea-a227-9a8c0f71d82f",
             "name": "02.1 GET /api/signal - Sinyal Aktif MT5 XAUUSD (Positive + Defect Check BUG-01)",
             "request": {
               "url": {
@@ -390,7 +390,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "c16ca258-6c7a-467b-a49e-e82f75e60eaf",
+                  "id": "0065b506-c1c9-41f4-adb2-5df3aee9e962",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -401,13 +401,13 @@
                     "  pm.expect(pm.response.json().entry_price).to.be.above(3000);",
                     "});"
                   ],
-                  "_lastExecutionId": "a4e1eff9-11b1-4939-be37-41e305d79840"
+                  "_lastExecutionId": "f5cc47e9-5f2a-41a9-bea9-b8d5c63db43e"
                 }
               }
             ]
           },
           {
-            "id": "1dc43c89-3930-4c8c-9f18-775b0f04e316",
+            "id": "03ad51b9-d0a4-4d2f-ab1f-2493946da3bc",
             "name": "02.2 POST /api/signal - Method Tidak Diizinkan (Negative 405 + Defect Check BUG-10)",
             "request": {
               "url": {
@@ -428,18 +428,18 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "70f27bdc-d3ce-4ac4-b90b-90f1252c7618",
+                  "id": "7d1abdd9-122d-4b03-95e3-718092e416f1",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('[BUG-10] Endpoint /api/signal harus menolak method POST dengan 405', () => pm.response.to.have.status(405));"
                   ],
-                  "_lastExecutionId": "2745df19-c8c2-4bc0-910a-b6317715c046"
+                  "_lastExecutionId": "6cb1be6f-2ae1-46e0-830a-0d256f684815"
                 }
               }
             ]
           },
           {
-            "id": "ba7250a0-668c-4d5f-91c3-e7555e53d48d",
+            "id": "e27f39a6-e0c5-4335-aebb-aa3edc16aa01",
             "name": "02.3 POST /api/smc/analyze - Deteksi BOS Bullish (Positive)",
             "request": {
               "url": {
@@ -471,7 +471,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "c9ecd82a-711c-448c-9cc8-7ee592daf6f1",
+                  "id": "58eb6534-b6d9-4493-9f3b-8d1a8babb3bd",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -485,13 +485,13 @@
                     "  pm.expect(res.data.confidence).to.eql(90);",
                     "});"
                   ],
-                  "_lastExecutionId": "ae94b2cc-cbf6-4e20-a117-620a6e1fe46a"
+                  "_lastExecutionId": "1b445db5-b936-4615-879e-a508222578c5"
                 }
               }
             ]
           },
           {
-            "id": "30d1ac10-eed7-470d-b3af-887eaf3820e2",
+            "id": "2ca094b5-8f7f-4018-bba0-e7e868a09c34",
             "name": "02.4 POST /api/smc/analyze - Kurang dari 5 Candle BVA (Negative 422)",
             "request": {
               "url": {
@@ -523,19 +523,19 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "abc9f96f-4862-44ac-8276-f7c1bf23c7a3",
+                  "id": "93a67a47-9823-4b7f-a2b1-b939dd980c5d",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 422 saat jumlah candle < 5', () => pm.response.to.have.status(422));",
                     "pm.test('Pesan minimal 5 candle tampil', () => pm.expect(pm.response.json().error).to.include('5 candle'));"
                   ],
-                  "_lastExecutionId": "a6e35803-50cf-4031-99e2-c7af349bff54"
+                  "_lastExecutionId": "8d986bc3-1be5-46b6-9d9b-3401ae57507f"
                 }
               }
             ]
           },
           {
-            "id": "c39878d8-d760-4d26-9081-7d3b154f8157",
+            "id": "15afb215-69cf-40e0-a1c9-7e67a3fa9d8b",
             "name": "02.5 POST /api/risk/calculate - Hitung Lot Standar (Positive)",
             "request": {
               "url": {
@@ -567,7 +567,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "6b40d96e-bbb3-4162-bee2-b6738197852a",
+                  "id": "5a4a476d-818f-4105-a7c0-5953cf44213a",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -577,13 +577,13 @@
                     "  pm.expect(d.lotSize).to.eql('0.02');",
                     "});"
                   ],
-                  "_lastExecutionId": "93b86640-c165-4bc1-b697-0a7605bb43f9"
+                  "_lastExecutionId": "0c79fb44-98f6-4a10-9bb4-2be5b733838b"
                 }
               }
             ]
           },
           {
-            "id": "b1d3d31d-a1a3-4f0a-a274-74465edd3c0a",
+            "id": "845dc724-c898-4623-8381-a2b9efc47ad9",
             "name": "02.6 POST /api/risk/calculate - Risiko > 100% (Negative 400 + Defect Check BUG-04)",
             "request": {
               "url": {
@@ -615,18 +615,18 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "b3d4d1c1-c205-456f-85b8-d174fb34a273",
+                  "id": "a8dbe044-72ed-472a-9cbb-3139c92b4d8a",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('[BUG-04] Risiko 150% wajib ditolak dengan status 400 Bad Request', () => pm.response.to.have.status(400));"
                   ],
-                  "_lastExecutionId": "cd7f7180-4364-470c-9e03-65590495a2c0"
+                  "_lastExecutionId": "f998036e-61f7-4c13-aa39-e706635950c6"
                 }
               }
             ]
           },
           {
-            "id": "1d576d9a-4fc3-4132-8d08-cc2688b4df6c",
+            "id": "0260dcfe-dc80-4c6d-b578-bce993164092",
             "name": "02.7 GET /api/market/pivot - Hitung Pivot Harian (Positive)",
             "request": {
               "url": {
@@ -665,7 +665,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "abbac302-dab6-472e-9273-28089c3ca8cb",
+                  "id": "94e125b3-489c-4d3f-bcbf-6cb65012f82d",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -676,13 +676,13 @@
                     "  pm.expect(d.s1).to.be.below(d.pivot);",
                     "});"
                   ],
-                  "_lastExecutionId": "a6083b61-02c6-4abc-8eac-7e5eb76cedc8"
+                  "_lastExecutionId": "40fc2e0e-3a4c-4804-aa85-89231ee211eb"
                 }
               }
             ]
           },
           {
-            "id": "de7e437a-d2ee-4e63-9ad8-042a952b964d",
+            "id": "ffdc3f75-c47d-4581-8b10-c95d0e3ce69d",
             "name": "02.8 GET /api/market/pivot - Low > High (Negative 400 + Defect Check BUG-11)",
             "request": {
               "url": {
@@ -717,12 +717,12 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "7e6b399f-c86c-45f7-bbf4-f197be72f77c",
+                  "id": "ce525758-1b7a-4a25-b6ce-94001816bfa4",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('[BUG-11] Low lebih besar dari High wajib ditolak dengan 400', () => pm.response.to.have.status(400));"
                   ],
-                  "_lastExecutionId": "bc307003-d20b-4c62-9dd6-33ea835e7487"
+                  "_lastExecutionId": "12e17556-6384-49de-bf6c-ce484b2c0ff9"
                 }
               }
             ]
@@ -731,11 +731,11 @@
         "event": []
       },
       {
-        "id": "69059724-398c-483b-a917-84ae6b776b19",
+        "id": "3addebb3-629a-4dca-b881-3be2d62dad72",
         "name": "03. Modul Calendar, Proxy & AssetLinks",
         "item": [
           {
-            "id": "f6c9f0e5-35b5-4895-aedf-10af769d6a86",
+            "id": "e7b9567b-f5aa-46d2-a25c-e5934df3abb0",
             "name": "03.1 GET /api/calendar - Event Kalender & GDP 4.3% (Positive)",
             "request": {
               "url": {
@@ -756,7 +756,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "ae830788-c81a-42dd-9058-ed88f8f5720e",
+                  "id": "66c28b5b-9979-44d3-abad-3884a52952d9",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -767,13 +767,13 @@
                     "  pm.expect(json.events.gdp.direction_mt5).to.eql('SELL');",
                     "});"
                   ],
-                  "_lastExecutionId": "badbdb1e-3d73-4123-8bad-5386d74cc4d8"
+                  "_lastExecutionId": "a510d753-f693-436e-a5ee-b79c7bf47df0"
                 }
               }
             ]
           },
           {
-            "id": "64bf7d08-77f6-4d89-9319-e0e106327ce0",
+            "id": "a837eec8-c8e6-4bb4-ad5e-f3348e24c817",
             "name": "03.2 DELETE /api/calendar - Method Invalid (Negative 405 + Defect Check BUG-10b)",
             "request": {
               "url": {
@@ -794,18 +794,18 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "044417a1-ebfa-47f8-8c14-6f604af0f065",
+                  "id": "1022bd56-2806-4765-8de7-b677deb3a38b",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('[BUG-10b] Endpoint /api/calendar harus menolak DELETE dengan 405', () => pm.response.to.have.status(405));"
                   ],
-                  "_lastExecutionId": "6ce37782-bd33-4c9f-95ce-2183e3ac6ade"
+                  "_lastExecutionId": "f0dd9197-dbac-428d-b591-ac0f4609dc76"
                 }
               }
             ]
           },
           {
-            "id": "af38607c-dddc-4e7b-a199-d44b0ed8f2f4",
+            "id": "46a88010-bda3-4966-b9f6-df078c701e62",
             "name": "03.3 GET /api/proxy?ticker=OANDA:XAUUSD - Feed Proxy Valid (Positive)",
             "request": {
               "url": {
@@ -831,7 +831,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "058ad092-185e-40ad-9be0-e3d1a958e794",
+                  "id": "984a6bf3-6dd4-4aac-89bf-9113fbe0ca76",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -841,13 +841,13 @@
                     "  pm.expect(json.data[0].d[0]).to.be.a('number').above(3000);",
                     "});"
                   ],
-                  "_lastExecutionId": "7cea780c-95d3-4ec0-84f3-685e18bba55c"
+                  "_lastExecutionId": "52efcf53-0314-4818-a991-9d9e6ce1669c"
                 }
               }
             ]
           },
           {
-            "id": "0f4d8ee2-0c4e-4a76-9ad1-53dd0bd7f5d0",
+            "id": "bb8c072e-05c4-4cbf-9f0b-67378d72e888",
             "name": "03.4 GET /api/proxy?ticker=UNKNOWN:XYZ - Ticker Ilegal (Negative 400 + Defect Check BUG-05)",
             "request": {
               "url": {
@@ -873,18 +873,18 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "fa983b0a-85c9-46b6-8a62-a7dde4fc3004",
+                  "id": "8e9a57a5-2e3c-4862-9c29-e4adfe475c44",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('[BUG-05] Ticker tidak terdaftar dalam whitelist wajib ditolak dengan 400', () => pm.response.to.have.status(400));"
                   ],
-                  "_lastExecutionId": "dfd0c11a-bf7d-48b5-8170-9586fa9c5e7b"
+                  "_lastExecutionId": "918d43b5-04ae-4825-b694-e68846c76b41"
                 }
               }
             ]
           },
           {
-            "id": "5d4e6117-2799-4ca6-83c2-b73849e0428a",
+            "id": "a6f8429e-1e40-4e25-9178-590371803fc2",
             "name": "03.5 GET /.well-known/assetlinks.json - TWA Digital Asset Links (Positive)",
             "request": {
               "url": {
@@ -905,7 +905,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "44cb9bbb-199b-4d5b-b546-9bf040e9a559",
+                  "id": "e50610a0-44fa-4297-b92c-ec04d47882c7",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -915,7 +915,7 @@
                     "  pm.expect(arr[0].target.package_name).to.eql('app.vercel.smarttradezonesignal.twa');",
                     "});"
                   ],
-                  "_lastExecutionId": "04077212-26a1-4cfa-9157-c94b3066b3ee"
+                  "_lastExecutionId": "aeb6bb03-e2ad-4f14-b4ef-a9e36d67324e"
                 }
               }
             ]
@@ -924,11 +924,11 @@
         "event": []
       },
       {
-        "id": "439216e5-6447-47a9-a07e-3ec0e314fe00",
+        "id": "14c54930-c85d-4e72-9cc9-fb76b7a78bc1",
         "name": "04. Data-Driven EP & BVA Suite",
         "item": [
           {
-            "id": "a0fc5523-bc13-4e9b-93ae-9d6f211364cc",
+            "id": "9a5edc4c-9039-4b56-b113-6965a23a5097",
             "name": "04.1 Data-Driven POST /api/auth/register (EP & BVA Password 7/8/20/21)",
             "request": {
               "url": {
@@ -960,7 +960,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "fc794aa7-2062-49b6-a848-4dc61474e3f2",
+                  "id": "02f3565c-c45a-4da4-ac23-450cb6180448",
                   "type": "text/javascript",
                   "exec": [
                     "const rawExp = pm.iterationData.get('expected_reg_status');",
@@ -976,7 +976,7 @@
             ]
           },
           {
-            "id": "4f0495b7-927f-49e4-966b-dbea34a30ff4",
+            "id": "24dfe616-4b45-4d3e-9b7f-41f4454130e3",
             "name": "04.2 Data-Driven POST /api/risk/calculate (EP & BVA Saldo/Risk/SL)",
             "request": {
               "url": {
@@ -1008,7 +1008,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "06be09e0-557b-4bcf-9c63-5f37871e5be3",
+                  "id": "bf7065ee-db55-4c26-8597-c3b2a6834472",
                   "type": "text/javascript",
                   "exec": [
                     "const rawExp = pm.iterationData.get('expected_risk_status');",
@@ -1067,7 +1067,7 @@
       },
       {
         "type": "any",
-        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEwMDEsImVtYWlsIjoiZmlrcmkudGVzdGVyQHNtYXJ0dHJhZGUubG9jYWwiLCJmdWxsTmFtZSI6IkZpa3JpIEFkYW0iLCJyb2xlIjoidmlwX3RyYWRlciIsInRpZXIiOiJWSVAiLCJpYXQiOjE3OTYyMjE4MjksImV4cCI6MTc5NjIyNTQyOX0.NJJWLu6myS6U_E3JdVJgCcofF3MBfgZ4b3nt2G72UzY",
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEwMDEsImVtYWlsIjoiZmlrcmkudGVzdGVyQHNtYXJ0dHJhZGUubG9jYWwiLCJmdWxsTmFtZSI6IkZpa3JpIEFkYW0iLCJyb2xlIjoidmlwX3RyYWRlciIsInRpZXIiOiJWSVAiLCJpYXQiOjE3OTYyMjM1NzcsImV4cCI6MTc5NjIyNzE3N30.FJvdSd3GaF_bAG9c3-HJgbybpfv8cuLMksR5yRjJOe0",
         "key": "token"
       },
       {
@@ -1108,7 +1108,7 @@
     ]
   },
   "globals": {
-    "id": "af88eab1-0e62-4040-81a9-e92cd9d9fdd7",
+    "id": "04bceacb-572e-4328-809c-e0a396562e3f",
     "values": []
   },
   "run": {
@@ -1160,10 +1160,10 @@
       }
     },
     "timings": {
-      "responseAverage": 3.6666666666666665,
+      "responseAverage": 3.5714285714285716,
       "responseMin": 1,
-      "responseMax": 32,
-      "responseSd": 6.875306630968636,
+      "responseMax": 29,
+      "responseSd": 6.381307737084472,
       "dnsAverage": 0,
       "dnsMin": 0,
       "dnsMax": 0,
@@ -1172,8 +1172,8 @@
       "firstByteMin": 0,
       "firstByteMax": 0,
       "firstByteSd": 0,
-      "started": 1796221828817,
-      "completed": 1796221829883
+      "started": 1796223577605,
+      "completed": 1796223578904
     },
     "executions": [
       {
@@ -1186,11 +1186,11 @@
           "eof": false,
           "bof": true,
           "cr": false,
-          "ref": "dcd7363f-e149-4835-ba6e-ea138155aaac",
-          "httpRequestId": "07d4171c-adfa-419c-b4c3-21aba2985604"
+          "ref": "ebe3ab34-ff52-4a13-89ed-6de8c8dc0600",
+          "httpRequestId": "710839fb-4200-4205-a0b3-68c0cabd8833"
         },
         "item": {
-          "id": "62f54dbe-10df-44a0-88ec-1a5b4c7ccb11",
+          "id": "9cb8c8b7-56df-4b01-adf6-3f1569ccb62c",
           "name": "01.1 GET /api/health - Cek Status Staging Server (Positive)",
           "request": {
             "url": {
@@ -1211,7 +1211,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "f1a9a753-1d97-4e60-9d72-bbc20e7469bd",
+                "id": "54147556-0aef-4616-8bdc-b4245bfe9974",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code harus 200 OK', () => pm.response.to.have.status(200));",
@@ -1220,7 +1220,7 @@
                   "pm.test('Respons sesuai JSON Schema Health', () => pm.response.to.have.jsonSchema(schema));",
                   "pm.test('Status service ok', () => pm.expect(pm.response.json().status).to.eql('ok'));"
                 ],
-                "_lastExecutionId": "7b828843-d0f6-4798-98ba-71a5bf77bcb6"
+                "_lastExecutionId": "0c25afd4-72a8-4dd8-a760-339ce702e33e"
               }
             }
           ]
@@ -1260,7 +1260,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "ddfbb14d-82f4-40c2-9159-0eb1c89a55b1",
+              "value": "65fdbc33-5f0b-4bdf-989c-7f71552d03bf",
               "system": true
             },
             {
@@ -1282,7 +1282,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "649a8117-c906-43fb-ae80-6cee815e881d",
+          "id": "be88a771-378c-41ac-adbd-74053d917732",
           "status": "OK",
           "code": 200,
           "header": [
@@ -1296,7 +1296,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:30:28 GMT"
+              "value": "Wed, 02 Dec 2026 14:59:37 GMT"
             },
             {
               "key": "Connection",
@@ -1504,25 +1504,25 @@
               49,
               52,
               58,
-              51,
-              48,
-              58,
-              50,
-              56,
-              46,
-              56,
-              52,
+              53,
               57,
+              58,
+              51,
+              55,
+              46,
+              54,
+              51,
+              54,
               90,
               34,
               125
             ]
           },
           "cookie": [],
-          "responseTime": 32,
+          "responseTime": 29,
           "responseSize": 202
         },
-        "id": "62f54dbe-10df-44a0-88ec-1a5b4c7ccb11",
+        "id": "9cb8c8b7-56df-4b01-adf6-3f1569ccb62c",
         "assertions": [
           {
             "assertion": "Status code harus 200 OK",
@@ -1544,15 +1544,15 @@
       },
       {
         "cursor": {
-          "ref": "271d006a-180f-490a-81ac-c9f33d845aaf",
+          "ref": "e391b01f-2eba-4d96-89a2-00572483727f",
           "length": 21,
           "cycles": 1,
           "position": 1,
           "iteration": 0,
-          "httpRequestId": "cfb83215-de05-4103-a7b4-cef2f08ccb71"
+          "httpRequestId": "decf2c9e-1f31-474d-85f7-3d95d3d45c1a"
         },
         "item": {
-          "id": "c86160ea-da8d-49a4-9feb-f21fceb21e25",
+          "id": "dc712bd5-f21a-4413-830e-75929ae1b2a0",
           "name": "01.2 POST /api/auth/register - Daftar User Valid (Positive)",
           "request": {
             "url": {
@@ -1584,7 +1584,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "8a2b90a7-6040-4b47-86d5-28326acb6e16",
+                "id": "bcaa53d2-9ef4-426e-83b3-64069d6ce6c4",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code 201 Created', () => pm.response.to.have.status(201));",
@@ -1596,7 +1596,7 @@
                   "  pm.expect(json.data.email).to.eql('new.trader@smarttrade.local');",
                   "});"
                 ],
-                "_lastExecutionId": "eb0b35c0-7969-4209-9dfa-c5c9654b77f1"
+                "_lastExecutionId": "f2d05a27-2264-4b5a-919a-d3f40b4bc56b"
               }
             }
           ]
@@ -1641,7 +1641,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "fcf78f93-ff07-46f9-bd93-0654099acb4e",
+              "value": "3c7e58cb-c34e-4636-b851-75f73930cbd1",
               "system": true
             },
             {
@@ -1672,7 +1672,7 @@
           }
         },
         "response": {
-          "id": "57d87317-7f34-474f-81f5-ea9b0eb8a598",
+          "id": "d1723247-dfc9-403a-bad0-7c574a09c71d",
           "status": "Created",
           "code": 201,
           "header": [
@@ -1690,7 +1690,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:30:28 GMT"
+              "value": "Wed, 02 Dec 2026 14:59:37 GMT"
             },
             {
               "key": "Connection",
@@ -1905,7 +1905,7 @@
           "responseTime": 2,
           "responseSize": 191
         },
-        "id": "c86160ea-da8d-49a4-9feb-f21fceb21e25",
+        "id": "dc712bd5-f21a-4413-830e-75929ae1b2a0",
         "assertions": [
           {
             "assertion": "Status code 201 Created",
@@ -1923,15 +1923,15 @@
       },
       {
         "cursor": {
-          "ref": "095c1e1b-451c-4f4b-b594-5267c54891f3",
+          "ref": "41f7dc0a-dc82-43e3-b246-3c0606cbe8a9",
           "length": 21,
           "cycles": 1,
           "position": 2,
           "iteration": 0,
-          "httpRequestId": "8d18d60d-958d-4b00-9bdd-52ae474cfded"
+          "httpRequestId": "aaf40d50-4c89-4ce8-be4a-1c49b65a496a"
         },
         "item": {
-          "id": "0f141616-2856-49d2-82c2-f7c96be10030",
+          "id": "253c484b-c7b6-4ff7-a2ca-423df4312294",
           "name": "01.3 POST /api/auth/register - Email Duplikat (Negative 409)",
           "request": {
             "url": {
@@ -1963,13 +1963,13 @@
             {
               "listen": "test",
               "script": {
-                "id": "9601ea5f-bdf9-4da0-a357-dfb20e14a8b9",
+                "id": "1a737811-1f51-41bf-8fd4-1f202c86e780",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code 409 Conflict untuk email duplikat', () => pm.response.to.have.status(409));",
                   "pm.test('Pesan error status error', () => pm.expect(pm.response.json().status).to.eql('error'));"
                 ],
-                "_lastExecutionId": "4a99547e-769b-4526-820c-71ea6406b4af"
+                "_lastExecutionId": "35702399-18fb-4192-965d-132e9233a4e6"
               }
             }
           ]
@@ -2014,7 +2014,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "ffb20633-3f8d-423f-8b19-b5305d6821b7",
+              "value": "14182c1f-c23e-48e4-b768-3ff7a11b7658",
               "system": true
             },
             {
@@ -2045,7 +2045,7 @@
           }
         },
         "response": {
-          "id": "f5d00cc8-c4e4-42ba-ba12-304c64257c25",
+          "id": "a6736c88-56bb-4c57-9e3b-b99ca46cf4fa",
           "status": "Conflict",
           "code": 409,
           "header": [
@@ -2063,7 +2063,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:30:28 GMT"
+              "value": "Wed, 02 Dec 2026 14:59:37 GMT"
             },
             {
               "key": "Connection",
@@ -2145,10 +2145,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 2,
+          "responseTime": 3,
           "responseSize": 61
         },
-        "id": "0f141616-2856-49d2-82c2-f7c96be10030",
+        "id": "253c484b-c7b6-4ff7-a2ca-423df4312294",
         "assertions": [
           {
             "assertion": "Status code 409 Conflict untuk email duplikat",
@@ -2162,15 +2162,15 @@
       },
       {
         "cursor": {
-          "ref": "3542cadd-b348-4b28-a87e-f0ebdf16bb24",
+          "ref": "dfbf4b0a-9221-48ee-9d7b-c9093179fd2f",
           "length": 21,
           "cycles": 1,
           "position": 3,
           "iteration": 0,
-          "httpRequestId": "2af39acc-039c-4dd8-ba71-9fd1a295b6a0"
+          "httpRequestId": "8ea35faf-1e14-42d2-a43c-40c8bbc4eeaa"
         },
         "item": {
-          "id": "fc1dba51-f7ae-4e40-87e7-e0ce85edc2a8",
+          "id": "f054379b-a6ca-4dba-9ecf-565b146d3acf",
           "name": "01.4 POST /api/auth/login - Login & Request Chaining Token (Positive)",
           "request": {
             "url": {
@@ -2202,7 +2202,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "4e04fc45-322b-41d1-bf1c-5998c2b34248",
+                "id": "2af9992d-9461-4d6d-a5aa-f7b092a2b539",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -2215,7 +2215,7 @@
                   "  pm.environment.set('token', res.token);",
                   "});"
                 ],
-                "_lastExecutionId": "2be79708-254b-4426-b60a-aed5ed679e1a"
+                "_lastExecutionId": "390b8bbd-1783-4efb-861a-ed00c0533989"
               }
             }
           ]
@@ -2260,7 +2260,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "a681134a-5c78-4c98-a032-6b054b6e3e26",
+              "value": "346dcf41-230a-49c9-84b7-686ca3596918",
               "system": true
             },
             {
@@ -2291,7 +2291,7 @@
           }
         },
         "response": {
-          "id": "8e833d7f-b87f-45dc-bfee-c88ff2541da9",
+          "id": "ad2d977e-46a7-4e94-9da2-55575a10c5b7",
           "status": "OK",
           "code": 200,
           "header": [
@@ -2309,7 +2309,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:30:29 GMT"
+              "value": "Wed, 02 Dec 2026 14:59:37 GMT"
             },
             {
               "key": "Connection",
@@ -2555,11 +2555,11 @@
               121,
               77,
               106,
-              69,
-              52,
               77,
-              106,
-              107,
+              49,
+              78,
+              122,
+              99,
               115,
               73,
               109,
@@ -2578,56 +2578,56 @@
               73,
               121,
               78,
-              84,
-              81,
-              121,
-              79,
-              88,
-              48,
-              46,
-              78,
-              74,
-              74,
-              87,
-              76,
-              117,
-              54,
-              109,
-              121,
-              83,
-              54,
-              85,
-              95,
+              122,
               69,
               51,
-              74,
-              100,
-              86,
-              74,
-              103,
-              67,
-              99,
-              111,
-              102,
+              78,
+              51,
+              48,
+              46,
               70,
+              74,
+              118,
+              100,
+              83,
+              100,
               51,
-              77,
-              66,
-              102,
-              103,
-              90,
-              52,
-              98,
-              51,
-              110,
-              116,
-              50,
               71,
-              55,
-              50,
-              85,
-              122,
-              89,
+              97,
+              70,
+              95,
+              98,
+              65,
+              71,
+              57,
+              99,
+              51,
+              45,
+              72,
+              74,
+              103,
+              98,
+              121,
+              98,
+              112,
+              102,
+              118,
+              56,
+              99,
+              117,
+              76,
+              77,
+              107,
+              115,
+              82,
+              53,
+              121,
+              82,
+              106,
+              74,
+              79,
+              101,
+              48,
               34,
               44,
               34,
@@ -2790,7 +2790,7 @@
           "responseTime": 2,
           "responseSize": 457
         },
-        "id": "fc1dba51-f7ae-4e40-87e7-e0ce85edc2a8",
+        "id": "f054379b-a6ca-4dba-9ecf-565b146d3acf",
         "assertions": [
           {
             "assertion": "Status code 200 OK",
@@ -2812,15 +2812,15 @@
       },
       {
         "cursor": {
-          "ref": "8549de80-fb74-4d31-822d-f09818ed94d9",
+          "ref": "f61e7717-8461-4d17-9f1b-ba5b793d0b2b",
           "length": 21,
           "cycles": 1,
           "position": 4,
           "iteration": 0,
-          "httpRequestId": "24f28898-6c79-43a4-9287-fb7f97cdfa48"
+          "httpRequestId": "dc823583-e011-41c6-98fd-2418f022cfd7"
         },
         "item": {
-          "id": "2e5cce10-5fbd-4534-bc40-bab517292c20",
+          "id": "36e065e6-424b-48b8-9161-412ddfb36339",
           "name": "01.5 POST /api/auth/login - Password Salah (Negative 401)",
           "request": {
             "url": {
@@ -2852,13 +2852,13 @@
             {
               "listen": "test",
               "script": {
-                "id": "cd35ee5d-be90-408b-94e5-8ae73230a664",
+                "id": "16fee11f-4a10-4489-a788-3fefa96cf0ea",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code 401 Unauthorized', () => pm.response.to.have.status(401));",
                   "pm.test('Respons memuat field error', () => pm.expect(pm.response.json().error).to.be.a('string'));"
                 ],
-                "_lastExecutionId": "edd12717-f762-4b22-879b-95949180c733"
+                "_lastExecutionId": "b7805e6d-28d8-4f7c-89ee-b737877920e2"
               }
             }
           ]
@@ -2903,7 +2903,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "b56f5c22-31b3-4759-888a-28b516a20147",
+              "value": "dc20dbe3-fdf0-43ae-927e-e36063936ceb",
               "system": true
             },
             {
@@ -2934,7 +2934,7 @@
           }
         },
         "response": {
-          "id": "dc225c99-2559-4bfb-a014-3c356c010aa6",
+          "id": "b0696d47-a2ec-4a50-8717-98f04f5416c1",
           "status": "Unauthorized",
           "code": 401,
           "header": [
@@ -2952,7 +2952,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:30:29 GMT"
+              "value": "Wed, 02 Dec 2026 14:59:37 GMT"
             },
             {
               "key": "Connection",
@@ -3033,7 +3033,7 @@
           "responseTime": 2,
           "responseSize": 57
         },
-        "id": "2e5cce10-5fbd-4534-bc40-bab517292c20",
+        "id": "36e065e6-424b-48b8-9161-412ddfb36339",
         "assertions": [
           {
             "assertion": "Status code 401 Unauthorized",
@@ -3047,15 +3047,15 @@
       },
       {
         "cursor": {
-          "ref": "4e5967c5-6ac6-4d4c-a77c-90864c10efa9",
+          "ref": "135b7a5c-fe29-46a2-860d-af27c550cb36",
           "length": 21,
           "cycles": 1,
           "position": 5,
           "iteration": 0,
-          "httpRequestId": "53afee21-83d8-4922-b3ca-84f2c0873438"
+          "httpRequestId": "15508f27-9a66-4dc7-b4ab-6c322cba79d5"
         },
         "item": {
-          "id": "89467e0b-8509-4490-b178-be018f6281e1",
+          "id": "b380fdd7-f1c6-406d-b1f3-ac45095b3ac9",
           "name": "01.6 GET /api/auth/profile - Chained Token Profil (Positive)",
           "request": {
             "url": {
@@ -3083,7 +3083,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "be3f72d9-b2ce-4c34-8351-8a8e0dc63337",
+                "id": "017f258b-b605-4494-b211-0277bf265471",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code 200 OK dengan Chained Bearer Token', () => pm.response.to.have.status(200));",
@@ -3093,7 +3093,7 @@
                   "  pm.expect(d.tier).to.eql('VIP');",
                   "});"
                 ],
-                "_lastExecutionId": "ecb528cf-27d3-4966-a589-6085dd918642"
+                "_lastExecutionId": "4a15813a-66d4-4f36-9cfd-02240cc5b141"
               }
             }
           ]
@@ -3119,7 +3119,7 @@
           "header": [
             {
               "key": "Authorization",
-              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEwMDEsImVtYWlsIjoiZmlrcmkudGVzdGVyQHNtYXJ0dHJhZGUubG9jYWwiLCJmdWxsTmFtZSI6IkZpa3JpIEFkYW0iLCJyb2xlIjoidmlwX3RyYWRlciIsInRpZXIiOiJWSVAiLCJpYXQiOjE3OTYyMjE4MjksImV4cCI6MTc5NjIyNTQyOX0.NJJWLu6myS6U_E3JdVJgCcofF3MBfgZ4b3nt2G72UzY"
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEwMDEsImVtYWlsIjoiZmlrcmkudGVzdGVyQHNtYXJ0dHJhZGUubG9jYWwiLCJmdWxsTmFtZSI6IkZpa3JpIEFkYW0iLCJyb2xlIjoidmlwX3RyYWRlciIsInRpZXIiOiJWSVAiLCJpYXQiOjE3OTYyMjM1NzcsImV4cCI6MTc5NjIyNzE3N30.FJvdSd3GaF_bAG9c3-HJgbybpfv8cuLMksR5yRjJOe0"
             },
             {
               "key": "User-Agent",
@@ -3138,7 +3138,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "c34f7ea7-c86e-483b-989c-d600659dc0ee",
+              "value": "f1ac7d47-1d7a-436e-870e-2a053f77982a",
               "system": true
             },
             {
@@ -3160,7 +3160,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "b95bba5f-f4a1-4a31-9159-317979a72e0f",
+          "id": "4a03cf9e-054f-4d44-9215-3f1cc9e2f3fe",
           "status": "OK",
           "code": 200,
           "header": [
@@ -3178,7 +3178,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:30:29 GMT"
+              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
             },
             {
               "key": "Connection",
@@ -3338,7 +3338,7 @@
           "responseTime": 2,
           "responseSize": 136
         },
-        "id": "89467e0b-8509-4490-b178-be018f6281e1",
+        "id": "b380fdd7-f1c6-406d-b1f3-ac45095b3ac9",
         "assertions": [
           {
             "assertion": "Status code 200 OK dengan Chained Bearer Token",
@@ -3352,15 +3352,15 @@
       },
       {
         "cursor": {
-          "ref": "a648bb58-d113-4fad-b5c9-39f53b1642ee",
+          "ref": "878b10ec-7e72-46b7-9211-af82020275fe",
           "length": 21,
           "cycles": 1,
           "position": 6,
           "iteration": 0,
-          "httpRequestId": "f930c034-f9d0-449b-8172-7214bdf61ffa"
+          "httpRequestId": "a0c69ac6-8e76-4737-bacf-767232305339"
         },
         "item": {
-          "id": "31534852-45e3-4c48-a3d3-47a572a4ecb2",
+          "id": "b3fe10b8-9bd5-4e44-8969-76744f1d9169",
           "name": "01.7 GET /api/auth/profile - Tanpa Token (Negative 401)",
           "request": {
             "url": {
@@ -3382,13 +3382,13 @@
             {
               "listen": "test",
               "script": {
-                "id": "b23cfdb2-74e1-4f8d-ba22-b854e01ef2cd",
+                "id": "f8e5b7b8-88c1-4197-9ea7-9fc39431d368",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code 401 saat tanpa Authorization header', () => pm.response.to.have.status(401));",
                   "pm.test('Status respons error', () => pm.expect(pm.response.json().status).to.eql('error'));"
                 ],
-                "_lastExecutionId": "3549bf65-dbdd-4d73-b9cf-8ee238600133"
+                "_lastExecutionId": "8c8d2993-7be3-4eb7-a87d-03e8d6c7aba8"
               }
             }
           ]
@@ -3429,7 +3429,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "2cec7319-ae20-482e-9329-a6e4d773af88",
+              "value": "6c69194a-c394-470f-ba62-5de17df93077",
               "system": true
             },
             {
@@ -3451,7 +3451,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "e42ac2df-e257-4d6f-8c6d-a79d783dd95e",
+          "id": "11dc7405-463f-4e15-805e-1f98d9e7b622",
           "status": "Unauthorized",
           "code": 401,
           "header": [
@@ -3469,7 +3469,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:30:29 GMT"
+              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
             },
             {
               "key": "Connection",
@@ -3561,7 +3561,7 @@
           "responseTime": 2,
           "responseSize": 68
         },
-        "id": "31534852-45e3-4c48-a3d3-47a572a4ecb2",
+        "id": "b3fe10b8-9bd5-4e44-8969-76744f1d9169",
         "assertions": [
           {
             "assertion": "Status code 401 saat tanpa Authorization header",
@@ -3575,15 +3575,15 @@
       },
       {
         "cursor": {
-          "ref": "e59bb0d7-94c0-4e57-9358-3cf64e711f49",
+          "ref": "e343740f-e088-420b-9646-2a2bcb9c873a",
           "length": 21,
           "cycles": 1,
           "position": 7,
           "iteration": 0,
-          "httpRequestId": "6ee3eaee-6c70-4e73-bce1-7b137f3b340e"
+          "httpRequestId": "b03b8414-e148-4754-bbf2-5cb52ef74167"
         },
         "item": {
-          "id": "39a6c605-ae25-487a-8769-13b7dd0365ab",
+          "id": "532cbeb3-f2b6-4108-b0b1-7f139352c322",
           "name": "01.8 GET /api/auth/profile?adminOnly=true - Akses Non-Admin (Negative 403)",
           "request": {
             "url": {
@@ -3616,13 +3616,13 @@
             {
               "listen": "test",
               "script": {
-                "id": "1aa34925-bcb0-4832-b527-1850453ec19f",
+                "id": "5e5ad72e-a804-4646-9498-e13c389a6c38",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code 403 Forbidden saat bukan admin', () => pm.response.to.have.status(403));",
                   "pm.test('Pesan penolakan peran tampil', () => pm.expect(pm.response.json().error).to.include('403'));"
                 ],
-                "_lastExecutionId": "0cdd63e1-111b-48fe-a6b5-b202d7d6c42f"
+                "_lastExecutionId": "1558b1c2-47a1-4aa6-8249-3cc87db6d9d7"
               }
             }
           ]
@@ -3653,7 +3653,7 @@
           "header": [
             {
               "key": "Authorization",
-              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEwMDEsImVtYWlsIjoiZmlrcmkudGVzdGVyQHNtYXJ0dHJhZGUubG9jYWwiLCJmdWxsTmFtZSI6IkZpa3JpIEFkYW0iLCJyb2xlIjoidmlwX3RyYWRlciIsInRpZXIiOiJWSVAiLCJpYXQiOjE3OTYyMjE4MjksImV4cCI6MTc5NjIyNTQyOX0.NJJWLu6myS6U_E3JdVJgCcofF3MBfgZ4b3nt2G72UzY"
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEwMDEsImVtYWlsIjoiZmlrcmkudGVzdGVyQHNtYXJ0dHJhZGUubG9jYWwiLCJmdWxsTmFtZSI6IkZpa3JpIEFkYW0iLCJyb2xlIjoidmlwX3RyYWRlciIsInRpZXIiOiJWSVAiLCJpYXQiOjE3OTYyMjM1NzcsImV4cCI6MTc5NjIyNzE3N30.FJvdSd3GaF_bAG9c3-HJgbybpfv8cuLMksR5yRjJOe0"
             },
             {
               "key": "User-Agent",
@@ -3672,7 +3672,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "e3b5e1b5-0c61-4c32-83dc-0c09b814dda0",
+              "value": "3fe51bcd-99b8-4012-87d6-03612a3ca44a",
               "system": true
             },
             {
@@ -3694,7 +3694,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "69f87f35-845c-43da-8cbf-22f3aceb9ef3",
+          "id": "dd59a10e-6364-4e0c-b876-99734c750ee8",
           "status": "Forbidden",
           "code": 403,
           "header": [
@@ -3712,7 +3712,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:30:29 GMT"
+              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
             },
             {
               "key": "Connection",
@@ -3820,10 +3820,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 1,
+          "responseTime": 2,
           "responseSize": 87
         },
-        "id": "39a6c605-ae25-487a-8769-13b7dd0365ab",
+        "id": "532cbeb3-f2b6-4108-b0b1-7f139352c322",
         "assertions": [
           {
             "assertion": "Status code 403 Forbidden saat bukan admin",
@@ -3837,15 +3837,15 @@
       },
       {
         "cursor": {
-          "ref": "77a5575d-c0db-43b2-ac75-680070746220",
+          "ref": "f03785be-8892-41c5-81e0-3e6658b21c6a",
           "length": 21,
           "cycles": 1,
           "position": 8,
           "iteration": 0,
-          "httpRequestId": "6a0f780e-fcbe-45d8-b409-4f8cd81fbfa7"
+          "httpRequestId": "72f4d6c4-59c2-4e45-9e34-66e001559e0d"
         },
         "item": {
-          "id": "0594abd7-55d5-4551-a2ab-9b7fdbb17f3c",
+          "id": "ab8561d4-d0f4-42ea-a227-9a8c0f71d82f",
           "name": "02.1 GET /api/signal - Sinyal Aktif MT5 XAUUSD (Positive + Defect Check BUG-01)",
           "request": {
             "url": {
@@ -3871,7 +3871,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "c16ca258-6c7a-467b-a49e-e82f75e60eaf",
+                "id": "0065b506-c1c9-41f4-adb2-5df3aee9e962",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -3882,7 +3882,7 @@
                   "  pm.expect(pm.response.json().entry_price).to.be.above(3000);",
                   "});"
                 ],
-                "_lastExecutionId": "a4e1eff9-11b1-4939-be37-41e305d79840"
+                "_lastExecutionId": "f5cc47e9-5f2a-41a9-bea9-b8d5c63db43e"
               }
             }
           ]
@@ -3927,7 +3927,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "5786dd6b-128c-46b2-87bd-315bbd47a2e7",
+              "value": "ebf21d63-d798-4969-810e-edea760f61f1",
               "system": true
             },
             {
@@ -3949,7 +3949,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "c94838ea-a90b-456b-9f50-59cccf3dda7d",
+          "id": "7250840e-684e-43ec-b1a1-0cc6ee552173",
           "status": "OK",
           "code": 200,
           "header": [
@@ -3967,7 +3967,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:30:29 GMT"
+              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
             },
             {
               "key": "Connection",
@@ -4285,13 +4285,13 @@
               54,
               50,
               50,
-              49,
+              51,
+              53,
+              55,
               56,
               50,
-              57,
-              50,
-              54,
-              53,
+              48,
+              51,
               44,
               34,
               115,
@@ -4326,20 +4326,20 @@
               50,
               49,
               46,
-              51,
-              48,
-              46,
-              50,
+              53,
               57,
+              46,
+              51,
+              56,
               34,
               125
             ]
           },
           "cookie": [],
-          "responseTime": 14,
+          "responseTime": 15,
           "responseSize": 348
         },
-        "id": "0594abd7-55d5-4551-a2ab-9b7fdbb17f3c",
+        "id": "ab8561d4-d0f4-42ea-a227-9a8c0f71d82f",
         "assertions": [
           {
             "assertion": "Status code 200 OK",
@@ -4361,15 +4361,15 @@
       },
       {
         "cursor": {
-          "ref": "b560d2e8-3189-4689-b48f-980e52de861d",
+          "ref": "3a041a1c-4795-4dc5-be7b-9cd333fb6aba",
           "length": 21,
           "cycles": 1,
           "position": 9,
           "iteration": 0,
-          "httpRequestId": "de295235-c9a8-4b7e-ae29-a56aae793bc3"
+          "httpRequestId": "62554faa-6bf9-4dc5-8f91-caba605cb838"
         },
         "item": {
-          "id": "1dc43c89-3930-4c8c-9f18-775b0f04e316",
+          "id": "03ad51b9-d0a4-4d2f-ab1f-2493946da3bc",
           "name": "02.2 POST /api/signal - Method Tidak Diizinkan (Negative 405 + Defect Check BUG-10)",
           "request": {
             "url": {
@@ -4390,12 +4390,12 @@
             {
               "listen": "test",
               "script": {
-                "id": "70f27bdc-d3ce-4ac4-b90b-90f1252c7618",
+                "id": "7d1abdd9-122d-4b03-95e3-718092e416f1",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('[BUG-10] Endpoint /api/signal harus menolak method POST dengan 405', () => pm.response.to.have.status(405));"
                 ],
-                "_lastExecutionId": "2745df19-c8c2-4bc0-910a-b6317715c046"
+                "_lastExecutionId": "6cb1be6f-2ae1-46e0-830a-0d256f684815"
               }
             }
           ]
@@ -4435,7 +4435,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "e60c1060-8e92-44f7-8eeb-aaae311602ab",
+              "value": "c303a336-5a1f-4ab7-b5c3-9e6e1df54d22",
               "system": true
             },
             {
@@ -4462,7 +4462,7 @@
           "method": "POST"
         },
         "response": {
-          "id": "d30b3383-b70c-41e8-88c5-e1f4f202441b",
+          "id": "7e00ab27-c72e-4eb9-964f-c1c2b274e263",
           "status": "Method Not Allowed",
           "code": 405,
           "header": [
@@ -4480,7 +4480,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:30:29 GMT"
+              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
             },
             {
               "key": "Connection",
@@ -4562,10 +4562,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 2,
+          "responseTime": 1,
           "responseSize": 61
         },
-        "id": "1dc43c89-3930-4c8c-9f18-775b0f04e316",
+        "id": "03ad51b9-d0a4-4d2f-ab1f-2493946da3bc",
         "assertions": [
           {
             "assertion": "[BUG-10] Endpoint /api/signal harus menolak method POST dengan 405",
@@ -4575,15 +4575,15 @@
       },
       {
         "cursor": {
-          "ref": "2bc3349e-7766-4d90-946a-b051d5213d1a",
+          "ref": "5ce283cf-998f-4a5b-ac2d-4efab6352ed5",
           "length": 21,
           "cycles": 1,
           "position": 10,
           "iteration": 0,
-          "httpRequestId": "1472f158-d757-43ce-aae7-b6b7a9c032e1"
+          "httpRequestId": "b6278a42-ae62-4b29-86bc-b9b52117c733"
         },
         "item": {
-          "id": "ba7250a0-668c-4d5f-91c3-e7555e53d48d",
+          "id": "e27f39a6-e0c5-4335-aebb-aa3edc16aa01",
           "name": "02.3 POST /api/smc/analyze - Deteksi BOS Bullish (Positive)",
           "request": {
             "url": {
@@ -4615,7 +4615,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "c9ecd82a-711c-448c-9cc8-7ee592daf6f1",
+                "id": "58eb6534-b6d9-4493-9f3b-8d1a8babb3bd",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -4629,7 +4629,7 @@
                   "  pm.expect(res.data.confidence).to.eql(90);",
                   "});"
                 ],
-                "_lastExecutionId": "ae94b2cc-cbf6-4e20-a117-620a6e1fe46a"
+                "_lastExecutionId": "1b445db5-b936-4615-879e-a508222578c5"
               }
             }
           ]
@@ -4674,7 +4674,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "3fcc41e8-d44f-4477-a5ee-f491b32ad23a",
+              "value": "678b2e2b-0d0d-4e12-b8d2-6335f859369d",
               "system": true
             },
             {
@@ -4705,7 +4705,7 @@
           }
         },
         "response": {
-          "id": "1bbce36e-5902-4e48-8c92-c049d7749d02",
+          "id": "a55d707b-82b9-493d-8b18-f217bea25c4f",
           "status": "OK",
           "code": 200,
           "header": [
@@ -4723,7 +4723,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:30:29 GMT"
+              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
             },
             {
               "key": "Connection",
@@ -4963,7 +4963,7 @@
           "responseTime": 2,
           "responseSize": 216
         },
-        "id": "ba7250a0-668c-4d5f-91c3-e7555e53d48d",
+        "id": "e27f39a6-e0c5-4335-aebb-aa3edc16aa01",
         "assertions": [
           {
             "assertion": "Status code 200 OK",
@@ -4985,15 +4985,15 @@
       },
       {
         "cursor": {
-          "ref": "da938cd2-ed71-4988-8b5f-b5f7ce2227a5",
+          "ref": "e3f778cf-46d7-4651-aca7-3f0d5fb268e0",
           "length": 21,
           "cycles": 1,
           "position": 11,
           "iteration": 0,
-          "httpRequestId": "36f0296a-04d0-46e0-ae05-69960d45a6d7"
+          "httpRequestId": "e399785f-a044-4088-9bae-d2c79b4eeb8a"
         },
         "item": {
-          "id": "30d1ac10-eed7-470d-b3af-887eaf3820e2",
+          "id": "2ca094b5-8f7f-4018-bba0-e7e868a09c34",
           "name": "02.4 POST /api/smc/analyze - Kurang dari 5 Candle BVA (Negative 422)",
           "request": {
             "url": {
@@ -5025,13 +5025,13 @@
             {
               "listen": "test",
               "script": {
-                "id": "abc9f96f-4862-44ac-8276-f7c1bf23c7a3",
+                "id": "93a67a47-9823-4b7f-a2b1-b939dd980c5d",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code 422 saat jumlah candle < 5', () => pm.response.to.have.status(422));",
                   "pm.test('Pesan minimal 5 candle tampil', () => pm.expect(pm.response.json().error).to.include('5 candle'));"
                 ],
-                "_lastExecutionId": "a6e35803-50cf-4031-99e2-c7af349bff54"
+                "_lastExecutionId": "8d986bc3-1be5-46b6-9d9b-3401ae57507f"
               }
             }
           ]
@@ -5076,7 +5076,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "c6af2980-3331-4995-a153-980e303afbe6",
+              "value": "c8022b37-2018-416b-b7d8-821ae4245504",
               "system": true
             },
             {
@@ -5107,7 +5107,7 @@
           }
         },
         "response": {
-          "id": "8ad7fae3-be8f-4172-9271-ed4ca567750c",
+          "id": "9ea59772-189c-4637-a5c4-fd88f64379ff",
           "status": "Unprocessable Entity",
           "code": 422,
           "header": [
@@ -5125,7 +5125,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:30:29 GMT"
+              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
             },
             {
               "key": "Connection",
@@ -5235,10 +5235,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 2,
+          "responseTime": 1,
           "responseSize": 89
         },
-        "id": "30d1ac10-eed7-470d-b3af-887eaf3820e2",
+        "id": "2ca094b5-8f7f-4018-bba0-e7e868a09c34",
         "assertions": [
           {
             "assertion": "Status code 422 saat jumlah candle < 5",
@@ -5252,15 +5252,15 @@
       },
       {
         "cursor": {
-          "ref": "29a8a3c9-c40a-43ce-a553-a12e4beba28b",
+          "ref": "7f53dacc-7025-4be2-b1b6-3558f984d9c5",
           "length": 21,
           "cycles": 1,
           "position": 12,
           "iteration": 0,
-          "httpRequestId": "6321e740-b31b-48ff-b304-fecee1b81e4b"
+          "httpRequestId": "4ef56513-e630-4a03-abfb-899850d80c04"
         },
         "item": {
-          "id": "c39878d8-d760-4d26-9081-7d3b154f8157",
+          "id": "15afb215-69cf-40e0-a1c9-7e67a3fa9d8b",
           "name": "02.5 POST /api/risk/calculate - Hitung Lot Standar (Positive)",
           "request": {
             "url": {
@@ -5292,7 +5292,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "6b40d96e-bbb3-4162-bee2-b6738197852a",
+                "id": "5a4a476d-818f-4105-a7c0-5953cf44213a",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -5302,7 +5302,7 @@
                   "  pm.expect(d.lotSize).to.eql('0.02');",
                   "});"
                 ],
-                "_lastExecutionId": "93b86640-c165-4bc1-b697-0a7605bb43f9"
+                "_lastExecutionId": "0c79fb44-98f6-4a10-9bb4-2be5b733838b"
               }
             }
           ]
@@ -5347,7 +5347,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "cac770b7-8930-4593-9845-a7e4ce9d30d8",
+              "value": "a09a7f25-af83-411f-82fe-e7daaf788b10",
               "system": true
             },
             {
@@ -5378,7 +5378,7 @@
           }
         },
         "response": {
-          "id": "08da8caf-189c-406f-a183-fd07f0dc1a2f",
+          "id": "d1d52465-46dd-4b2c-9489-cf6d80255b56",
           "status": "OK",
           "code": 200,
           "header": [
@@ -5396,7 +5396,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:30:29 GMT"
+              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
             },
             {
               "key": "Connection",
@@ -5577,7 +5577,7 @@
           "responseTime": 1,
           "responseSize": 157
         },
-        "id": "c39878d8-d760-4d26-9081-7d3b154f8157",
+        "id": "15afb215-69cf-40e0-a1c9-7e67a3fa9d8b",
         "assertions": [
           {
             "assertion": "Status code 200 OK",
@@ -5591,15 +5591,15 @@
       },
       {
         "cursor": {
-          "ref": "f9ac60a5-bd59-4956-a44f-91a73494da46",
+          "ref": "2e7c1e28-781b-4174-b663-55abcd149f94",
           "length": 21,
           "cycles": 1,
           "position": 13,
           "iteration": 0,
-          "httpRequestId": "4404df0b-e1e5-4b10-82d4-b8e58ed6e519"
+          "httpRequestId": "bb88e061-e042-462e-918d-c70e3190db1e"
         },
         "item": {
-          "id": "b1d3d31d-a1a3-4f0a-a274-74465edd3c0a",
+          "id": "845dc724-c898-4623-8381-a2b9efc47ad9",
           "name": "02.6 POST /api/risk/calculate - Risiko > 100% (Negative 400 + Defect Check BUG-04)",
           "request": {
             "url": {
@@ -5631,12 +5631,12 @@
             {
               "listen": "test",
               "script": {
-                "id": "b3d4d1c1-c205-456f-85b8-d174fb34a273",
+                "id": "a8dbe044-72ed-472a-9cbb-3139c92b4d8a",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('[BUG-04] Risiko 150% wajib ditolak dengan status 400 Bad Request', () => pm.response.to.have.status(400));"
                 ],
-                "_lastExecutionId": "cd7f7180-4364-470c-9e03-65590495a2c0"
+                "_lastExecutionId": "f998036e-61f7-4c13-aa39-e706635950c6"
               }
             }
           ]
@@ -5681,7 +5681,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "bd0c8e34-5961-4e09-8932-ed747eb8a3bd",
+              "value": "94feecad-4e0a-4047-a789-a99ebf1bd829",
               "system": true
             },
             {
@@ -5712,7 +5712,7 @@
           }
         },
         "response": {
-          "id": "1f04ac63-b53f-4ae9-a01a-c2fecec26314",
+          "id": "f293df95-e09f-4010-b107-0a87473175f9",
           "status": "Bad Request",
           "code": 400,
           "header": [
@@ -5730,7 +5730,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:30:29 GMT"
+              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
             },
             {
               "key": "Connection",
@@ -5824,10 +5824,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 1,
+          "responseTime": 2,
           "responseSize": 73
         },
-        "id": "b1d3d31d-a1a3-4f0a-a274-74465edd3c0a",
+        "id": "845dc724-c898-4623-8381-a2b9efc47ad9",
         "assertions": [
           {
             "assertion": "[BUG-04] Risiko 150% wajib ditolak dengan status 400 Bad Request",
@@ -5837,15 +5837,15 @@
       },
       {
         "cursor": {
-          "ref": "7a32d66d-6bf4-44b4-b3d0-5ac0582095be",
+          "ref": "f6db9705-b36a-4029-b0f2-4407a9f6d396",
           "length": 21,
           "cycles": 1,
           "position": 14,
           "iteration": 0,
-          "httpRequestId": "e9c4f28f-1d11-4853-a139-a8000bb5e24c"
+          "httpRequestId": "18565ed3-3341-4a64-aa44-580aaec07df9"
         },
         "item": {
-          "id": "1d576d9a-4fc3-4132-8d08-cc2688b4df6c",
+          "id": "0260dcfe-dc80-4c6d-b578-bce993164092",
           "name": "02.7 GET /api/market/pivot - Hitung Pivot Harian (Positive)",
           "request": {
             "url": {
@@ -5884,7 +5884,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "abbac302-dab6-472e-9273-28089c3ca8cb",
+                "id": "94e125b3-489c-4d3f-bcbf-6cb65012f82d",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -5895,7 +5895,7 @@
                   "  pm.expect(d.s1).to.be.below(d.pivot);",
                   "});"
                 ],
-                "_lastExecutionId": "a6083b61-02c6-4abc-8eac-7e5eb76cedc8"
+                "_lastExecutionId": "40fc2e0e-3a4c-4804-aa85-89231ee211eb"
               }
             }
           ]
@@ -5953,7 +5953,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "2b15810b-5c2a-40e4-8bc2-8e95ea4d1bfe",
+              "value": "9123e575-a746-49ee-9937-05de7ee0d731",
               "system": true
             },
             {
@@ -5975,7 +5975,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "252096d5-016b-4ade-9935-62b925cdde8a",
+          "id": "7862940a-bef5-4bb4-8a3b-4bd7370ec703",
           "status": "OK",
           "code": 200,
           "header": [
@@ -5993,7 +5993,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:30:29 GMT"
+              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
             },
             {
               "key": "Connection",
@@ -6162,7 +6162,7 @@
           "responseTime": 2,
           "responseSize": 145
         },
-        "id": "1d576d9a-4fc3-4132-8d08-cc2688b4df6c",
+        "id": "0260dcfe-dc80-4c6d-b578-bce993164092",
         "assertions": [
           {
             "assertion": "Status code 200 OK",
@@ -6176,15 +6176,15 @@
       },
       {
         "cursor": {
-          "ref": "c70a196e-3926-4a1b-8655-5f8ff620b087",
+          "ref": "ecd2c9c5-ad6a-4d38-928d-24a28ff5739e",
           "length": 21,
           "cycles": 1,
           "position": 15,
           "iteration": 0,
-          "httpRequestId": "8c2120b4-138d-468e-9a9d-1ed79838bacd"
+          "httpRequestId": "9fece4ca-3d2f-4a6f-8e61-fc97b234cf59"
         },
         "item": {
-          "id": "de7e437a-d2ee-4e63-9ad8-042a952b964d",
+          "id": "ffdc3f75-c47d-4581-8b10-c95d0e3ce69d",
           "name": "02.8 GET /api/market/pivot - Low > High (Negative 400 + Defect Check BUG-11)",
           "request": {
             "url": {
@@ -6219,12 +6219,12 @@
             {
               "listen": "test",
               "script": {
-                "id": "7e6b399f-c86c-45f7-bbf4-f197be72f77c",
+                "id": "ce525758-1b7a-4a25-b6ce-94001816bfa4",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('[BUG-11] Low lebih besar dari High wajib ditolak dengan 400', () => pm.response.to.have.status(400));"
                 ],
-                "_lastExecutionId": "bc307003-d20b-4c62-9dd6-33ea835e7487"
+                "_lastExecutionId": "12e17556-6384-49de-bf6c-ce484b2c0ff9"
               }
             }
           ]
@@ -6278,7 +6278,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "93ce0932-a4c8-4717-a851-02c110693cf5",
+              "value": "959675ed-0f1a-4c93-9e1a-565a029209ad",
               "system": true
             },
             {
@@ -6300,7 +6300,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "93cf78f1-bc4a-4d5d-8583-47c3f4803c51",
+          "id": "66bf673b-2489-4a09-ab4a-ad3c1d336e5a",
           "status": "Bad Request",
           "code": 400,
           "header": [
@@ -6318,7 +6318,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:30:29 GMT"
+              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
             },
             {
               "key": "Connection",
@@ -6423,7 +6423,7 @@
           "responseTime": 1,
           "responseSize": 81
         },
-        "id": "de7e437a-d2ee-4e63-9ad8-042a952b964d",
+        "id": "ffdc3f75-c47d-4581-8b10-c95d0e3ce69d",
         "assertions": [
           {
             "assertion": "[BUG-11] Low lebih besar dari High wajib ditolak dengan 400",
@@ -6433,15 +6433,15 @@
       },
       {
         "cursor": {
-          "ref": "7b9981f9-69d6-489e-b41e-1f6446a4adf0",
+          "ref": "b4f586dd-f8e2-4ac8-aa46-298b40bfde28",
           "length": 21,
           "cycles": 1,
           "position": 16,
           "iteration": 0,
-          "httpRequestId": "c8959a24-3607-4067-8012-79d73ea0e5fc"
+          "httpRequestId": "36427358-5ed5-4ba4-bcbf-d6b89dc94c89"
         },
         "item": {
-          "id": "f6c9f0e5-35b5-4895-aedf-10af769d6a86",
+          "id": "e7b9567b-f5aa-46d2-a25c-e5934df3abb0",
           "name": "03.1 GET /api/calendar - Event Kalender & GDP 4.3% (Positive)",
           "request": {
             "url": {
@@ -6462,7 +6462,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "ae830788-c81a-42dd-9058-ed88f8f5720e",
+                "id": "66c28b5b-9979-44d3-abad-3884a52952d9",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -6473,7 +6473,7 @@
                   "  pm.expect(json.events.gdp.direction_mt5).to.eql('SELL');",
                   "});"
                 ],
-                "_lastExecutionId": "badbdb1e-3d73-4123-8bad-5386d74cc4d8"
+                "_lastExecutionId": "a510d753-f693-436e-a5ee-b79c7bf47df0"
               }
             }
           ]
@@ -6513,7 +6513,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "4e66c9bb-7b66-4e6a-affc-b9f3966093aa",
+              "value": "7f4063eb-a903-4189-86bc-fe4393720e89",
               "system": true
             },
             {
@@ -6535,7 +6535,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "58c6e926-abc6-4024-bc2e-485941eff92c",
+          "id": "4ee5d7cc-cc1a-4fcb-856b-5ad80724e813",
           "status": "OK",
           "code": 200,
           "header": [
@@ -6557,7 +6557,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:30:29 GMT"
+              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
             },
             {
               "key": "Connection",
@@ -6644,15 +6644,15 @@
               49,
               52,
               58,
-              51,
-              48,
-              58,
-              50,
+              53,
               57,
+              58,
+              51,
+              56,
               46,
               54,
-              54,
-              49,
+              56,
+              57,
               90,
               34,
               44,
@@ -7224,7 +7224,7 @@
           "responseTime": 2,
           "responseSize": 643
         },
-        "id": "f6c9f0e5-35b5-4895-aedf-10af769d6a86",
+        "id": "e7b9567b-f5aa-46d2-a25c-e5934df3abb0",
         "assertions": [
           {
             "assertion": "Status code 200 OK",
@@ -7242,15 +7242,15 @@
       },
       {
         "cursor": {
-          "ref": "c065bbed-ee39-4b2c-8577-5092c724f79f",
+          "ref": "5cba330d-f852-4d48-a307-487522986456",
           "length": 21,
           "cycles": 1,
           "position": 17,
           "iteration": 0,
-          "httpRequestId": "8a7d0213-40d7-4ab0-8d03-740a57e12e72"
+          "httpRequestId": "bfb0fd53-48e3-4ac8-9bb2-aa97c0572f7f"
         },
         "item": {
-          "id": "64bf7d08-77f6-4d89-9319-e0e106327ce0",
+          "id": "a837eec8-c8e6-4bb4-ad5e-f3348e24c817",
           "name": "03.2 DELETE /api/calendar - Method Invalid (Negative 405 + Defect Check BUG-10b)",
           "request": {
             "url": {
@@ -7271,12 +7271,12 @@
             {
               "listen": "test",
               "script": {
-                "id": "044417a1-ebfa-47f8-8c14-6f604af0f065",
+                "id": "1022bd56-2806-4765-8de7-b677deb3a38b",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('[BUG-10b] Endpoint /api/calendar harus menolak DELETE dengan 405', () => pm.response.to.have.status(405));"
                 ],
-                "_lastExecutionId": "6ce37782-bd33-4c9f-95ce-2183e3ac6ade"
+                "_lastExecutionId": "f0dd9197-dbac-428d-b591-ac0f4609dc76"
               }
             }
           ]
@@ -7316,7 +7316,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "42f2048b-e6c7-48d4-96ad-b1d161bbf783",
+              "value": "3698ab49-aef4-4ba0-b446-f7102494a19c",
               "system": true
             },
             {
@@ -7338,7 +7338,7 @@
           "method": "DELETE"
         },
         "response": {
-          "id": "e96a2d76-2e5c-4ba4-b8b6-5c9835a6b218",
+          "id": "ba01fced-8c65-437e-a8dd-2a9f868f23c7",
           "status": "Method Not Allowed",
           "code": 405,
           "header": [
@@ -7360,7 +7360,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:30:29 GMT"
+              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
             },
             {
               "key": "Connection",
@@ -7445,7 +7445,7 @@
           "responseTime": 1,
           "responseSize": 61
         },
-        "id": "64bf7d08-77f6-4d89-9319-e0e106327ce0",
+        "id": "a837eec8-c8e6-4bb4-ad5e-f3348e24c817",
         "assertions": [
           {
             "assertion": "[BUG-10b] Endpoint /api/calendar harus menolak DELETE dengan 405",
@@ -7455,15 +7455,15 @@
       },
       {
         "cursor": {
-          "ref": "8e3c69be-08d6-45ca-8c5f-41561df34285",
+          "ref": "9343bd46-3774-43ea-86fc-36143f95951b",
           "length": 21,
           "cycles": 1,
           "position": 18,
           "iteration": 0,
-          "httpRequestId": "d9c6f427-b034-4363-9ac3-65a7dcec8345"
+          "httpRequestId": "575f4d05-ba11-4faa-8044-3f4524002081"
         },
         "item": {
-          "id": "af38607c-dddc-4e7b-a199-d44b0ed8f2f4",
+          "id": "46a88010-bda3-4966-b9f6-df078c701e62",
           "name": "03.3 GET /api/proxy?ticker=OANDA:XAUUSD - Feed Proxy Valid (Positive)",
           "request": {
             "url": {
@@ -7489,7 +7489,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "058ad092-185e-40ad-9be0-e3d1a958e794",
+                "id": "984a6bf3-6dd4-4aac-89bf-9113fbe0ca76",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -7499,7 +7499,7 @@
                   "  pm.expect(json.data[0].d[0]).to.be.a('number').above(3000);",
                   "});"
                 ],
-                "_lastExecutionId": "7cea780c-95d3-4ec0-84f3-685e18bba55c"
+                "_lastExecutionId": "52efcf53-0314-4818-a991-9d9e6ce1669c"
               }
             }
           ]
@@ -7544,7 +7544,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "bd49b367-909c-42ff-a1fb-be78988d18c7",
+              "value": "593f8ba8-516a-4da0-b970-d61cc541313a",
               "system": true
             },
             {
@@ -7566,7 +7566,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "838002b5-e39f-42ac-87ab-c23f72959103",
+          "id": "15a8eb72-a558-41c9-85e6-198e000d96b4",
           "status": "OK",
           "code": 200,
           "header": [
@@ -7584,7 +7584,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:30:29 GMT"
+              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
             },
             {
               "key": "Connection",
@@ -7667,7 +7667,7 @@
           "responseTime": 1,
           "responseSize": 59
         },
-        "id": "af38607c-dddc-4e7b-a199-d44b0ed8f2f4",
+        "id": "46a88010-bda3-4966-b9f6-df078c701e62",
         "assertions": [
           {
             "assertion": "Status code 200 OK",
@@ -7681,15 +7681,15 @@
       },
       {
         "cursor": {
-          "ref": "55557cbc-ebc6-44d6-a02b-70951902bd1f",
+          "ref": "22b585a2-2c84-4537-b48c-faf26115d390",
           "length": 21,
           "cycles": 1,
           "position": 19,
           "iteration": 0,
-          "httpRequestId": "6e3332fe-547d-4607-bea6-ce22acd0af62"
+          "httpRequestId": "1d78f6a8-3304-4139-8f78-f9a708814dd4"
         },
         "item": {
-          "id": "0f4d8ee2-0c4e-4a76-9ad1-53dd0bd7f5d0",
+          "id": "bb8c072e-05c4-4cbf-9f0b-67378d72e888",
           "name": "03.4 GET /api/proxy?ticker=UNKNOWN:XYZ - Ticker Ilegal (Negative 400 + Defect Check BUG-05)",
           "request": {
             "url": {
@@ -7715,12 +7715,12 @@
             {
               "listen": "test",
               "script": {
-                "id": "fa983b0a-85c9-46b6-8a62-a7dde4fc3004",
+                "id": "8e9a57a5-2e3c-4862-9c29-e4adfe475c44",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('[BUG-05] Ticker tidak terdaftar dalam whitelist wajib ditolak dengan 400', () => pm.response.to.have.status(400));"
                 ],
-                "_lastExecutionId": "dfd0c11a-bf7d-48b5-8170-9586fa9c5e7b"
+                "_lastExecutionId": "918d43b5-04ae-4825-b694-e68846c76b41"
               }
             }
           ]
@@ -7765,7 +7765,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "8c365c27-3bb2-4189-8b55-b0c82e7da8c5",
+              "value": "2c6f9c72-8b63-4f0b-a40b-21ec3883df7e",
               "system": true
             },
             {
@@ -7787,7 +7787,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "eb2960f8-35ab-4bf6-99c5-b473e3ad15b3",
+          "id": "c8a675ba-ea12-4d67-b5f3-3b37b5f79a9f",
           "status": "Bad Request",
           "code": 400,
           "header": [
@@ -7805,7 +7805,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:30:29 GMT"
+              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
             },
             {
               "key": "Connection",
@@ -7940,10 +7940,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 2,
+          "responseTime": 1,
           "responseSize": 114
         },
-        "id": "0f4d8ee2-0c4e-4a76-9ad1-53dd0bd7f5d0",
+        "id": "bb8c072e-05c4-4cbf-9f0b-67378d72e888",
         "assertions": [
           {
             "assertion": "[BUG-05] Ticker tidak terdaftar dalam whitelist wajib ditolak dengan 400",
@@ -7953,15 +7953,15 @@
       },
       {
         "cursor": {
-          "ref": "2da314eb-e5a8-4f94-b5a2-dd109ae180a0",
+          "ref": "c1aa23b9-2910-4321-a68c-50ba73e89a53",
           "length": 21,
           "cycles": 1,
           "position": 20,
           "iteration": 0,
-          "httpRequestId": "cd9b2456-27c0-4bc4-bc39-1b27a5b92ce8"
+          "httpRequestId": "f8d9f995-3f87-4179-ad88-31ab32fa8faa"
         },
         "item": {
-          "id": "5d4e6117-2799-4ca6-83c2-b73849e0428a",
+          "id": "a6f8429e-1e40-4e25-9178-590371803fc2",
           "name": "03.5 GET /.well-known/assetlinks.json - TWA Digital Asset Links (Positive)",
           "request": {
             "url": {
@@ -7982,7 +7982,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "44cb9bbb-199b-4d5b-b546-9bf040e9a559",
+                "id": "e50610a0-44fa-4297-b92c-ec04d47882c7",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -7992,7 +7992,7 @@
                   "  pm.expect(arr[0].target.package_name).to.eql('app.vercel.smarttradezonesignal.twa');",
                   "});"
                 ],
-                "_lastExecutionId": "04077212-26a1-4cfa-9157-c94b3066b3ee"
+                "_lastExecutionId": "aeb6bb03-e2ad-4f14-b4ef-a9e36d67324e"
               }
             }
           ]
@@ -8032,7 +8032,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "de20dd86-1775-4642-9ca3-db092d160b06",
+              "value": "1e69c916-565c-4547-b98f-7cad6390dbda",
               "system": true
             },
             {
@@ -8054,7 +8054,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "98b9ff07-9490-4b44-bd9a-47ccdb9c61c5",
+          "id": "ab78e74f-f164-42c4-bd54-4c0a0c6660d9",
           "status": "OK",
           "code": 200,
           "header": [
@@ -8068,7 +8068,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:30:29 GMT"
+              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
             },
             {
               "key": "Connection",
@@ -8370,7 +8370,7 @@
           "responseTime": 1,
           "responseSize": 278
         },
-        "id": "5d4e6117-2799-4ca6-83c2-b73849e0428a",
+        "id": "a6f8429e-1e40-4e25-9178-590371803fc2",
         "assertions": [
           {
             "assertion": "Status code 200 OK",

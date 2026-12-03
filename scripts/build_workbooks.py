@@ -133,16 +133,16 @@ def build_test_case_rtm_workbook():
         ws_bb,
         'BLACK-BOX TEST CASES (50 KASUS UJI: EP, BVA, DECISION TABLE, STATE TRANSITION)',
         'Mencakup seluruh 3 Modul Utama SmartTrade Zone Signal beserta perbandingan eksekusi Run 1 (Baseline Pre-Fix 1638ec1) vs Run 2 (Post-Fix fa7e01c)',
-        11, BLUE_HDR
+        12, BLUE_HDR
     )
     bb_hdr = [
         'TC ID', 'Req ID', 'Modul', 'Teknik', 'Judul Skenario Uji',
         'Data Input / Kondisi Awal', 'Expected Result', 'Actual Output (Post-Fix)',
-        'Run 1 (Pre-Fix)', 'Run 2 (Post-Fix)', 'Catatan / Bug Ref'
+        'Run 1 (Pre-Fix)', 'Run 2 (Post-Fix)', 'Catatan / Bug Ref', 'Dasar Bukti Eksekusi'
     ]
     ws_bb.append([])
     ws_bb.append(bb_hdr)
-    style_range(ws_bb, 1, 4, 11, 4, fill=NAVY, font=FONT_HDR, align=Alignment(horizontal='center', vertical='center', wrap_text=True))
+    style_range(ws_bb, 1, 4, 12, 4, fill=NAVY, font=FONT_HDR, align=Alignment(horizontal='center', vertical='center', wrap_text=True))
     ws_bb.row_dimensions[4].height = 28
 
     bb_cases = [
@@ -179,7 +179,7 @@ def build_test_case_rtm_workbook():
         ('BB-29', 'REQ-07', 'Modul 2: SMC', 'State Transition', 'Transisi ACTIVE -> COOLDOWN -> kalkulasi sisa waktu 10 tick x 5 detik = 50 detik', 'state.cooldown = 10 pada interval polling 5000ms', 'Sisa waktu = 50 detik (bukan 20 detik) & saveState() saat cooldown=0', 'getCooldownRemainingSeconds(10) = 50 (UT-SMC-11)', 'FAIL', 'PASS', 'BUG-02 Fixed (fa7e01c)'),
         ('BB-30', 'REQ-07', 'Modul 2: SMC', 'State Transition', 'Transisi COOLDOWN (tick=0) -> WAITING dengan persistensi localStorage', 'state.cooldown turun dari 1 menjadi 0', 'status="WAITING" dan fungsi saveState() dipanggil untuk persistensi', 'saveState() dieksekusi di app.js:433', 'FAIL', 'PASS', 'BUG-02 Fixed (fa7e01c)'),
         ('BB-31', 'REQ-08', 'Modul 2: Signal', 'EP Valid', 'GET /api/signal XAUUSD mencerminkan level harga live 2026 (> $3,000)', 'GET /api/signal?symbol=XAUUSD', 'HTTP 200 OK, entry_price > 3000 ($3,569.40), schema MT5 valid', 'HTTP 200 OK, entry_price=3569.4 (Run 1 gagal di $2658.50)', 'FAIL', 'PASS', 'BUG-01 Fixed (fa7e01c)'),
-        ('BB-32', 'REQ-08', 'Modul 2: Signal', 'EP Valid', 'GET /api/signal BTCUSD dan penolakan simbol di luar whitelist', 'GET ?symbol=BTCUSD vs ?symbol=INVALID', 'BTCUSD 200 OK ($96,420.00); INVALID 400 Bad Request', 'BTCUSD 200 OK; invalid symbol ditolak 400', 'PASS', 'PASS', 'Symbol Whitelist OK'),
+        ('BB-32', 'REQ-08', 'Modul 2: Signal', 'EP Valid', 'GET /api/signal BTCUSD dan penolakan simbol di luar whitelist', 'GET ?symbol=BTCUSD vs ?symbol=INVALID', 'BTCUSD 200 OK ($96,420.00); INVALID 400 Bad Request', 'BTCUSD 200 OK; invalid symbol ditolak 400', 'PASS', 'PASS', 'BUG-10 (validasi symbol)'),
         ('BB-33', 'REQ-08', 'Modul 2: Signal', 'EP Invalid', 'POST ke endpoint read-only /api/signal ditolak (HTTP 405 Method Not Allowed)', 'POST /api/signal', 'HTTP 405 Method Not Allowed', 'HTTP 405 Method Not Allowed (Postman 02.2)', 'FAIL', 'PASS', 'BUG-10 Fixed (fa7e01c)'),
         ('BB-34', 'REQ-09', 'Modul 2: Proxy', 'EP Valid', 'GET /api/proxy dengan ticker sah OANDA:XAUUSD dan BINANCE:BTCUSDT', 'GET /api/proxy?ticker=OANDA:XAUUSD', 'HTTP 200 OK, array data berisi d[0]=3569.4', 'HTTP 200 OK, data valid (Postman 03.3)', 'PASS', 'PASS', 'Staging Mock & Schema OK'),
         ('BB-35', 'REQ-09', 'Modul 2: Proxy', 'EP Invalid', 'GET /api/proxy dengan ticker ilegal atau percobaan SSRF URL', 'GET /api/proxy?ticker=UNKNOWN:XYZ & SSRF URL', 'HTTP 400 Bad Request (ditolak whitelist)', 'HTTP 400 Bad Request (Postman 03.4 & SEC-03)', 'FAIL', 'PASS', 'BUG-05 Fixed (fa7e01c)'),
@@ -201,10 +201,17 @@ def build_test_case_rtm_workbook():
         ('BB-50', 'REQ-15', 'Non-Fungsional', 'Perf & Security', 'Beban 1.500 request paralel (20 VUs), AssetLinks TWA & Baseline Security 5 Checks', '20 VU load benchmark + SEC-01..05 + GET assetlinks.json', 'p95 < 200ms, Error 0%, Security 5/5 Pass, AssetLinks 200', 'p95=10.43ms, 3313.6 req/s, 0% err, Sec 5/5, AssetLinks 200', 'PASS', 'PASS', 'Bonus Perf+Sec OK'),
     ]
 
+    # Hasil Run 1 / Run 2 diturunkan dari bukti eksekusi (scripts/blackbox_evidence.py), bukan ditulis tangan.
+    ev = json.loads((ROOT / 'reports' / 'evidence' / 'blackbox-evidence.json').read_text(encoding='utf-8'))['cases']
+    bb_cases = [
+        tuple(list(row[:8]) + [ev[row[0]]['run1'], ev[row[0]]['run2'], row[10], ev[row[0]]['basis'] + ' [' + ', '.join(ev[row[0]]['tokens']) + ']'])
+        for row in bb_cases
+    ]
+
     for idx, row in enumerate(bb_cases, start=5):
         ws_bb.append(list(row))
         fill = ZEBRA_FILL if idx % 2 == 0 else None
-        style_range(ws_bb, 1, idx, 11, idx, fill=fill, font=FONT_BODY, align=Alignment(vertical='top', wrap_text=True))
+        style_range(ws_bb, 1, idx, 12, idx, fill=fill, font=FONT_BODY, align=Alignment(vertical='top', wrap_text=True))
         ws_bb.cell(idx, 1).font = FONT_BOLD
         r1_c = ws_bb.cell(idx, 9)
         r2_c = ws_bb.cell(idx, 10)
@@ -214,7 +221,7 @@ def build_test_case_rtm_workbook():
         r1_c.font = FONT_FAIL if row[8] == 'FAIL' else FONT_PASS
         r2_c.fill = PASS_FILL
         r2_c.font = FONT_PASS
-        ws_bb.row_dimensions[idx].height = 30
+        ws_bb.row_dimensions[idx].height = 42
 
     sum_row = 56
     ws_bb.cell(sum_row, 1, 'REKAP METRIK').font = FONT_BOLD
@@ -224,8 +231,8 @@ def build_test_case_rtm_workbook():
     ws_bb.cell(sum_row, 9, '=COUNTIF(I5:I54,"PASS")').font = FONT_BOLD
     ws_bb.cell(sum_row, 10, '=COUNTIF(J5:J54,"PASS")').font = FONT_PASS
     ws_bb.cell(sum_row, 11, '=TEXT(J56/F56,"0.0%")&" Pass Rate Post-Fix"').font = FONT_PASS
-    style_range(ws_bb, 1, sum_row, 11, sum_row, fill=SUB_HDR)
-    auto_width(ws_bb, [9, 10, 16, 15, 36, 32, 34, 34, 15, 15, 22])
+    style_range(ws_bb, 1, sum_row, 12, sum_row, fill=SUB_HDR)
+    auto_width(ws_bb, [9, 10, 16, 15, 36, 32, 34, 34, 15, 15, 22, 40])
 
     # 3. SHEET WHITE-BOX CFG & UNIT TESTS
     ws_wb = wb.create_sheet('WhiteBox_CFG_dan_Unit')
@@ -248,7 +255,7 @@ def build_test_case_rtm_workbook():
         ('analyzeSMC()', 'src/core/smc.js:35-133', 30, 43, 14, 15, 'Kompleks (AI Core Logic)', 'cfg_analyze_smc.png'),
         ('calculateRiskParams()', 'src/core/risk.js:6-49', 14, 18, 5, 6, 'Sederhana (BUG-04 Guards)', 'cfg_calculate_risk.png'),
         ('calculatePivotPoints()', 'src/core/smc.js:139-173', 16, 21, 6, 7, 'Moderat (BUG-11 Guard)', 'cfg_calculate_pivot.png'),
-        ('evaluateNewsRelease()', 'src/core/news.js:62-94', 9, 11, 3, 4, 'Sederhana (Evaluasi Rilis)', 'Tabel CFG di Laporan'),
+        ('evaluateNewsRelease()', 'src/core/news.js:62-94', 9, 11, 3, 4, 'Sederhana (Evaluasi Rilis)', 'cfg_evaluate_news.png'),
     ]
     for i, r in enumerate(cfg_rows, start=6):
         ws_wb.append(list(r))
@@ -404,7 +411,7 @@ def build_defect_tracker_workbook(total_lines, kloc):
         ('BUG-07', 'Kartu BTCUSD memakai class hilang .bar-container di luar .ai-score', 'Modul 2: Signal UI Layout', 'Frontend (index.html:115-120)', 'Minor', 'P3 (Low)', 'Closed (Verified)', '1. Buka halaman Signal (#signal)\n2. Bandingkan struktur bar #xau-card vs #btc-card', 'Menggunakan <div class="progress-bar"> di dalam <div class="ai-score"> identik dengan kartu XAUUSD', 'Progress bar BTC berada di luar container skor memakai class .bar-container yang tidak terdefinisi di style.css', 'index.html: pindahkan progress-bar ke dalam .ai-score', '02_ui_signals_bug07_fixed.png PASS', 'Test Engineer'),
         ('BUG-08', 'Akses langsung tvData.data[0].d[0] memicu TypeError bila array kosong', 'Modul 2: Market Feed / SMC', 'Frontend (app.js:277,290)', 'Major', 'P1 (High)', 'Closed (Verified)', '1. Simulasikan respons /api/proxy dengan {data:[]}\n2. Jalankan fetchLiveCandleSignals()', 'Mengecek Array.isArray(tvData?.data) & data[0]?.d?.[0] sebelum parseFloat sehingga aman masuk fallback', 'Melempar TypeError: Cannot read properties of undefined reading "d"', 'app.js: tambah validasi Array.isArray & panjang array d sebelum parsing', 'Code inspection & BB-36 PASS', 'Frontend Dev'),
         ('BUG-09', 'Toggle modal Pengaturan tidak persisten & tombol WhatsApp CS tidak memiliki handler', 'Modul 1: Settings & Support', 'Frontend (index.html:1627-1665)', 'Minor', 'P3 (Low)', 'Closed (Verified)', '1. Buka modal Pengaturan, ubah checkbox & refresh\n2. Klik tombol Hubungi via WhatsApp di modal Bantuan', 'Preferensi tersimpan di localStorage (smartTradePrefs) & klik WA mengarah ke tautan https://wa.me', 'Semua perubahan checkbox hilang saat reload & klik tombol WhatsApp tidak melakukan apa-apa', 'index.html: tambah id pref-*, saveSettingsPref()/loadSettingsPref(), & contactSupportWhatsApp()', 'BB-16 & Manual UI Verification PASS', 'Test Engineer'),
-        ('BUG-10', 'Endpoint /api/signal (POST) & /api/calendar (DELETE) tidak mengembalikan HTTP 405', 'Modul 2 & 3: REST Security', 'API (/api/signal & /api/calendar)', 'Major', 'P1 (High)', 'Closed (Verified)', '1. Kirim POST /api/signal\n2. Kirim DELETE /api/calendar', 'Wajib menolak method selain GET/OPTIONS dengan HTTP 405 Method Not Allowed', 'Keduanya membalas HTTP 200 OK seolah-olah GET berhasil', 'api/signal.js & api/calendar.js: tambah guard req.method !== "GET" -> 405 Method Not Allowed', 'Newman 02.2 & 03.2 PASS; SEC-02 PASS', 'Backend Eng.'),
+        ('BUG-10', 'Endpoint /api/signal (POST) & /api/calendar (DELETE) tidak mengembalikan HTTP 405; /api/signal menerima symbol tidak dikenal', 'Modul 2 & 3: REST Security', 'API (/api/signal & /api/calendar)', 'Major', 'P1 (High)', 'Closed (Verified)', '1. Kirim POST /api/signal\n2. Kirim DELETE /api/calendar', 'Wajib menolak method selain GET/OPTIONS dengan HTTP 405 Method Not Allowed', 'Keduanya membalas HTTP 200 OK seolah-olah GET berhasil; ?symbol=INVALID juga dibalas 200 OK dengan data XAUUSD', 'api/signal.js & api/calendar.js: tambah guard req.method !== "GET" -> 405; api/signal.js: whitelist symbol (XAUUSD, BTCUSD, EURUSD) -> 400', 'Newman 02.2 & 03.2 PASS; SEC-02 PASS', 'Backend Eng.'),
         ('BUG-11', 'Kalkulasi Pivot Point menerima nilai tidak logis di mana Low > High', 'Modul 3: Market & Pivot', 'Core JS & /api/market/pivot', 'Major', 'P1 (High)', 'Closed (Verified)', '1. Panggil GET /api/market/pivot?high=3500&low=3600&close=3550', 'Wajib mengembalikan HTTP 400 Bad Request dengan pesan Low tidak boleh > High', 'Menghitung R1 < Pivot < S1 secara terbalik dan mengembalikan HTTP 200 OK', 'src/core/smc.js: tambah guard if (l > h) return valid: false', 'UT-SMC-10 PASS; Newman 02.8 PASS', 'Core / Backend Eng.'),
         ('BUG-12', 'Ketidakcocokan angka Forecast Core PCE (+0.2% di tabel vs consensus +0.3%)', 'Modul 3: Economic Calendar', 'Frontend (index.html:611)', 'Minor', 'P2 (Medium)', 'Closed (Verified)', '1. Buka tab Analisis -> Berita Ekonomi\n2. Cek baris Headline USD (PCE) kolom Forecast', 'Menampilkan +0.3% konsisten dengan status 0.3% (In Line) pada /api/calendar dan narasi MT5', 'Tabel UI menulis +0.2% meskipun kolom Actual menulis 0.3% (In Line)', 'index.html:611 perbarui #cell-fc-pce menjadi +0.3%', '03_ui_analysis_bug04_bug12_fixed.png PASS', 'QA / Content Review'),
     ]

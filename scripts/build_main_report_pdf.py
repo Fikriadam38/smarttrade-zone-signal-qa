@@ -130,7 +130,7 @@ def build_main_report():
     # ================= COVER PAGE =================
     story.append(Spacer(1, 0.8*cm))
     story.append(Paragraph('LAPORAN PROYEK BESAR UAS — PENGUJIAN & VALIDASI PERANGKAT LUNAK TERINTEGRASI', st['cover_kicker']))
-    story.append(Paragraph('Pengujian End-to-End, White-Box CFG, Otomatisasi API Newman, & CI/CD pada Sistem AI Trading "SmartTrade Zone Signal"', st['cover_title']))
+    story.append(Paragraph('PENGUJIAN DAN VALIDASI SISTEM PENDUKUNG KEPUTUSAN SINYAL TRADING REAL-TIME BERBASIS SMART MONEY CONCEPTS', st['cover_title']))
     story.append(Paragraph(
         'Dokumentasi teknis lengkap mencakup Test Plan ISO/IEC/IEEE 29119-3, Black-Box EP/BVA/Decision Table/State Transition, '
         'Requirement Traceability Matrix (RTM), White-Box CFG & Unit Testing (Vitest V8), Newman Data-Driven API Suite, Siklus GitHub Actions CI '
@@ -267,9 +267,9 @@ def build_main_report():
     bb_sum = [
         ['Kelompok Modul', 'Total TC', 'Run 1 PASS', 'Run 1 FAIL (Menemukan Bug Riil)', 'Run 2 PASS', 'Pass Rate Akhir'],
         ['Modul 1: Auth, Sesi, Pengaturan & Lifecycle', '17 (BB-01..17)', '14', '3 (BB-11 BUG-06, BB-16 BUG-09, BB-17 BUG-03)', '17 / 17', '100.0%'],
-        ['Modul 2: AI SMC, Sinyal MT5, Cooldown & Proxy', '20 (BB-18..37)', '14', '6 (BB-29/30 BUG-02, BB-31 BUG-01, BB-33 BUG-10, BB-35 BUG-05, BB-36 BUG-08, BB-37 BUG-07)', '20 / 20', '100.0%'],
-        ['Modul 3: Pivot, Risk, Berita Ekonomi & Non-Fungsional', '13 (BB-38..50)', '9', '4 (BB-40 BUG-11, BB-45/46 BUG-04, BB-48 BUG-12, BB-49 BUG-10b)', '13 / 13', '100.0%'],
-        ['TOTAL BLACK-BOX SUITE', '50 Kasus Uji', '37', '13 Kasus Mengungkap 12 Bug Riil', '50 / 50', '100.0%'],
+        ['Modul 2: AI SMC, Sinyal MT5, Cooldown & Proxy', '20 (BB-18..37)', '13', '7 (BB-29/30 BUG-02, BB-31 BUG-01, BB-33 BUG-10, BB-35 BUG-05, BB-36 BUG-08, BB-37 BUG-07)', '20 / 20', '100.0%'],
+        ['Modul 3: Pivot, Risk, Berita Ekonomi & Non-Fungsional', '13 (BB-38..50)', '8', '5 (BB-40 BUG-11, BB-45 BUG-04a, BB-46 BUG-04b, BB-48 BUG-12, BB-49 BUG-10b)', '13 / 13', '100.0%'],
+        ['TOTAL BLACK-BOX SUITE', '50 Kasus Uji', '35', '15 Kasus terkait 12 Bug Riil', '50 / 50', '100.0%'],
     ]
     story.append(tbl(bb_sum, [4.6*cm, 2.4*cm, 1.8*cm, 4.8*cm, 1.9*cm, 1.9*cm], st))
 

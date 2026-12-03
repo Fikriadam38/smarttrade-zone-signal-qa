@@ -94,7 +94,7 @@ def build_test_plan_pdf():
     story = []
 
     story.append(Paragraph('DOKUMEN RENCANA PENGUJIAN & ANALISIS RISIKO', st['title']))
-    story.append(Paragraph('Standar ISO/IEC/IEEE 29119-3 — Aplikasi AI Decision Support System "SmartTrade Zone Signal"', st['subtitle']))
+    story.append(Paragraph('Pengujian dan Validasi Sistem Pendukung Keputusan Sinyal Trading Real-Time Berbasis Smart Money Concepts — Rencana Pengujian & Analisis Risiko (ISO/IEC/IEEE 29119-3), Aplikasi "SmartTrade Zone Signal"', st['subtitle']))
 
     meta = [
         ['Atribut Dokumen', 'Detail Resmi'],
@@ -188,7 +188,7 @@ def build_test_plan_pdf():
         ['Peran Tim QA', 'Penanggung Jawab (Diisi Mahasiswa)', 'Tanggung Jawab Utama dalam Proyek UAS'],
         ['Test Lead', 'Fikri Adam / [Anggota 1]', 'Menyusun Test Plan ISO 29119-3, Risk Matrix, mengawal gerbang Exit Criteria, dan menyatukan Laporan Akhir.'],
         ['Test Engineer (Black-Box & UAT)', '[Diisi sesuai Lembar Kontribusi]', 'Merancang 50 test case EP/BVA/Decision Table/State Transition, RTM 15 kebutuhan, mengelola Defect Log BUG-01..12, serta memimpin sesi UAT & SUS nyata.'],
-        ['Automation & White-Box Engineer', '[Diisi sesuai Lembar Kontribusi]', 'Menggambar 4+ CFG & V(G), menulis 29 Vitest unit tests, membangun 4 folder Postman/Newman + CSV DDT, serta mengeksekusi pipeline CI Run 1 Failed -> Run 2 Passed dan Load Benchmark.'],
+        ['Automation & White-Box Engineer', '[Diisi sesuai Lembar Kontribusi]', 'Menggambar 5 CFG & V(G), menulis 29 Vitest unit tests, membangun 4 folder Postman/Newman + CSV DDT, serta mengeksekusi pipeline CI Run 1 Failed -> Run 2 Passed dan Load Benchmark.'],
     ]
     story.append(styled_table(role_tbl, [4.2*cm, 4.2*cm, 9.0*cm], st))
 
@@ -198,7 +198,7 @@ def build_test_plan_pdf():
         ['Tahap STLC', 'Aktivitas Utama', 'Deliverable Output', 'Target / Status'],
         ['Fase 1: Requirement & Risk Analysis', 'Audit codebase app.js, index.html, api/*; pemetaan 15 Requirements & 8 Risk Items.', 'Risk Matrix & RTM Draft', 'Selesai (Terverifikasi)'],
         ['Fase 2: Test Planning & Environment', 'Penyusunan Test Plan ISO 29119-3, inisialisasi staging server offline-safe & package QA.', '02_Test_Plan_dan_Risk_Analysis.pdf', 'Selesai'],
-        ['Fase 3: Test Case & White-Box Design', 'Desain 50 Black-Box cases, 4+ CFG V(G), 29 Vitest unit tests, Postman collection & CSV.', '03_Test_Case_RTM_Eksekusi.xlsx', 'Selesai'],
+        ['Fase 3: Test Case & White-Box Design', 'Desain 50 Black-Box cases, 5 CFG V(G), 29 Vitest unit tests, Postman collection & CSV.', '03_Test_Case_RTM_Eksekusi.xlsx', 'Selesai'],
         ['Fase 4: Baseline CI Run 1 (Defect Discovery)', 'Commit baseline pre-fix (1638ec1); eksekusi Vitest (5 Fail) & Newman (8 Assertion Fail).', 'Log Run 1 Failed & 12 Bug Reports', 'Selesai (Terbukti Fail)'],
         ['Fase 5: Bug Fixing & CI Run 2 (Verification)', 'Perbaikan menyeluruh BUG-01..BUG-12; Commit fa7e01c; retest 100% Pass & Load/Sec Bonus.', '05_HTML_Reports & 06_Defect_Tracker', 'Selesai (100% Pass)'],
         ['Fase 6: Field UAT, SUS Asli & Demo', 'Pengisian lapangan oleh 5 penguji UAT & 10 responden SUS nyata, tanda tangan & presentasi UAS.', '07_Data_UAT_SUS & 08_Slide_Demo', 'Siap Eksekusi Lapangan'],
@@ -355,9 +355,11 @@ a{{color:#38bdf8;font-weight:700}} .card{{background:#1e293b;border:1px solid #3
 <p>47 Assertions Modul 01-03 (0 Failed, avg 3ms) + 28 Assertions Data-Driven CSV 8 baris (0 Failed, avg 1ms)</p>
 <p><a href="api_run2_passed/newman-report.html">Buka Laporan Newman Modul 01-03 (Run 2 Passed) &rarr;</a><br>
 <a href="api_run2_passed/newman-datadriven-report.html">Buka Laporan Data-Driven CSV (Run 2 Passed) &rarr;</a></p></div>
-<div class="card"><h3>3. Newman Baseline Run 1 (FAILED — Bukti Temuan Bug Pre-Fix 1638ec1)</h3>
+<div class="card"><h3>3. Newman &amp; Vitest Baseline Run 1 (FAILED — Bukti Temuan Bug Pre-Fix 1638ec1)</h3>
 <p><a href="api_run1_failed/newman-report-run1-failed.html">Buka Laporan Newman Run 1 Failed (6 Bug API) &rarr;</a><br>
-<a href="api_run1_failed/newman-datadriven-run1-failed.html">Buka Laporan Data-Driven Run 1 Failed (2 Fail) &rarr;</a></p></div>
+<a href="api_run1_failed/newman-datadriven-run1-failed.html">Buka Laporan Data-Driven Run 1 Failed (2 Fail) &rarr;</a><br>
+<a href="api_run1_failed/vitest-run1-failed.log">Lihat Log Vitest Unit Test Run 1 Failed (5 Fail) &rarr;</a><br>
+<a href="blackbox-evidence.json">Lihat Bukti Otomatis Penentuan Status 50 Kasus Black-Box (JSON) &rarr;</a></p></div>
 <div class="card"><h3>4. Bonus Performance Benchmark & Security Baseline</h3>
 <p>1,500 requests ({perf_json['performance']['throughputRps']} req/s, 0% errors, p95 {perf_json['performance']['overall']['p95Ms']} ms) + {perf_json['securityBaseline']['passedChecks']}/{perf_json['securityBaseline']['totalChecks']} Security Checks</p>
 <a href="perf/perf-security.log">Lihat Log Performance & Security &rarr;</a></div>

@@ -1,0 +1,437 @@
+{
+  "cases": {
+    "BB-01": {
+      "tokens": [
+        "UT-AUTH-05",
+        "N:01.2"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-02": {
+      "tokens": [
+        "UT-AUTH-01",
+        "D:DDT-06:Register"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-03": {
+      "tokens": [
+        "UT-AUTH-03",
+        "D:DDT-01:Register"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-04": {
+      "tokens": [
+        "UT-AUTH-03",
+        "D:DDT-03:Register"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-05": {
+      "tokens": [
+        "UT-AUTH-03",
+        "D:DDT-02:Register"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-06": {
+      "tokens": [
+        "UT-AUTH-03",
+        "D:DDT-04:Register"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-07": {
+      "tokens": [
+        "UT-AUTH-02",
+        "UT-AUTH-04",
+        "D:DDT-05:Register",
+        "D:DDT-07:Register"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-08": {
+      "tokens": [
+        "UT-AUTH-05",
+        "N:01.3",
+        "D:DDT-08:Register"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-09": {
+      "tokens": [
+        "UT-AUTH-06",
+        "N:01.4"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-10": {
+      "tokens": [
+        "UT-AUTH-07",
+        "N:01.5"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-11": {
+      "tokens": [
+        "S:BUG06"
+      ],
+      "run1": "FAIL",
+      "run2": "PASS",
+      "basis": "Inspeksi statis otomatis"
+    },
+    "BB-12": {
+      "tokens": [
+        "N:01.6"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-13": {
+      "tokens": [
+        "UT-AUTH-08",
+        "N:01.7"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-14": {
+      "tokens": [
+        "N:01.8"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-15": {
+      "tokens": [
+        "N:01.1"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-16": {
+      "tokens": [
+        "S:BUG09"
+      ],
+      "run1": "FAIL",
+      "run2": "PASS",
+      "basis": "Inspeksi statis otomatis"
+    },
+    "BB-17": {
+      "tokens": [
+        "S:BUG03"
+      ],
+      "run1": "FAIL",
+      "run2": "PASS",
+      "basis": "Inspeksi statis otomatis"
+    },
+    "BB-18": {
+      "tokens": [
+        "UT-SMC-02",
+        "N:02.4"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-19": {
+      "tokens": [
+        "UT-SMC-03"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-20": {
+      "tokens": [
+        "UT-SMC-01"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-21": {
+      "tokens": [
+        "UT-SMC-04",
+        "N:02.3"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-22": {
+      "tokens": [
+        "UT-SMC-05"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-23": {
+      "tokens": [
+        "UT-SMC-06"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-24": {
+      "tokens": [
+        "UT-SMC-07"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-25": {
+      "tokens": [
+        "UT-SMC-08"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-26": {
+      "tokens": [
+        "UT-SMC-08"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-27": {
+      "tokens": [
+        "UT-SMC-08"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-28": {
+      "tokens": [
+        "S:STATE"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Inspeksi statis otomatis"
+    },
+    "BB-29": {
+      "tokens": [
+        "UT-SMC-11",
+        "S:BUG02a"
+      ],
+      "run1": "FAIL",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman) + Inspeksi statis otomatis"
+    },
+    "BB-30": {
+      "tokens": [
+        "S:BUG02b"
+      ],
+      "run1": "FAIL",
+      "run2": "PASS",
+      "basis": "Inspeksi statis otomatis"
+    },
+    "BB-31": {
+      "tokens": [
+        "UT-NEWS-05",
+        "N:02.1"
+      ],
+      "run1": "FAIL",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-32": {
+      "tokens": [
+        "X:BB32"
+      ],
+      "run1": "FAIL",
+      "run2": "PASS",
+      "basis": "Eksekusi langsung fungsi/handler"
+    },
+    "BB-33": {
+      "tokens": [
+        "N:02.2"
+      ],
+      "run1": "FAIL",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-34": {
+      "tokens": [
+        "N:03.3"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-35": {
+      "tokens": [
+        "N:03.4"
+      ],
+      "run1": "FAIL",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-36": {
+      "tokens": [
+        "S:BUG08"
+      ],
+      "run1": "FAIL",
+      "run2": "PASS",
+      "basis": "Inspeksi statis otomatis"
+    },
+    "BB-37": {
+      "tokens": [
+        "S:BUG07"
+      ],
+      "run1": "FAIL",
+      "run2": "PASS",
+      "basis": "Inspeksi statis otomatis"
+    },
+    "BB-38": {
+      "tokens": [
+        "UT-SMC-09",
+        "N:02.7"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-39": {
+      "tokens": [
+        "X:BB39"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Eksekusi langsung fungsi/handler"
+    },
+    "BB-40": {
+      "tokens": [
+        "UT-SMC-10",
+        "N:02.8"
+      ],
+      "run1": "FAIL",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-41": {
+      "tokens": [
+        "X:BB41"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Eksekusi langsung fungsi/handler"
+    },
+    "BB-42": {
+      "tokens": [
+        "UT-RISK-01",
+        "N:02.5"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-43": {
+      "tokens": [
+        "UT-RISK-05"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-44": {
+      "tokens": [
+        "UT-RISK-02",
+        "D:DDT-06:Risk",
+        "D:DDT-07:Risk",
+        "D:DDT-08:Risk"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-45": {
+      "tokens": [
+        "UT-RISK-03",
+        "N:02.6",
+        "D:DDT-05:Risk",
+        "S:BUG04ui"
+      ],
+      "run1": "FAIL",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman) + Inspeksi statis otomatis"
+    },
+    "BB-46": {
+      "tokens": [
+        "UT-RISK-04",
+        "D:DDT-04:Risk",
+        "S:BUG04ui"
+      ],
+      "run1": "FAIL",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman) + Inspeksi statis otomatis"
+    },
+    "BB-47": {
+      "tokens": [
+        "UT-NEWS-02",
+        "UT-NEWS-03",
+        "N:03.1"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-48": {
+      "tokens": [
+        "S:BUG12"
+      ],
+      "run1": "FAIL",
+      "run2": "PASS",
+      "basis": "Inspeksi statis otomatis"
+    },
+    "BB-49": {
+      "tokens": [
+        "N:03.2"
+      ],
+      "run1": "FAIL",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman)"
+    },
+    "BB-50": {
+      "tokens": [
+        "N:03.5",
+        "P:perf"
+      ],
+      "run1": "PASS",
+      "run2": "PASS",
+      "basis": "Otomatis (Vitest/Newman) + Load & security baseline"
+    }
+  },
+  "problems": []
+}

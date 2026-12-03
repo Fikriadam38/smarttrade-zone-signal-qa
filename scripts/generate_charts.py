@@ -350,6 +350,54 @@ def make_cfg_analyze_smc():
     plt.close(fig)
 
 
+def make_cfg_evaluate_news():
+    fig, ax = plt.subplots(figsize=(10.0, 8.8), dpi=220)
+    ax.set_xlim(0, 10)
+    ax.set_ylim(0, 10.5)
+    ax.axis('off')
+    ax.set_title(
+        'Control Flow Graph (CFG): evaluateNewsRelease() — src/core/news.js:62-94\n'
+        'Metric Verification: N = 9 Nodes, E = 11 Edges, P = 3 Predicates  |  V(G) = E - N + 2 = 4 = P + 1',
+        fontsize=10.5, fontweight='bold', color='#0F172A', pad=10
+    )
+
+    draw_node(ax, 3.0, 9.6, 3.4, 0.55, 'N1: Start / Parse actVal, fcVal (L62-64)', 'start')
+    draw_node(ax, 3.0, 8.2, 3.4, 0.68, 'N2 [P1]: isNaN(actVal) || isNaN(fcVal)\n(Line 66)', 'decision')
+    draw_node(ax, 7.6, 8.2, 3.0, 0.62, 'N3: Return valid=false (WAIT)\n(Line 67)', 'error')
+
+    draw_node(ax, 3.0, 6.6, 3.4, 0.68, 'N4 [P2]: actVal > fcVal\n(Line 70)', 'decision')
+    draw_node(ax, 7.6, 6.6, 3.0, 0.62, 'N5: Return SELL (baseSell=78)\n(Lines 71-76)', 'fix')
+
+    draw_node(ax, 3.0, 5.0, 3.4, 0.68, 'N6 [P3]: actVal < fcVal\n(Line 79)', 'decision')
+    draw_node(ax, 7.6, 5.0, 3.0, 0.62, 'N7: Return BUY (baseSell=22)\n(Lines 80-85)', 'fix')
+
+    draw_node(ax, 3.0, 3.3, 3.4, 0.62, 'N8: Return WAIT In-Line (baseSell=50)\n(Lines 88-93)', 'process')
+    draw_node(ax, 5.4, 1.5, 2.8, 0.55, 'N9: Exit Function', 'end')
+
+    draw_edge(ax, (3.0, 9.32), (3.0, 8.55))
+    draw_edge(ax, (4.71, 8.2), (6.09, 8.2), 'T', (5.4, 8.38), color='#DC2626')
+    draw_edge(ax, (3.0, 7.85), (3.0, 6.95), 'F', (2.78, 7.4), color='#16A34A')
+    draw_edge(ax, (4.71, 6.6), (6.09, 6.6), 'T', (5.4, 6.78), color='#2563EB')
+    draw_edge(ax, (3.0, 6.25), (3.0, 5.35), 'F', (2.78, 5.8))
+    draw_edge(ax, (4.71, 5.0), (6.09, 5.0), 'T', (5.4, 5.18), color='#16A34A')
+    draw_edge(ax, (3.0, 4.65), (3.0, 3.62), 'F', (2.78, 4.12))
+
+    draw_edge(ax, (3.0, 2.98), (4.5, 1.78))
+    for y_out in [8.2, 6.6, 5.0]:
+        ax.plot([9.11, 9.5], [y_out, y_out], color='#475569', lw=1.1)
+    ax.plot([9.5, 9.5], [8.2, 1.5], color='#475569', lw=1.1)
+    draw_edge(ax, (9.5, 1.5), (6.81, 1.5), color='#475569')
+
+    ax.text(
+        0.35, 0.45,
+        'Basis Paths (4): P1: N1-N2-N3-N9 (UT-NEWS-04) | P2: N1-N2-N4-N5-N9 (UT-NEWS-02 GDP 4.3%) | P3: ...-N6-N7-N9 (PPI 0.3%) | P4: ...-N8-N9 (PCE 0.3%)',
+        fontsize=7.6, color='#334155', bbox=dict(boxstyle='round,pad=0.3', facecolor='#F8FAFC', edgecolor='#CBD5E1')
+    )
+    plt.tight_layout()
+    fig.savefig(OUT / 'cfg_evaluate_news.png', bbox_inches='tight')
+    plt.close(fig)
+
+
 def make_ci_comparison_chart():
     fig, ax = plt.subplots(figsize=(9.5, 5.0), dpi=220)
     suites = [
@@ -504,6 +552,7 @@ if __name__ == '__main__':
     make_cfg_calculate_risk()
     make_cfg_calculate_pivot()
     make_cfg_analyze_smc()
+    make_cfg_evaluate_news()
     make_ci_comparison_chart()
     make_defect_chart()
     make_coverage_and_perf_chart()

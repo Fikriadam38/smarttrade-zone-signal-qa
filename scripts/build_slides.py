@@ -126,8 +126,8 @@ def build_slides():
     p0.font.bold = True
     p0.font.color.rgb = ACCENT_TEAL
     p1 = tf.add_paragraph()
-    p1.text = 'Quality Assurance & Test Automation:\nSmartTrade Zone Signal v2.1.0'
-    p1.font.size = Pt(36)
+    p1.text = 'PENGUJIAN DAN VALIDASI SISTEM PENDUKUNG KEPUTUSAN SINYAL TRADING REAL-TIME BERBASIS SMART MONEY CONCEPTS'
+    p1.font.size = Pt(26)
     p1.font.bold = True
     p1.font.color.rgb = TEXT_WHITE
     p1.space_before = Pt(12)
@@ -215,7 +215,7 @@ def build_slides():
     add_card(s5, 0.6, 4.2, 6.0, 2.5, 'State Transition Cooldown & RTM', [
         'WAITING -> ACTIVE -> COOLDOWN (10 ticks x 5s = 50s) -> WAITING',
         '15 Requirements (REQ-01..15) terpetakan 100% ke BB/UT/API/UAT',
-        'Run 1: 37/50 PASS (13 temuan) -> Run 2: 50/50 PASS (100%)'
+        'Run 1: 34/50 PASS (16 temuan) -> Run 2: 50/50 PASS (100%)'
     ], ACCENT_TEAL)
     add_card(s5, 6.9, 1.5, 5.8, 5.2, 'Decision Table Logika AI SMC (8 Aturan)', [
         'R1: HH & HL & price > lastSH -> BOS BULLISH BUY (90% + OB)',
@@ -329,8 +329,8 @@ def build_companion_slides_pdf(out_pdf):
     c = rl_canvas.Canvas(str(out_pdf), pagesize=pagesize)
 
     slides_content = [
-        ('1. Proyek Besar UAS PDV — SmartTrade Zone Signal v2.1.0',
-         'AI DSS Trading XAUUSD/BTCUSD PWA, 11 REST Endpoints Staging & MetaTrader 5 EA Bridge',
+        ('1. Pengujian & Validasi SPK Sinyal Trading Real-Time Berbasis SMC',
+         'SmartTrade Zone Signal v2.1.0 — AI DSS XAUUSD/BTCUSD PWA, 11 REST Endpoints & MT5 Bridge',
          ['Author / Owner: Fikri Adam (Kelompok [No Kelompok], Universitas Pancasila 2026)',
           'Cakupan: 3 Modul Utama | 50 Black-Box + 15 RTM | 5 Fungsi CFG | 29/29 Unit PASS (99.19% Stmts)',
           'API & CI: 75/75 Newman Assertions PASS | Run 1 Fail (1638ec1) -> Run 2 Pass (fa7e01c)',
@@ -351,7 +351,7 @@ def build_companion_slides_pdf(out_pdf):
          ['Manual Regression: 4.5 jam/siklus | Automated Setup: 16 jam + 0.25 jam/run -> Net hemat >35 jam / 12 rilis'],
          CHARTS / 'chart_roi_otomasi.png'),
         ('5. Pengujian Black-Box (50 Cases: EP, BVA, Decision Table & ST) + RTM',
-         'Pemetaan 100% dari REQ-01..REQ-15 ke 50 test case Black-Box (Run 1: 37/50 -> Run 2: 50/50 PASS)',
+         'Pemetaan 100% dari REQ-01..REQ-15 ke 50 test case Black-Box (Run 1: 34/50 -> Run 2: 50/50 PASS)',
          ['EP & BVA: Password 7/8/20/21, Risk 0/100/150%, Candle <5 vs >=5, Micro balance $10 -> 0.01 lot',
           'Decision Table 8 Rules: BOS Bullish/Bearish (+ OB loop), Waiting BOS, VOLATILE, SIDEWAYS, CHoCH Bear/Bull',
           'State Transition: WAITING -> ACTIVE -> COOLDOWN (10 ticks x 5s = 50s + saveState) -> WAITING'], None),
