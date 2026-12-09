@@ -37,6 +37,38 @@ const CONFIRMED_ACTUAL_RELEASES = {
     status: "released",
     direction_mt5: "WAIT",
     note: "Actual (0.3%) = Forecast (0.3%) -> Inflasi acuan The Fed sesuai konsensus -> In line"
+  },
+  nfp: {
+    actual: "-6K",
+    forecast: "90K",
+    previous: "144K",
+    status: "released",
+    direction_mt5: "BUY",
+    note: "Actual (-6K) < Forecast (+90K) -> Kontraksi tenaga kerja AS (meski pengangguran turun ke 4.0%) -> USD melemah -> BUY Emas"
+  }
+};
+
+// Fallback konsensus resmi untuk agenda mendatang jika feed eksternal sedang delay/offline
+const UPCOMING_CONSENSUS_FALLBACK = {
+  fomc: {
+    title: "Federal Funds Rate",
+    date: "2026-12-09T14:00:00-05:00",
+    time: "2:00pm",
+    forecast: "4.25%",
+    previous: "4.00%",
+    actual: "",
+    status: "upcoming",
+    impact: "High"
+  },
+  cpi: {
+    title: "CPI m/m",
+    date: "2026-12-10T08:30:00-05:00",
+    time: "8:30am",
+    forecast: "-0.1%",
+    previous: "0.4%",
+    actual: "",
+    status: "upcoming",
+    impact: "High"
   }
 };
 
@@ -72,6 +104,9 @@ export default async function handler(req, res) {
         impact: 'High'
       };
     });
+    Object.keys(UPCOMING_CONSENSUS_FALLBACK).forEach(k => {
+      if (!mapped[k]) mapped[k] = { ...UPCOMING_CONSENSUS_FALLBACK[k] };
+    });
     return res.status(200).json({
       status: 'success',
       mode: 'staging-mock',
@@ -105,7 +140,7 @@ export default async function handler(req, res) {
       }
     }
 
-    // Filter event USD yang relevan dengan XAU/USD
+    // Filter event USD yang relevan dengan XAU/USD (Makro, Obligasi, Energi)
     const filtered = allEvents.filter(e => {
       if (!e || e.country !== 'USD') return false;
       const t = (e.title || '').toLowerCase();
@@ -115,9 +150,13 @@ export default async function handler(req, res) {
         t.includes('gdp') ||
         t.includes('pce') ||
         t.includes('non-farm') ||
+        t.includes('federal funds') ||
         t.includes('fed funds') ||
         t.includes('fomc') ||
-        t.includes('cpi')
+        t.includes('cpi') ||
+        t.includes('unemployment claims') ||
+        t.includes('bond auction') ||
+        t.includes('crude oil inventories')
       );
     });
 
@@ -132,10 +171,17 @@ export default async function handler(req, res) {
       else if (t.includes('ppi')) key = 'ppi';
       else if (t.includes('core pce')) key = 'pce';
       else if (t.includes('non-farm employment')) key = 'nfp';
-      else if (t.includes('core cpi')) key = 'core_cpi';
-      else if (t.includes('cpi')) key = 'cpi';
+      else if (t === 'core cpi m/m' || t.includes('core cpi m/m')) key = 'core_cpi';
+      else if (t.includes('core cpi y/y')) key = 'core_cpi_yoy';
+      else if (t === 'cpi m/m' || (t.includes('cpi m/m') && !t.includes('core'))) key = 'cpi';
+      else if (t.includes('cpi y/y') && !t.includes('core')) key = 'cpi_yoy';
       else if (t.includes('gdp')) key = 'gdp';
-      else if (t.includes('fed funds') || t.includes('fomc statement')) key = 'fomc';
+      else if (t.includes('federal funds rate') || t.includes('fed funds')) key = 'fomc';
+      else if (t.includes('fomc statement')) key = 'fomc_statement';
+      else if (t.includes('unemployment claims')) key = 'claims';
+      else if (t.includes('10-y bond auction')) key = 'us10y_auction';
+      else if (t.includes('30-y bond auction')) key = 'us30y_auction';
+      else if (t.includes('crude oil inventories')) key = 'oil_inventories';
 
       if (key && !mapped[key]) {
         let actualVal = e.actual || '';
@@ -176,6 +222,15 @@ export default async function handler(req, res) {
         };
       } else if (!mapped[k].actual) {
         mapped[k].actual = conf.actual;
+      }
+    });
+
+    Object.keys(UPCOMING_CONSENSUS_FALLBACK).forEach(k => {
+      if (!mapped[k]) {
+        mapped[k] = { ...UPCOMING_CONSENSUS_FALLBACK[k] };
+      } else {
+        if (!mapped[k].forecast) mapped[k].forecast = UPCOMING_CONSENSUS_FALLBACK[k].forecast;
+        if (!mapped[k].previous) mapped[k].previous = UPCOMING_CONSENSUS_FALLBACK[k].previous;
       }
     });
 

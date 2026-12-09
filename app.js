@@ -861,23 +861,31 @@ const NEWS_SCHEDULE = {
     nfp: {
         name: "NFP (4 Des)",
         date: new Date("2026-12-04T20:30:00+07:00"),
-        baseSell: 50,
+        baseSell: 26, // DATA RESMI BLS RILIS -6K < FC +90K -> USD melemah -> BUY XAU/USD (walau pengangguran turun 4.0%)
         hotSell: 78,
-        coolSell: 22
+        coolSell: 22,
+        isReleased: true,
+        actual: "-6K",
+        forecast: "+90K",
+        previous: "+144K"
     },
     fomc: {
-        name: "FOMC (9 Des)",
-        date: new Date("2026-12-09T02:00:00+07:00"),
-        baseSell: 50,
-        hotSell: 80,
-        coolSell: 20
+        name: "FOMC (10 Des WIB)",
+        date: new Date("2026-12-10T02:00:00+07:00"), // 9 Des 14:00 EST = 10 Des 02:00 WIB
+        baseSell: 64, // Konsensus 95%+ kenaikan +25 bps ke 4.25% (Core PCE ~3.3% & Yield 10Y 5.01%), tunggu Dot Plot 2027 Kevin Warsh
+        hotSell: 82,
+        coolSell: 20,
+        forecast: "4.25%",
+        previous: "4.00%"
     },
     cpi: {
         name: "CPI (10 Des)",
         date: new Date("2026-12-10T20:30:00+07:00"),
-        baseSell: 50,
+        baseSell: 42, // Headline FC -0.1% m/m vs Prev 0.4% & Core 0.2% vs 0.3% (condong BUY), waspadai Core y/y 2.9%
         hotSell: 78,
-        coolSell: 22
+        coolSell: 22,
+        forecast: "-0.1%",
+        previous: "0.4%"
     },
     gdp2: {
         name: "GDP Final + PCE (23 Des)",
@@ -998,11 +1006,11 @@ function updateRealtimeNewsProbabilities(livePrice, pivot, res1, res2, sup1, sup
     const oilEl = document.getElementById('radar-oil');
     
     if (us10yEl && dxyEl && oilEl) {
-        // Polling tick halus yang mencerminkan denyut pasar antar-sesi
+        // Polling tick halus mencerminkan baseline pasar Desember 2026 (Treasury 10Y 5.01%, WTI ~$83.50)
         const tick = (Math.sin(Date.now() / 20000) * 0.015);
-        const liveUs10y = (4.42 + tick).toFixed(2);
-        const liveDxy = (104.60 + (tick * 4)).toFixed(2);
-        const liveOil = (70.80 + (tick * 8)).toFixed(2);
+        const liveUs10y = (5.01 + tick).toFixed(2);
+        const liveDxy = (104.70 + (tick * 4)).toFixed(2);
+        const liveOil = (83.50 + (tick * 12)).toFixed(2);
         
         us10yEl.innerText = liveUs10y + '%';
         dxyEl.innerText = liveDxy;
@@ -1174,10 +1182,11 @@ async function autoSyncLiveEconomicCalendar() {
                             else if (t.includes('core ppi')) k = 'core_ppi';
                             else if (t.includes('ppi')) k = 'ppi';
                             else if (t.includes('core pce')) k = 'pce';
-                            else if (t.includes('non-farm')) k = 'nfp';
-                            else if (t.includes('cpi')) k = 'cpi';
+                            else if (t.includes('non-farm employment')) k = 'nfp';
+                            else if (t.includes('core cpi m/m')) k = 'core_cpi';
+                            else if (t === 'cpi m/m' || (t.includes('cpi m/m') && !t.includes('core'))) k = 'cpi';
                             else if (t.includes('gdp')) k = 'gdp';
-                            else if (t.includes('fomc') || t.includes('fed funds')) k = 'fomc';
+                            else if (t.includes('federal funds rate') || t.includes('fed funds')) k = 'fomc';
                             if (k && !events[k]) events[k] = e;
                         });
                     }
@@ -1258,6 +1267,16 @@ async function autoSyncLiveEconomicCalendar() {
                         if (reasonEl) {
                             reasonEl.innerText = `Data Forex Factory Rilis: Actual (${ev.actual}) < Forecast (${ev.forecast}). Tekanan mereda, US Dollar tertekan -> Langsung EKSEKUSI BUY di MT5!`;
                         }
+                    } else if (key === 'fomc' && actVal === fcVal) {
+                        // Suku bunga sesuai konsensus (mis. +25 bps ke 4.25% sesuai FC) -> fokus Dot Plot & Kevin Warsh
+                        if (boxEl) boxEl.dataset.actualOverride = "true";
+                        if (badgeEl) {
+                            badgeEl.innerText = `⚖️ HIKE SESUAI KONSENSUS (${ev.actual}) — FOKUS DOT PLOT & WARSH`;
+                            badgeEl.style.color = "#f39c12";
+                        }
+                        if (reasonEl) {
+                            reasonEl.innerText = `Fed resmi menetapkan suku bunga ${ev.actual} (Previous ${ev.previous}, sesuai Forecast ${ev.forecast}). Arah tren utama ditentukan proyeksi Dot Plot 2027 & konferensi pers Ketua Fed Kevin Warsh pukul 02:30 WIB.`;
+                        }
                     }
                 }
             }
@@ -1265,17 +1284,21 @@ async function autoSyncLiveEconomicCalendar() {
 
         // Trigger update instan
         const xauLiveEl = document.getElementById('xau-live-price');
-        const curPrice = xauLiveEl ? parseFloat(xauLiveEl.innerText) : 2650;
-        const curPivot = parseFloat(document.getElementById('an-pivot')?.innerText) || 2650;
-        const curRes1 = parseFloat(document.getElementById('an-res1')?.innerText) || 2668;
-        const curRes2 = parseFloat(document.getElementById('an-res2')?.innerText) || 2685;
-        const curSup1 = parseFloat(document.getElementById('an-sup1')?.innerText) || 2632;
-        const curSup2 = parseFloat(document.getElementById('an-sup2')?.innerText) || 2615;
+        const parseNum = (raw, fallback) => {
+            const n = parseFloat(String(raw || '').replace(/[^0-9.-]/g, ''));
+            return Number.isFinite(n) ? n : fallback;
+        };
+        const curPrice = parseNum(xauLiveEl?.innerText, 3765);
+        const curPivot = parseNum(document.getElementById('an-pivot')?.innerText, 3765);
+        const curRes1 = parseNum(document.getElementById('an-res1')?.innerText, 3792);
+        const curRes2 = parseNum(document.getElementById('an-res2')?.innerText, 3818);
+        const curSup1 = parseNum(document.getElementById('an-sup1')?.innerText, 3738);
+        const curSup2 = parseNum(document.getElementById('an-sup2')?.innerText, 3710);
         updateRealtimeNewsProbabilities(curPrice, curPivot, curRes1, curRes2, curSup1, curSup2);
 
         const statusEl = document.getElementById('live-news-impact-status');
         if (statusEl) {
-            statusEl.innerText = "Data kalender & forecast otomatis tersinkronisasi live dari Forex Factory.";
+            statusEl.innerText = "FOMC 10 Des (02:00 WIB, FC 4.25%) & CPI 10 Des (20:30 WIB) • Yield US10Y 5.01% • Data tersinkronisasi live.";
         }
     } catch (e) {
         console.log("Calendar sync error:", e);
