@@ -299,12 +299,53 @@ header {
     border-left: 3px solid var(--buy-color);
 }
 .history-item.sell-hist { border-left-color: var(--sell-color); }
-.history-item .hist-left { display: flex; flex-direction: column; }
-.history-item .hist-asset { font-weight: bold; color: white; font-size: 0.9rem; }
-.history-item .hist-time { font-size: 0.7rem; color: var(--text-muted); }
+.history-item .hist-left { display: flex; flex-direction: column; gap: 2px; }
+.history-item .hist-asset { font-weight: bold; color: white; font-size: 0.9rem; display: flex; align-items: center; gap: 6px; }
+.history-item .hist-time { font-size: 0.72rem; color: var(--text-muted); }
+.history-item .hist-levels { font-size: 0.72rem; color: #94a3b8; margin-top: 2px; }
+.history-item .hist-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right; }
 .history-item .hist-signal { font-weight: bold; font-size: 0.85rem; }
 .history-item .hist-buy { color: var(--buy-color); }
 .history-item .hist-sell { color: var(--sell-color); }
+.hist-outcome {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.2px;
+}
+.hist-outcome.tp {
+    background: rgba(0, 230, 118, 0.14);
+    color: #00E676;
+    border: 1px solid rgba(0, 230, 118, 0.35);
+}
+.hist-outcome.sl {
+    background: rgba(231, 76, 60, 0.16);
+    color: #ff6b6b;
+    border: 1px solid rgba(231, 76, 60, 0.35);
+}
+.hist-live-tag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(56, 189, 248, 0.18);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+}
+.history-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.78rem;
+    color: #cbd5e1;
+}
 
 /* Calculator Form */
 .calc-form label {
