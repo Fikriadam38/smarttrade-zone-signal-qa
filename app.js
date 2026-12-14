@@ -892,9 +892,12 @@ const NEWS_SCHEDULE = {
     gdp2: {
         name: "GDP Final + PCE (23 Des)",
         date: new Date("2026-12-23T20:30:00+07:00"),
-        baseSell: 50,
+        baseSell: 48, // Bias netral condong tipis BUY musiman akhir tahun (52% BUY / 48% SELL)
         hotSell: 72,
-        coolSell: 28
+        coolSell: 28,
+        isReleased: false,
+        forecast: "3.3%",
+        previous: "4.3%"
     }
 };
 
@@ -922,42 +925,56 @@ function updateMT5ExecutionBoxes(livePrice, pivot, res1, res2, sup1, sup2) {
         const tp1El = document.getElementById(`mt5-tp1-${key}`);
         const tp2El = document.getElementById(`mt5-tp2-${key}`);
         const techDescEl = document.getElementById(`tech-desc-${key}`);
+        const ev = NEWS_SCHEDULE[key];
 
-        // Jika data actual sudah keluar dari Forex Factory dan berbeda dari forecast, biarkan sinyal override
-        if (boxEl && boxEl.dataset.actualOverride === "true") return;
+        // Pertahankan keputusan final untuk berita yang SUDAH RILIS atau sudah di-override actual Forex Factory
+        const isLockedFinal = (ev && ev.isReleased) || (boxEl && boxEl.dataset.actualOverride === "true");
 
-        if (isBullish) {
-            if (badgeEl) {
-                badgeEl.innerText = "🟢 KEPUTUSAN MT5: BUY XAU/USD";
-                badgeEl.style.color = "#00E676";
+        if (!isLockedFinal) {
+            const fundBias = ev ? getNewsVerdict(ev.baseSell) : { text: "NETRAL / WAIT", color: "#f39c12" };
+            const fundSummary = ev && ev.forecast
+                ? `Fundamental Pra-Rilis: <b>${fundBias.text}</b> (FC ${ev.forecast} vs Prev ${ev.previous}).`
+                : `Fundamental Pra-Rilis: <b>${fundBias.text}</b>.`;
+
+            if (isBullish) {
+                if (badgeEl) {
+                    badgeEl.innerText = ev && ev.baseSell <= 44
+                        ? "🟢 PRA-RILIS: CONDONG BUY (Fundamental BUY Bias + Harga > Pivot)"
+                        : "🟡 PRA-RILIS: TUNGGU KONFIRMASI (Fundamental Netral, Harga > Pivot)";
+                    badgeEl.style.color = ev && ev.baseSell <= 44 ? "#00E676" : "#f39c12";
+                }
+                if (reasonEl) {
+                    reasonEl.innerHTML = `${fundSummary} <span style="color:#00E676;">Teknikal Live:</span> Harga Emas ($${livePrice.toFixed(2)}) bertahan di atas Pivot ($${pivot.toFixed(2)}) dengan bias Bullish intraday.`;
+                }
+                if (boxEl) {
+                    boxEl.style.borderColor = "#00E676";
+                    boxEl.style.background = "linear-gradient(135deg, rgba(0,230,118,0.12), rgba(13,17,23,0.95))";
+                }
+                if (entryEl) entryEl.innerText = `$${(livePrice - 1.5).toFixed(2)} - $${(livePrice + 1.0).toFixed(2)}`;
+                if (slEl) slEl.innerText = `$${sup1.toFixed(2)}`;
+                if (tp1El) tp1El.innerText = `$${res1.toFixed(2)}`;
+                if (tp2El) tp2El.innerText = `$${res2.toFixed(2)}`;
+            } else {
+                if (badgeEl) {
+                    badgeEl.innerText = ev && ev.baseSell <= 44
+                        ? "🟡 PRA-RILIS: WASPADA KONTRA (Fundamental BUY Bias vs Teknikal < Pivot)"
+                        : "🔴 PRA-RILIS: CONDONG SELL (Harga < Pivot)";
+                    badgeEl.style.color = ev && ev.baseSell <= 44 ? "#f39c12" : "#e74c3c";
+                }
+                if (reasonEl) {
+                    reasonEl.innerHTML = `${fundSummary} <span style="color:#e74c3c;">Teknikal Live:</span> Harga Emas ($${livePrice.toFixed(2)}) berada di bawah Pivot ($${pivot.toFixed(2)}), tunggu konfirmasi rilis data agar tidak melawan arah fundamental.`;
+                }
+                if (boxEl) {
+                    boxEl.style.borderColor = ev && ev.baseSell <= 44 ? "#f39c12" : "#e74c3c";
+                    boxEl.style.background = ev && ev.baseSell <= 44
+                        ? "linear-gradient(135deg, rgba(243,156,18,0.12), rgba(13,17,23,0.95))"
+                        : "linear-gradient(135deg, rgba(231,76,60,0.12), rgba(13,17,23,0.95))";
+                }
+                if (entryEl) entryEl.innerText = `$${(livePrice - 1.0).toFixed(2)} - $${(livePrice + 1.5).toFixed(2)}`;
+                if (slEl) slEl.innerText = `$${res1.toFixed(2)}`;
+                if (tp1El) tp1El.innerText = `$${sup1.toFixed(2)}`;
+                if (tp2El) tp2El.innerText = `$${sup2.toFixed(2)}`;
             }
-            if (reasonEl) {
-                reasonEl.innerText = `Analisis Live: Harga Emas ($${livePrice.toFixed(2)}) bertahan di atas Pivot ($${pivot.toFixed(2)}) dengan bias Bullish intraday.`;
-            }
-            if (boxEl) {
-                boxEl.style.borderColor = "#00E676";
-                boxEl.style.background = "linear-gradient(135deg, rgba(0,230,118,0.12), rgba(13,17,23,0.95))";
-            }
-            if (entryEl) entryEl.innerText = `$${(livePrice - 1.5).toFixed(2)} - $${(livePrice + 1.0).toFixed(2)}`;
-            if (slEl) slEl.innerText = `$${sup1.toFixed(2)}`;
-            if (tp1El) tp1El.innerText = `$${res1.toFixed(2)}`;
-            if (tp2El) tp2El.innerText = `$${res2.toFixed(2)}`;
-        } else {
-            if (badgeEl) {
-                badgeEl.innerText = "🔴 KEPUTUSAN MT5: SELL XAU/USD";
-                badgeEl.style.color = "#e74c3c";
-            }
-            if (reasonEl) {
-                reasonEl.innerText = `Analisis Live: Harga Emas ($${livePrice.toFixed(2)}) berada di bawah Pivot ($${pivot.toFixed(2)}) dengan bias Bearish intraday.`;
-            }
-            if (boxEl) {
-                boxEl.style.borderColor = "#e74c3c";
-                boxEl.style.background = "linear-gradient(135deg, rgba(231,76,60,0.12), rgba(13,17,23,0.95))";
-            }
-            if (entryEl) entryEl.innerText = `$${(livePrice - 1.0).toFixed(2)} - $${(livePrice + 1.5).toFixed(2)}`;
-            if (slEl) slEl.innerText = `$${res1.toFixed(2)}`;
-            if (tp1El) tp1El.innerText = `$${sup1.toFixed(2)}`;
-            if (tp2El) tp2El.innerText = `$${sup2.toFixed(2)}`;
         }
 
         if (techDescEl) {
@@ -1103,8 +1120,11 @@ function runNewsCountdownClock() {
                         } else if (actVal < fcVal) {
                             actEl.style.color = '#00E676';
                             actEl.innerText = `${ev.actual} (Actual < FC)`;
+                        } else if (key === 'fomc') {
+                            actEl.style.color = '#e74c3c';
+                            actEl.innerText = `${ev.actual} (Hawkish | Dot 4.6%)`;
                         } else {
-                            actEl.style.color = 'white';
+                            actEl.style.color = '#f39c12';
                             actEl.innerText = `${ev.actual} (In Line)`;
                         }
                     }
@@ -1282,6 +1302,21 @@ async function autoSyncLiveEconomicCalendar() {
                         }
                         if (reasonEl) {
                             reasonEl.innerText = `Fed resmi menaikkan suku bunga 12-0 ke ${ev.actual} (Previous ${ev.previous}) dan menaikkan proyeksi Dot Plot 2027 ke 4.6% (sinyal 2-3x kenaikan lanjutan). DXY menguat ke ~105.5 & menekan XAU/USD.`;
+                        }
+                    } else {
+                        // Actual == Forecast untuk CPI / PCE -> NETRAL / WAIT BREAKOUT
+                        if (NEWS_SCHEDULE[key]) NEWS_SCHEDULE[key].baseSell = 51;
+                        if (boxEl) {
+                            boxEl.dataset.actualOverride = "true";
+                            boxEl.style.borderColor = "#f39c12";
+                            boxEl.style.background = "linear-gradient(135deg, rgba(243,156,18,0.16), rgba(13,17,23,0.95))";
+                        }
+                        if (badgeEl) {
+                            badgeEl.innerText = `🟡 NETRAL / WAIT BREAKOUT (${ev.actual} = FC ${ev.forecast})`;
+                            badgeEl.style.color = "#f39c12";
+                        }
+                        if (reasonEl) {
+                            reasonEl.innerText = `Data Forex Factory Rilis: Actual (${ev.actual}) sesuai Forecast (${ev.forecast}) / In Line. Tidak ada kejutan arah sepihak — tunggu konfirmasi breakout H1/M15 sebelum eksekusi di MT5.`;
                         }
                     }
                 }
