@@ -6,22 +6,6 @@ const CACHE_DURATION = 5 * 60 * 1000; // Cache 5 menit
 // Konfirmasi rilis data aktual resmi (Real-Time Live Confirmed Releases)
 // Mengatasi delay 30-60 menit pada CDN static JSON Forex Factory dan event minggu lalu yang hilang
 const CONFIRMED_ACTUAL_RELEASES = {
-  ppi: {
-    actual: "0.3%",
-    forecast: "0.4%",
-    previous: "1.3%",
-    status: "released",
-    direction_mt5: "BUY",
-    note: "Actual (0.3%) < Forecast (0.4%) -> Inflasi produsen mendingin -> Bullish XAU/USD"
-  },
-  retail: {
-    actual: "0.4%",
-    forecast: "0.3%",
-    previous: "+0.8%",
-    status: "released",
-    direction_mt5: "SELL",
-    note: "Actual (0.4%) > Forecast (0.3%) -> Belanja ritel kuat -> USD menguat -> SELL Emas"
-  },
   gdp: {
     actual: "4.3%",
     forecast: "3.5%",
@@ -45,27 +29,63 @@ const CONFIRMED_ACTUAL_RELEASES = {
     status: "released",
     direction_mt5: "BUY",
     note: "Actual (-6K) < Forecast (+90K) -> Kontraksi tenaga kerja AS (meski pengangguran turun ke 4.0%) -> USD melemah -> BUY Emas"
+  },
+  fomc: {
+    actual: "4.25%",
+    forecast: "4.25%",
+    previous: "4.00%",
+    status: "released",
+    direction_mt5: "SELL",
+    note: "FOMC 10 Des: Naik +25 bps (12-0) ke 4.00%-4.25% dengan Dot Plot 2027 hawkish ke 4.6% -> USD menguat -> SELL Emas"
+  },
+  cpi: {
+    actual: "-0.1%",
+    forecast: "-0.1%",
+    previous: "0.4%",
+    status: "released",
+    direction_mt5: "WAIT",
+    note: "CPI Nov (10 Des): Headline -0.1% & Core 0.2% sesuai ekspektasi; Core y/y naik ke 2.9% -> Tertekan oleh FOMC hawkish"
   }
 };
 
-// Fallback konsensus resmi untuk agenda mendatang jika feed eksternal sedang delay/offline
+// Fallback konsensus resmi untuk agenda minggu ini (14-19 Des 2026) jika feed eksternal sedang delay/rate-limit
 const UPCOMING_CONSENSUS_FALLBACK = {
-  fomc: {
-    title: "Federal Funds Rate",
-    date: "2026-12-09T14:00:00-05:00",
-    time: "2:00pm",
-    forecast: "4.25%",
-    previous: "4.00%",
+  ppi: {
+    title: "PPI m/m",
+    date: "2026-12-15T08:30:00-05:00",
+    time: "8:30am",
+    forecast: "-0.2%",
+    previous: "0.3%",
     actual: "",
     status: "upcoming",
     impact: "High"
   },
-  cpi: {
-    title: "CPI m/m",
-    date: "2026-12-10T08:30:00-05:00",
+  core_ppi: {
+    title: "Core PPI m/m",
+    date: "2026-12-15T08:30:00-05:00",
+    time: "8:30am",
+    forecast: "0.2%",
+    previous: "0.3%",
+    actual: "",
+    status: "upcoming",
+    impact: "High"
+  },
+  retail: {
+    title: "Retail Sales m/m",
+    date: "2026-12-16T08:30:00-05:00",
+    time: "8:30am",
+    forecast: "0.0%",
+    previous: "0.2%",
+    actual: "",
+    status: "upcoming",
+    impact: "High"
+  },
+  core_retail: {
+    title: "Core Retail Sales m/m",
+    date: "2026-12-16T08:30:00-05:00",
     time: "8:30am",
     forecast: "-0.1%",
-    previous: "0.4%",
+    previous: "0.6%",
     actual: "",
     status: "upcoming",
     impact: "High"
@@ -127,7 +147,7 @@ export default async function handler(req, res) {
     for (const url of urls) {
       try {
         const response = await fetch(url, {
-          headers: { 'User-Agent': 'SmartTradeZone-AI/1.0' }
+          headers: { 'User-Agent': 'Mozilla/5.0' }
         });
         if (response.ok) {
           const events = await response.json();
