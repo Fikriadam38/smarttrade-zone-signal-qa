@@ -45,6 +45,38 @@ const CONFIRMED_ACTUAL_RELEASES = {
     status: "released",
     direction_mt5: "WAIT",
     note: "CPI Nov (10 Des): Headline -0.1% & Core 0.2% sesuai ekspektasi; Core y/y naik ke 2.9% -> Tertekan oleh FOMC hawkish"
+  },
+  ppi: {
+    actual: "-0.1%",
+    forecast: "-0.1%",
+    previous: "0.3%",
+    status: "released",
+    direction_mt5: "SELL",
+    note: "PPI Nov (15 Des): Headline m/m -0.1% (y/y 5.7%), NAMUN Core PPI melonjak +0.4% (vs FC 0.2%, y/y 4.9%) -> Inflasi produsen inti memanas -> SELL Emas"
+  },
+  core_ppi: {
+    actual: "0.4%",
+    forecast: "0.2%",
+    previous: "0.3%",
+    status: "released",
+    direction_mt5: "SELL",
+    note: "Core PPI m/m (15 Des): Actual +0.4% > Forecast 0.2% (y/y 4.9%) -> DXY menguat -> SELL Emas"
+  },
+  retail: {
+    actual: "0.0%",
+    forecast: "0.0%",
+    previous: "0.2%",
+    status: "released",
+    direction_mt5: "SELL",
+    note: "Retail Sales Nov (16 Des): Headline 0.0% (y/y 6.2%), NAMUN Core Retail 0.0% (> FC -0.1%) & Control Group +0.7% + komentar hawkish Williams -> Peluang hike Jan 2027 >80% -> STRONG SELL Emas"
+  },
+  core_retail: {
+    actual: "0.0%",
+    forecast: "-0.1%",
+    previous: "0.6%",
+    status: "released",
+    direction_mt5: "SELL",
+    note: "Core Retail Sales (16 Des): Actual 0.0% > Forecast -0.1% (Control Group +0.7%) -> Konsumsi inti tangguh -> DXY 106.5+ -> STRONG SELL Emas"
   }
 };
 
@@ -54,10 +86,10 @@ const UPCOMING_CONSENSUS_FALLBACK = {
     title: "PPI m/m",
     date: "2026-12-15T08:30:00-05:00",
     time: "8:30am",
-    forecast: "-0.2%",
+    forecast: "-0.1%",
     previous: "0.3%",
-    actual: "",
-    status: "upcoming",
+    actual: "-0.1%",
+    status: "released",
     impact: "High"
   },
   core_ppi: {
@@ -66,8 +98,8 @@ const UPCOMING_CONSENSUS_FALLBACK = {
     time: "8:30am",
     forecast: "0.2%",
     previous: "0.3%",
-    actual: "",
-    status: "upcoming",
+    actual: "0.4%",
+    status: "released",
     impact: "High"
   },
   retail: {
@@ -76,8 +108,8 @@ const UPCOMING_CONSENSUS_FALLBACK = {
     time: "8:30am",
     forecast: "0.0%",
     previous: "0.2%",
-    actual: "",
-    status: "upcoming",
+    actual: "0.0%",
+    status: "released",
     impact: "High"
   },
   core_retail: {
@@ -86,8 +118,8 @@ const UPCOMING_CONSENSUS_FALLBACK = {
     time: "8:30am",
     forecast: "-0.1%",
     previous: "0.6%",
-    actual: "",
-    status: "upcoming",
+    actual: "0.0%",
+    status: "released",
     impact: "High"
   }
 };

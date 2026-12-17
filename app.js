@@ -816,21 +816,23 @@ function calculateRisk() {
 const NEWS_SCHEDULE = {
     ppi: {
         name: "PPI (15 Des)",
-        date: new Date("2026-12-15T20:30:00+07:00"), // Selasa 15 Des 2026 08:30 EST = 20:30 WIB
-        baseSell: 38, // Konsensus PPI m/m -0.2% vs Prev 0.3% & Core 0.2% vs 0.3% -> Peluang BUY bias (62% BUY)
+        date: new Date("2026-12-15T20:30:00+07:00"), // Rilis resmi 15 Des 20:30 WIB: PPI m/m -0.1% (y/y 5.7%), Core PPI m/m +0.4% (> FC 0.2%, y/y 4.9%)
+        baseSell: 68, // Core PPI 0.4% lebih panas dari FC 0.2% -> USD menguat -> SELL (bias) XAU/USD
         hotSell: 78,
         coolSell: 22,
-        isReleased: false,
-        forecast: "-0.2%",
+        isReleased: true,
+        actual: "-0.1%",
+        forecast: "-0.1%",
         previous: "0.3%"
     },
     retail: {
         name: "Retail Sales (16 Des)",
-        date: new Date("2026-12-16T20:30:00+07:00"), // Rabu 16 Des 2026 08:30 EST = 20:30 WIB
-        baseSell: 40, // Konsensus Retail Sales 0.0% vs Prev 0.2% & Core -0.1% vs 0.6% -> Peluang BUY bias (60% BUY)
-        hotSell: 76,
+        date: new Date("2026-12-16T20:30:00+07:00"), // Rilis resmi 16 Des 20:30 WIB: Headline 0.0% (FC 0.0%), Core 0.0% (> FC -0.1%), Control Group +0.7%
+        baseSell: 74, // Core & Control Group tangguh + komentar Williams -> peluang hike Jan 2027 >80% -> STRONG SELL
+        hotSell: 78,
         coolSell: 24,
-        isReleased: false,
+        isReleased: true,
+        actual: "0.0%",
         forecast: "0.0%",
         previous: "0.2%"
     },
@@ -1025,11 +1027,11 @@ function updateRealtimeNewsProbabilities(livePrice, pivot, res1, res2, sup1, sup
     const oilEl = document.getElementById('radar-oil');
     
     if (us10yEl && dxyEl && oilEl) {
-        // Polling tick halus mencerminkan baseline pasar 14 Des 2026 (Treasury 10Y 4.89%, DXY 105.52, WTI ~$77.40)
+        // Polling tick halus mencerminkan baseline pasar 17 Des 2026 (Treasury 10Y 4.92%, DXY 106.50, WTI ~$78.50)
         const tick = (Math.sin(Date.now() / 20000) * 0.015);
-        const liveUs10y = (4.89 + tick).toFixed(2);
-        const liveDxy = (105.52 + (tick * 4)).toFixed(2);
-        const liveOil = (77.40 + (tick * 10)).toFixed(2);
+        const liveUs10y = (4.92 + tick).toFixed(2);
+        const liveDxy = (106.50 + (tick * 4)).toFixed(2);
+        const liveOil = (78.50 + (tick * 10)).toFixed(2);
         
         us10yEl.innerText = liveUs10y + '%';
         dxyEl.innerText = liveDxy;
@@ -1123,6 +1125,12 @@ function runNewsCountdownClock() {
                         } else if (key === 'fomc') {
                             actEl.style.color = '#e74c3c';
                             actEl.innerText = `${ev.actual} (Hawkish | Dot 4.6%)`;
+                        } else if (key === 'ppi') {
+                            actEl.style.color = '#e74c3c';
+                            actEl.innerText = `${ev.actual} (Core 0.4% > 0.2%)`;
+                        } else if (key === 'retail') {
+                            actEl.style.color = '#e74c3c';
+                            actEl.innerText = `${ev.actual} (Core 0.0% > -0.1%)`;
                         } else {
                             actEl.style.color = '#f39c12';
                             actEl.innerText = `${ev.actual} (In Line)`;
@@ -1301,7 +1309,37 @@ async function autoSyncLiveEconomicCalendar() {
                             badgeEl.style.color = "#e74c3c";
                         }
                         if (reasonEl) {
-                            reasonEl.innerText = `Fed resmi menaikkan suku bunga 12-0 ke ${ev.actual} (Previous ${ev.previous}) dan menaikkan proyeksi Dot Plot 2027 ke 4.6% (sinyal 2-3x kenaikan lanjutan). DXY menguat ke ~105.5 & menekan XAU/USD.`;
+                            reasonEl.innerText = `Fed resmi menaikkan suku bunga 12-0 ke ${ev.actual} (Previous ${ev.previous}) dan menaikkan proyeksi Dot Plot 2027 ke 4.6% (sinyal 2-3x kenaikan lanjutan). DXY menguat ke ~105.5+ & menekan XAU/USD.`;
+                        }
+                    } else if (key === 'ppi' && actVal === fcVal) {
+                        // PPI 15 Des: Headline -0.1% sesuai FC -0.1%, namun Core PPI melonjak +0.4% (> FC 0.2%)
+                        if (NEWS_SCHEDULE[key]) NEWS_SCHEDULE[key].baseSell = 68;
+                        if (boxEl) {
+                            boxEl.dataset.actualOverride = "true";
+                            boxEl.style.borderColor = "#e74c3c";
+                            boxEl.style.background = "linear-gradient(135deg, rgba(231,76,60,0.18), rgba(13,17,23,0.95))";
+                        }
+                        if (badgeEl) {
+                            badgeEl.innerText = `🔴 SELL BIAS (Headline ${ev.actual} | Core PPI 0.4% > FC 0.2%)`;
+                            badgeEl.style.color = "#e74c3c";
+                        }
+                        if (reasonEl) {
+                            reasonEl.innerText = `PPI Nov rilis 15 Des: Headline ${ev.actual} (y/y 5.7%), NAMUN Core PPI melonjak +0.4% (vs FC 0.2%, y/y 4.9%). Tekanan inflasi inti produsen menjaga DXY >106.0 & menekan emas ke $3,640–$3,650.`;
+                        }
+                    } else if (key === 'retail' && actVal === fcVal) {
+                        // Retail Sales 16 Des: Headline 0.0% sesuai FC, namun Core 0.0% (> -0.1%) & Control Group +0.7%
+                        if (NEWS_SCHEDULE[key]) NEWS_SCHEDULE[key].baseSell = 74;
+                        if (boxEl) {
+                            boxEl.dataset.actualOverride = "true";
+                            boxEl.style.borderColor = "#e74c3c";
+                            boxEl.style.background = "linear-gradient(135deg, rgba(231,76,60,0.2), rgba(13,17,23,0.95))";
+                        }
+                        if (badgeEl) {
+                            badgeEl.innerText = `🔴 STRONG SELL (Core Retail 0.0% > -0.1% + Control +0.7%)`;
+                            badgeEl.style.color = "#e74c3c";
+                        }
+                        if (reasonEl) {
+                            reasonEl.innerText = `Retail Sales rilis 16 Des: Headline 0.0%, NAMUN Core Retail 0.0% (beat FC -0.1%) & Control Group +0.7%. Ditambah komentar hawkish Williams, peluang hike Jan 2027 naik >80%, DXY ke ~106.5 & XAU/USD jatuh ke $3,620–$3,638.`;
                         }
                     } else {
                         // Actual == Forecast untuk CPI / PCE -> NETRAL / WAIT BREAKOUT
@@ -1329,17 +1367,17 @@ async function autoSyncLiveEconomicCalendar() {
             const n = parseFloat(String(raw || '').replace(/[^0-9.-]/g, ''));
             return Number.isFinite(n) ? n : fallback;
         };
-        const curPrice = parseNum(xauLiveEl?.innerText, 3702);
-        const curPivot = parseNum(document.getElementById('an-pivot')?.innerText, 3702);
-        const curRes1 = parseNum(document.getElementById('an-res1')?.innerText, 3732);
-        const curRes2 = parseNum(document.getElementById('an-res2')?.innerText, 3760);
-        const curSup1 = parseNum(document.getElementById('an-sup1')?.innerText, 3675);
-        const curSup2 = parseNum(document.getElementById('an-sup2')?.innerText, 3645);
+        const curPrice = parseNum(xauLiveEl?.innerText, 3675);
+        const curPivot = parseNum(document.getElementById('an-pivot')?.innerText, 3670);
+        const curRes1 = parseNum(document.getElementById('an-res1')?.innerText, 3692);
+        const curRes2 = parseNum(document.getElementById('an-res2')?.innerText, 3720);
+        const curSup1 = parseNum(document.getElementById('an-sup1')?.innerText, 3645);
+        const curSup2 = parseNum(document.getElementById('an-sup2')?.innerText, 3620);
         updateRealtimeNewsProbabilities(curPrice, curPivot, curRes1, curRes2, curSup1, curSup2);
 
         const statusEl = document.getElementById('live-news-impact-status');
         if (statusEl) {
-            statusEl.innerText = "Fokus PPI Besok (15 Des 20:30 WIB, FC -0.2%) & Retail Sales (16 Des) • Pasca FOMC 4.25% (Dot Plot 4.6%) • Yield 10Y 4.89%.";
+            statusEl.innerText = "Pasca Rilis: Core PPI +0.4% & Core Retail 0.0% (DXY 106.5, US10Y 4.92%) • Malam Ini 17 Des 20:30 WIB: Claims (195K) & Philly Fed (12.3).";
         }
     } catch (e) {
         console.log("Calendar sync error:", e);
