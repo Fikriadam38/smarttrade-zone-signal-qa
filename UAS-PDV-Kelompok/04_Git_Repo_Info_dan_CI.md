@@ -8,7 +8,7 @@ Seluruh source code aplikasi dan otomasi pengujian tersimpan lengkap di direktor
 - **Commit `fa7e01c`** — `fix: resolve BUG-01..BUG-12 verified by Vitest coverage (99.19%) and Newman API (75/75 assertions)`
   - **Run 2 Vitest**: **29/29 Passed (100%)**, Statements **99.19%**, Branches **90.19%**, Functions **100%**
   - **Run 2 Newman**: **47/47 Passed** (Modul 01-03, avg 3ms) + **28/28 Passed** (CSV DDT 8 rows, avg 1ms) = **75/75 Assertions Lulus**
-  - **Bonus Performance & Security (`scripts/run-perf-security-ci.js`)**: **1,500 reqs**, **3,313.6 req/s**, **0% Error**, **p95 = 10.43 ms**, Security **5/5 PASS**.
+  - **Bonus Performance & Security (`scripts/run-perf-security-ci.js`)**: **1,500 reqs**, **3446.43 req/s**, **0% Error**, **p95 = 9.33 ms**, Security **5/5 PASS**.
 
 ## Cara Push ke GitHub agar Workflow GitHub Actions Aktif Online
 1. Buat repositori baru kosong di GitHub (contoh: `smarttrade-zone-signal-qa`).

@@ -100,7 +100,7 @@ def build_test_plan_pdf():
         ['Atribut Dokumen', 'Detail Resmi'],
         ['Identitas Sistem Uji', 'SmartTrade Zone Signal v2.1.0 (PWA Trading Decision Support & MetaTrader 5 EA Bridge)'],
         ['Mata Kuliah & Proyek', 'Proyek Besar UAS — Pengujian dan Validasi Perangkat Lunak Terintegrasi (Kelompok [No — Diisi Tim])'],
-        ['Penulis / Pemilik Sistem', 'Fikri Adam — Fakultas Teknik, Program Studi Teknik Informatika, Universitas Pancasila (2026)'],
+        ['Tim Penyusun Kelompok', 'Fikri Adam (4523215001), Havyzulhaq Aulia (4523215002), Audrey Rizki Khafila Wijaksono (4523210025), Aldi Deriansyah (4523215005), Arjuna Satria (4523210021) — Teknik Informatika, Universitas Pancasila (2026)'],
         ['Lingkungan Pengujian', 'Local Staging Server (http://127.0.0.1:3100, STAGING_OFFLINE_MOCK=1) — Tanpa Menyentuh Produksi'],
         ['Baseline & Verifikasi CI', 'Commit Pre-Fix 1638ec1 (Run 1 Failed) -> Commit Post-Fix fa7e01c (Run 2 Passed 100%)'],
     ]
@@ -185,10 +185,10 @@ def build_test_plan_pdf():
     story.append(Spacer(1, 0.25*cm))
 
     role_tbl = [
-        ['Peran Tim QA', 'Penanggung Jawab (Diisi Mahasiswa)', 'Tanggung Jawab Utama dalam Proyek UAS'],
-        ['Test Lead', 'Fikri Adam / [Anggota 1]', 'Menyusun Test Plan ISO 29119-3, Risk Matrix, mengawal gerbang Exit Criteria, dan menyatukan Laporan Akhir.'],
-        ['Test Engineer (Black-Box & UAT)', '[Diisi sesuai Lembar Kontribusi]', 'Merancang 50 test case EP/BVA/Decision Table/State Transition, RTM 15 kebutuhan, mengelola Defect Log BUG-01..12, serta memimpin sesi UAT & SUS nyata.'],
-        ['Automation & White-Box Engineer', '[Diisi sesuai Lembar Kontribusi]', 'Menggambar 5 CFG & V(G), menulis 29 Vitest unit tests, membangun 4 folder Postman/Newman + CSV DDT, serta mengeksekusi pipeline CI Run 1 Failed -> Run 2 Passed dan Load Benchmark.'],
+        ['Peran Tim QA', 'Penanggung Jawab Tim', 'Tanggung Jawab Utama dalam Proyek UAS'],
+        ['Test Lead & Owner', 'Fikri Adam (4523215001)', 'Menyusun Test Plan ISO 29119-3, Risk Matrix, mengawal gerbang Exit Criteria, dan menyatukan Laporan Akhir.'],
+        ['Test Engineer (Black-Box & UAT)', 'Anggota Tim (Havyzulhaq Aulia, Audrey Rizki Khafila Wijaksono, Aldi Deriansyah, Arjuna Satria — sesuai Lembar Kontribusi)', 'Merancang 50 test case EP/BVA/Decision Table/State Transition, RTM 15 kebutuhan, mengelola Defect Log BUG-01..12, serta memimpin sesi UAT & SUS nyata.'],
+        ['Automation & White-Box Engineer', 'Anggota Tim (Havyzulhaq Aulia, Audrey Rizki Khafila Wijaksono, Aldi Deriansyah, Arjuna Satria — sesuai Lembar Kontribusi)', 'Menggambar 5 CFG & V(G), menulis 29 Vitest unit tests, membangun 4 folder Postman/Newman + CSV DDT, serta mengeksekusi pipeline CI Run 1 Failed -> Run 2 Passed dan Load Benchmark.'],
     ]
     story.append(styled_table(role_tbl, [4.2*cm, 4.2*cm, 9.0*cm], st))
 
@@ -311,11 +311,17 @@ def build_uat_and_member_templates():
     ], [3.5*cm, 5.2*cm, 3.8*cm, 4.9*cm], st, zebra=False))
     s3.append(Spacer(1, 0.3*cm))
     mem_tbl = [['No', 'Nama Lengkap Mahasiswa', 'NPM / NIM', 'Peran QA Utama', 'Daftar Deliverable / Tugas Spesifik yang Dikerjakan', '% Bobot', 'Paraf Asli']]
-    mem_tbl.append(['1', 'Fikri Adam', '[Isi NPM]', 'Pemilik Aplikasi & Test Lead', 'Penyusunan Test Plan, arsitektur aplikasi SmartTrade, koordinasi perbaikan bug & laporan akhir.', '[__]%', '\n'])
-    for i in range(2, 6):
-        mem_tbl.append([str(i), '[Isi Nama Anggota]', '[Isi NPM]', '[Test Eng / Automation Eng]', '[Isi rincian modul/bagian uji yang dikerjakan]', '[__]%', '\n'])
+    members = [
+        ('1', 'Fikri Adam', '4523215001', 'Pemilik Aplikasi & Test Lead', 'Penyusunan Test Plan, arsitektur aplikasi SmartTrade, koordinasi perbaikan bug & laporan akhir.'),
+        ('2', 'Havyzulhaq Aulia', '4523215002', '[Test Eng / Automation Eng]', '[Isi rincian modul/bagian uji yang dikerjakan]'),
+        ('3', 'Audrey Rizki Khafila Wijaksono', '4523210025', '[Test Eng / Automation Eng]', '[Isi rincian modul/bagian uji yang dikerjakan]'),
+        ('4', 'Aldi Deriansyah', '4523215005', '[Test Eng / Automation Eng]', '[Isi rincian modul/bagian uji yang dikerjakan]'),
+        ('5', 'Arjuna Satria', '4523210021', '[Test Eng / Automation Eng]', '[Isi rincian modul/bagian uji yang dikerjakan]'),
+    ]
+    for no_m, nama_m, npm_m, peran_m, tugas_m in members:
+        mem_tbl.append([no_m, nama_m, npm_m, peran_m, tugas_m, '[__]%', '\n'])
     mem_tbl.append(['', 'TOTAL KONTRIBUSI', '', '', 'Wajib genap 100% sesuai kontribusi aktual seluruh anggota.', '100%', ''])
-    s3.append(styled_table(mem_tbl, [0.8*cm, 3.3*cm, 2.2*cm, 2.9*cm, 4.6*cm, 1.5*cm, 2.1*cm], st))
+    s3.append(styled_table(mem_tbl, [0.8*cm, 3.9*cm, 2.3*cm, 2.7*cm, 4.2*cm, 1.4*cm, 2.1*cm], st))
     s3.append(Spacer(1, 0.4*cm))
     s3.append(Paragraph('<b>Deklarasi Etika & Penggunaan Alat Bantu AI:</b> Kami menyatakan bahwa seluruh hasil eksekusi pengujian unit, API, coverage, CI, bug report, dan survei pengguna akhir dikumpulkan secara jujur serta transparan.', st['body']))
     doc3.build(s3, onFirstPage=footer_canvas('Deliverable 9: Lembar Kontribusi Anggota'), onLaterPages=footer_canvas('Deliverable 9: Lembar Kontribusi Anggota'))
@@ -378,7 +384,7 @@ Seluruh source code aplikasi dan otomasi pengujian tersimpan lengkap di direktor
 - **Commit `fa7e01c`** — `fix: resolve BUG-01..BUG-12 verified by Vitest coverage (99.19%) and Newman API (75/75 assertions)`
   - **Run 2 Vitest**: **29/29 Passed (100%)**, Statements **99.19%**, Branches **90.19%**, Functions **100%**
   - **Run 2 Newman**: **47/47 Passed** (Modul 01-03, avg 3ms) + **28/28 Passed** (CSV DDT 8 rows, avg 1ms) = **75/75 Assertions Lulus**
-  - **Bonus Performance & Security (`scripts/run-perf-security-ci.js`)**: **1,500 reqs**, **3,313.6 req/s**, **0% Error**, **p95 = 10.43 ms**, Security **5/5 PASS**.
+  - **Bonus Performance & Security (`scripts/run-perf-security-ci.js`)**: **1,500 reqs**, **__PERF_RPS__ req/s**, **__PERF_ERR__% Error**, **p95 = __PERF_P95__ ms**, Security **__SEC_PASS__/__SEC_TOTAL__ PASS**.
 
 ## Cara Push ke GitHub agar Workflow GitHub Actions Aktif Online
 1. Buat repositori baru kosong di GitHub (contoh: `smarttrade-zone-signal-qa`).
@@ -398,6 +404,14 @@ Seluruh source code aplikasi dan otomasi pengujian tersimpan lengkap di direktor
 - CI Workflow: `.github/workflows/ci.yml`
 - Performance Script: `tests/perf/k6-load-test.js`, `scripts/run-perf-security-ci.js`
 """
+    git_md = (
+        git_md
+        .replace('__PERF_RPS__', f"{perf_json['performance']['throughputRps']}")
+        .replace('__PERF_ERR__', f"{perf_json['performance']['errorRatePct']}")
+        .replace('__PERF_P95__', f"{perf_json['performance']['overall']['p95Ms']}")
+        .replace('__SEC_PASS__', f"{perf_json['securityBaseline']['passedChecks']}")
+        .replace('__SEC_TOTAL__', f"{perf_json['securityBaseline']['totalChecks']}")
+    )
     (PKG / '04_Git_Repo_Info_dan_CI.md').write_text(git_md, encoding='utf-8')
     print('Saved:', PKG / '04_Git_Repo_Info_dan_CI.md')
 

@@ -101,13 +101,11 @@ def add_rich(p, text, size=None, bold=False, italic=False):
         if not part:
             continue
         if part.startswith('**') and part.endswith('**'):
-            run = p.add_run(part[2:-2])
-            run.bold = True
-            run.italic = italic
+            add_rich(p, part[2:-2], size=size, bold=True, italic=italic)
+            continue
         elif part.startswith('*') and part.endswith('*') and len(part) > 2:
-            run = p.add_run(part[1:-1])
-            run.bold = bold
-            run.italic = True
+            add_rich(p, part[1:-1], size=size, bold=bold, italic=True)
+            continue
         elif part.startswith('`') and part.endswith('`'):
             run = p.add_run(part[1:-1])
             run.font.name = 'Courier New'
@@ -161,9 +159,10 @@ def bullets(doc, items):
 
 
 def heading(doc, text, level=1, page_break=False):
+    h = doc.add_heading(text, level=level)
     if page_break:
-        doc.add_page_break()
-    return doc.add_heading(text, level=level)
+        h.paragraph_format.page_break_before = True
+    return h
 
 
 def spacer(doc, pts=6):
@@ -186,7 +185,7 @@ def caption(doc, kind, title, keep_next=True):
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER if kind == 'Gambar' else WD_ALIGN_PARAGRAPH.LEFT
     p.add_run(f'{kind} ')
     _fld(p, f'SEQ {kind} \\* ARABIC', str(n), bold=True)
-    p.add_run(f'. {title}')
+    add_rich(p, '. ' + title, size=11, bold=True)
     return p
 
 
@@ -229,6 +228,7 @@ def table(doc, title, headers, rows, widths, font=9.5, center_cols=(), status_co
         _shade(c, 'D9D9D9')
         p = c.paragraphs[0]
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.paragraph_format.keep_with_next = True
         add_rich(p, h, size=font, bold=True)
     for row in rows:
         cells = t.add_row().cells
@@ -264,7 +264,10 @@ def table(doc, title, headers, rows, widths, font=9.5, center_cols=(), status_co
         for i, c in enumerate(r.cells):
             c.width = Cm(widths[i])
     sp = doc.add_paragraph()
-    sp.paragraph_format.space_after = Pt(4)
+    sp.paragraph_format.space_before = Pt(0)
+    sp.paragraph_format.space_after = Pt(2)
+    r_sp = sp.add_run()
+    r_sp.font.size = Pt(2)
     return t
 
 

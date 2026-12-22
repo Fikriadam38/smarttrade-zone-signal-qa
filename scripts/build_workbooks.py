@@ -70,6 +70,20 @@ def auto_width(ws, widths):
         ws.column_dimensions[get_column_letter(idx)].width = w
 
 
+def save_workbook_safe(wb, out_path):
+    try:
+        wb.save(out_path)
+        print('Saved:', out_path)
+        return out_path
+    except PermissionError:
+        fb_dir = PKG / '_UPDATE_SIAP_TIMPA'
+        fb_dir.mkdir(parents=True, exist_ok=True)
+        fb_path = fb_dir / out_path.name
+        wb.save(fb_path)
+        print('LOCKED TARGET -> Saved fallback:', fb_path)
+        return fb_path
+
+
 def build_test_case_rtm_workbook():
     vitest_json = json.loads((ROOT / 'reports' / 'unit' / 'vitest-results.json').read_text(encoding='utf-8'))
     cov_json = json.loads((ROOT / 'reports' / 'coverage' / 'coverage-summary.json').read_text(encoding='utf-8'))
@@ -115,7 +129,7 @@ def build_test_case_rtm_workbook():
         ('REQ-12', 'Modul 3: Risk & News', 'Kalkulator Money Management Lot Size akurat & penolakan risiko <=0% atau >100% (BVA)', 'High', 'BB-42..BB-45', 'UT-RISK-01..03, 05', 'POST /api/risk/calculate (02.5, 02.6, 04.2)', 'UAT-07, UAT-08', '100% Covered (BUG-04a Fixed)'),
         ('REQ-13', 'Modul 3: Risk & News', 'Pengamanan micro-account lot (< 0.01 di-clamp ke 0.01 broker min. beserta warning eksplisit)', 'Medium', 'BB-46', 'UT-RISK-04', 'POST /api/risk/calculate (04.2 row 4)', 'UAT-08', '100% Covered (BUG-04b Fixed)'),
         ('REQ-14', 'Modul 3: Risk & News', 'Sinkronisasi kalender ekonomi (GDP 4.3% SELL, PPI 0.3% BUY, PCE 0.3% konsisten UI & API) + method GET', 'High', 'BB-47..BB-49', 'UT-NEWS-01..UT-NEWS-04', 'GET/DELETE /api/calendar (03.1, 03.2)', 'UAT-09', '100% Covered (BUG-10b, BUG-12 Fixed)'),
-        ('REQ-15', 'Non-Fungsional & PWA', 'Performa API staging (p95 < 200ms), keamanan dasar OWASP/CORS, materi edukasi & Digital Asset Links TWA', 'Medium', 'BB-50', '-', 'GET /.well-known/assetlinks.json (03.5) + Perf/Sec', 'UAT-10, UAT-12', '100% Covered (p95=10.43ms, 5/5 Sec)'),
+        ('REQ-15', 'Non-Fungsional & PWA', 'Performa API staging (p95 < 200ms), keamanan dasar OWASP/CORS, materi edukasi & Digital Asset Links TWA', 'Medium', 'BB-50', '-', 'GET /.well-known/assetlinks.json (03.5) + Perf/Sec', 'UAT-10, UAT-12', f"100% Covered (p95={perf_json['performance']['overall']['p95Ms']}ms, {perf_json['securityBaseline']['passedChecks']}/{perf_json['securityBaseline']['totalChecks']} Sec)"),
     ]
     for idx, r in enumerate(rtm_rows, start=5):
         ws_rtm.append(list(r))
@@ -198,7 +212,7 @@ def build_test_case_rtm_workbook():
         ('BB-47', 'REQ-14', 'Modul 3: News', 'EP Valid', 'Konfirmasi kalender GDP 4.3% vs 3.5% -> SELL Emas, PPI 0.3% < 0.4% -> BUY', 'GET /api/calendar & evaluateNewsRelease()', 'HTTP 200 OK, GDP Actual="4.3%" direction="SELL" baseSell=78%', 'Actual 4.3%, direction SELL (03.1 & UT-NEWS-02/03)', 'PASS', 'PASS', 'GDP Data Verified'),
         ('BB-48', 'REQ-14', 'Modul 3: News', 'UI Data Sync', 'Konsistensi angka Forecast Core PCE antara tabel UI (#cell-fc-pce) & API', 'Inspeksi #cell-fc-pce pada tabel perbandingan PCE', 'Menampilkan +0.3% selaras dengan nilai aktual & API 0.3% (In Line)', '#cell-fc-pce diperbarui menjadi +0.3%', 'FAIL', 'PASS', 'BUG-12 Fixed (fa7e01c)'),
         ('BB-49', 'REQ-14', 'Modul 3: News', 'EP Invalid', 'DELETE ke endpoint read-only /api/calendar wajib ditolak HTTP 405', 'DELETE /api/calendar', 'HTTP 405 Method Not Allowed', 'HTTP 405 Method Not Allowed (Postman 03.2)', 'FAIL', 'PASS', 'BUG-10b Fixed (fa7e01c)'),
-        ('BB-50', 'REQ-15', 'Non-Fungsional', 'Perf & Security', 'Beban 1.500 request paralel (20 VUs), AssetLinks TWA & Baseline Security 5 Checks', '20 VU load benchmark + SEC-01..05 + GET assetlinks.json', 'p95 < 200ms, Error 0%, Security 5/5 Pass, AssetLinks 200', 'p95=10.43ms, 3313.6 req/s, 0% err, Sec 5/5, AssetLinks 200', 'PASS', 'PASS', 'Bonus Perf+Sec OK'),
+        ('BB-50', 'REQ-15', 'Non-Fungsional', 'Perf & Security', 'Beban 1.500 request paralel (20 VUs), AssetLinks TWA & Baseline Security 5 Checks', '20 VU load benchmark + SEC-01..05 + GET assetlinks.json', 'p95 < 200ms, Error 0%, Security 5/5 Pass, AssetLinks 200', f"p95={perf_json['performance']['overall']['p95Ms']}ms, {perf_json['performance']['throughputRps']} req/s, {perf_json['performance']['errorRatePct']}% err, Sec {perf_json['securityBaseline']['passedChecks']}/{perf_json['securityBaseline']['totalChecks']}, AssetLinks 200", 'PASS', 'PASS', 'Bonus Perf+Sec OK'),
     ]
 
     # Hasil Run 1 / Run 2 diturunkan dari bukti eksekusi (scripts/blackbox_evidence.py), bukan ditulis tangan.
@@ -377,8 +391,7 @@ def build_test_case_rtm_workbook():
     auto_width(ws_api, [46, 15, 24, 18, 28, 18, 26])
 
     out_path = PKG / '03_Test_Case_RTM_Eksekusi.xlsx'
-    wb.save(out_path)
-    print('Saved:', out_path)
+    return save_workbook_safe(wb, out_path)
 
 
 def build_defect_tracker_workbook(total_lines, kloc):
@@ -449,29 +462,50 @@ def build_defect_tracker_workbook(total_lines, kloc):
     ws_m.append(['Metrik Kualitas', 'Rumus / Sumber Data', 'Nilai Terukur', 'Target / Keterangan'])
     style_range(ws_m, 1, 4, 4, 4, fill=NAVY, font=FONT_HDR)
 
+    perf_data = json.loads((ROOT / 'reports' / 'perf' / 'perf-security-summary.json').read_text(encoding='utf-8'))
+    cov_data = json.loads((ROOT / 'reports' / 'coverage' / 'coverage-summary.json').read_text(encoding='utf-8'))
+    newman_f = json.loads((ROOT / 'reports' / 'api' / 'newman-summary.json').read_text(encoding='utf-8'))
+    newman_d = json.loads((ROOT / 'reports' / 'api' / 'newman-datadriven-summary.json').read_text(encoding='utf-8'))
+    f_avg = round(float(newman_f['run']['timings'].get('responseAverage', 0)), 2)
+    d_avg = round(float(newman_d['run']['timings'].get('responseAverage', 0)), 2)
+    p_rps = perf_data['performance']['throughputRps']
+    p_p95 = perf_data['performance']['overall']['p95Ms']
+    p_err = perf_data['performance']['errorRatePct']
     metrics = [
-        ('Total Bug Riil Ditemukan', '=COUNTA(Defect_Log!A5:A16)', '12 Bugs (BUG-01..BUG-12)', 'Ditemukan murni dari audit & Run 1'),
-        ('Bug Severity Critical (P0)', '=COUNTIF(Defect_Log!E5:E16,"Critical")', 'Critical (Blocker)', '8.3% dari total defect'),
-        ('Bug Severity Major (P1)', '=COUNTIF(Defect_Log!E5:E16,"Major")', 'Major (High Impact)', '58.3% dari total defect'),
-        ('Bug Severity Minor (P2/P3)', '=COUNTIF(Defect_Log!E5:E16,"Minor")', 'Minor (UI/Polish)', '33.3% dari total defect'),
-        ('Bug Status Closed / Verified', '=COUNTIF(Defect_Log!G5:G16,"Closed (Verified)")', '100% Diselesaikan', 'Seluruh 12 bug diperbaiki pada fa7e01c'),
-        ('Defect Density (Bugs / KLOC)', f'=B5/{kloc:.3f}', f'{total_lines} LOC ({kloc:.3f} KLOC)', 'Bugs per 1.000 baris kode aplikasi'),
-        ('Pass Rate Unit Test (Run 1 -> Run 2)', 'Run 1: 24/29 (82.8%) -> Run 2: 29/29 (100%)', '100% Passed Post-Fix', 'Vitest v3.2.7 + V8 Coverage 99.19% Stmts'),
-        ('Pass Rate API Newman (Run 1 -> Run 2)', 'Run 1: 67/75 (89.3%) -> Run 2: 75/75 (100%)', '100% Passed Post-Fix', '47 Functional + 28 CSV Data-Driven Assertions'),
-        ('Rata-rata Response Time API Newman', 'Newman Run 2 Summary (21 Req & 16 DDT Req)', '3 ms (Modul 01-03) / 1 ms (DDT)', 'Jauh di bawah batas 500 ms'),
-        ('Bonus Load Test P95 Latency (20 VUs)', '1,500 Request Staging Concurrent Benchmark', '10.43 ms (3,313.6 req/s, 0% Error)', 'SLA p95 < 200 ms Terpenuhi'),
+        ('Total Bug Riil Ditemukan', 'COUNTA(Defect_Log!A5:A16)', '=COUNTA(Defect_Log!A5:A16)', 'Ditemukan murni dari audit & Run 1', '0" Bugs"'),
+        ('Bug Severity Critical (P0)', 'COUNTIF(Defect_Log!E5:E16,"Critical")', '=COUNTIF(Defect_Log!E5:E16,"Critical")', '8.3% dari total defect (Blocker)', '0" Bug"'),
+        ('Bug Severity Major (P1)', 'COUNTIF(Defect_Log!E5:E16,"Major")', '=COUNTIF(Defect_Log!E5:E16,"Major")', '58.3% dari total defect (High Impact)', '0" Bug"'),
+        ('Bug Severity Minor (P2/P3)', 'COUNTIF(Defect_Log!E5:E16,"Minor")', '=COUNTIF(Defect_Log!E5:E16,"Minor")', '33.3% dari total defect (UI/Polish)', '0" Bug"'),
+        ('Bug Status Closed / Verified', 'COUNTIF(Defect_Log!G5:G16,"Closed (Verified)") / C5', '=COUNTIF(Defect_Log!G5:G16,"Closed (Verified)")/C5', 'Seluruh 12 bug diperbaiki pada fa7e01c', '0.0%'),
+        ('Defect Density (Bugs / KLOC)', f'C5 / {kloc:.3f} KLOC ({total_lines} LOC pada fa7e01c)', f'=C5/{kloc:.3f}', 'Bugs per 1.000 baris kode aplikasi', '0.00" Bugs/KLOC"'),
+        ('Pass Rate Unit Test (Run 1 -> Run 2)', 'Run 1: 24/29 (82.8%) -> Run 2: 29/29 (100%)', '100% Passed Post-Fix', f"Vitest v3.2.7 + V8 Coverage {cov_data['total']['statements']['pct']}% Stmts", None),
+        ('Pass Rate API Newman (Run 1 -> Run 2)', 'Run 1: 67/75 (89.3%) -> Run 2: 75/75 (100%)', '100% Passed Post-Fix', '47 Functional + 28 CSV Data-Driven Assertions', None),
+        ('Rata-rata Response Time API Newman', 'Newman Run 2 Summary (21 Req & 16 DDT Req)', f'{f_avg} ms (Modul 01-03) / {d_avg} ms (DDT)', 'Jauh di bawah batas 500 ms', None),
+        ('Bonus Load Test P95 Latency (20 VUs)', '1,500 Request Staging Concurrent Benchmark', f'{p_p95} ms ({p_rps} req/s, {p_err}% Error)', 'SLA p95 < 200 ms Terpenuhi', None),
     ]
-    for i, m in enumerate(metrics, start=5):
-        ws_m.append(list(m))
+    for i, (m_name, m_src, m_val, m_note, num_fmt) in enumerate(metrics, start=5):
+        ws_m.append([m_name, m_src, m_val, m_note])
         style_range(ws_m, 1, i, 4, i, fill=ZEBRA_FILL if i % 2 == 0 else None, font=FONT_BODY)
         ws_m.cell(i, 1).font = FONT_BOLD
-        ws_m.cell(i, 2).font = FONT_BOLD
+        ws_m.cell(i, 3).font = FONT_BOLD
+        if num_fmt:
+            ws_m.cell(i, 3).number_format = num_fmt
+            ws_m.cell(i, 3).alignment = Alignment(horizontal='center', vertical='center')
         ws_m.row_dimensions[i].height = 24
-    auto_width(ws_m, [36, 42, 28, 42])
+    auto_width(ws_m, [36, 46, 30, 44])
 
     out_path = PKG / '06_Bug_Report_dan_Bukti' / 'Defect_Tracker_SmartTrade.xlsx'
-    wb.save(out_path)
-    print('Saved:', out_path)
+    try:
+        wb.save(out_path)
+        print('Saved:', out_path)
+        return out_path
+    except PermissionError:
+        fb_dir = PKG / '_UPDATE_SIAP_TIMPA'
+        fb_dir.mkdir(parents=True, exist_ok=True)
+        fb_path = fb_dir / out_path.name
+        wb.save(fb_path)
+        print('LOCKED TARGET -> Saved fallback:', fb_path)
+        return fb_path
 
 
 def build_uat_sus_workbook():

@@ -66,15 +66,17 @@ def main():
     ], size=11, bold=False, space_after=24)
 
     center_block(doc, [
-        'Disusun Oleh:',
-        'Fikri Adam  ([[Isi NPM]])',
         'Kelompok [[Isi Nomor Kelompok]]',
-        '',
-        'Anggota & Kontribusi Lengkap Tercantum pada Lembar Kontribusi',
+        'Disusun Oleh:',
+        'Fikri Adam  (4523215001)',
+        'Havyzulhaq Aulia  (4523215002)',
+        'Audrey Rizki Khafila Wijaksono  (4523210025)',
+        'Aldi Deriansyah  (4523215005)',
+        'Arjuna Satria  (4523210021)',
         '',
         'Dosen Pengampu:',
         '[[Nama Dosen Pengampu PVAL]]'
-    ], size=12, bold=False, space_after=48)
+    ], size=11.5, bold=False, space_after=24)
 
     center_block(doc, [
         'PROGRAM STUDI TEKNIK INFORMATIKA',
@@ -186,7 +188,7 @@ def main():
 
     heading(doc, '2.2 Strategi Pengujian, Entry/Exit Criteria & Analisis ROI Otomasi', level=2)
     body(doc,
-         'Eksekusi mengikuti **Piramida Pengujian** (*Unit/White-Box* di dasar $\rightarrow$ *API Integrasi* di tengah $\rightarrow$ *System/UAT* di puncak). '
+         'Eksekusi mengikuti **Piramida Pengujian** (*Unit/White-Box* di dasar \u2192 *API Integrasi* di tengah \u2192 *System/UAT* di puncak). '
          'Berdasarkan model *ROI Otomasi Testing* (Pertemuan 5), regresi manual terhadap 50 skenario dan 8 baris data CSV memerlukan estimasi 4,5 jam-orang per siklus, '
          'sedangkan penyusunan suite Vitest + Newman membutuhkan investasi awal 16 jam dengan biaya ulang 0,25 jam per *push* CI. Titik impas (*break-even*) tercapai pada '
          'siklus ke `16 / (4,5 - 0,25) = 3,76` (sebelum rilis ke-4), menghemat > 35 jam kerja sepanjang 12 siklus rilis.',
@@ -250,10 +252,11 @@ def main():
     rtm_rows = []
     for r in wb_rtm['RTM'].iter_rows(min_row=5, max_row=19, values_only=True):
         req_id, mod, desc, pri, bb, ut, api, uat, stat = r
-        rtm_rows.append([req_id, f'{mod}\n({pri})', desc, bb, f'{ut}\n{api}', f'{uat} | PASS'])
+        uat_txt = 'Otomatis: PASS' if (not uat or uat == '-') else f'{uat} (Siap Uji)\nAuto: PASS'
+        rtm_rows.append([req_id, f'{mod}\n({pri})', desc, bb, f'{ut}\n{api}', uat_txt])
     table(doc, 'Requirement Traceability Matrix (RTM) Kebutuhan terhadap Kasus Uji',
           ['Req ID', 'Modul', 'Deskripsi Kebutuhan', 'Black-Box', 'Unit & API Test', 'UAT & Status'],
-          rtm_rows, [1.4, 2.2, 4.4, 1.7, 2.7, 1.6], font=8.0, status_cols=())
+          rtm_rows, [1.2, 2.1, 4.1, 1.6, 2.7, 2.3], font=8.0, status_cols=())
 
     heading(doc, '3.3 Rekapitulasi & Katalog Lengkap 50 Kasus Uji Black-Box', level=2)
     # Hitung rekap per modul langsung dari bb_rows_xl + bb_ev
@@ -290,7 +293,8 @@ def main():
     heading(doc, 'BAB 4\nPENGUJIAN WHITE-BOX, CFG DAN UNIT TESTING', level=1, page_break=True)
     heading(doc, '4.1 Control Flow Graph (CFG) dan Cyclomatic Complexity V(G)', level=2)
     body(doc,
-         'Analisis White-Box dilakukan menggunakan *Control Flow Graph* (CFG) dan *Cyclomatic Complexity* V(G) (dengan rumus ekuivalen `V(G) = E - N + 2 = P + 1`) pada **5 fungsi kritis** modul `src/core/*.js`. Seluruh 5 fungsi telah digambarkan diagram CFG-nya beserta basis path uji yang dipetakan langsung ke 29 unit test otomatis pada Vitest + V8 Code Coverage.',
+         'Analisis White-Box dilakukan menggunakan *Control Flow Graph* (CFG) dan *Cyclomatic Complexity* V(G) (dengan rumus ekuivalen `V(G) = E - N + 2 = P + 1`) pada **5 fungsi kritis** modul `src/core/*.js`. Seluruh 5 fungsi telah digambarkan diagram CFG-nya beserta basis path uji yang dipetakan langsung ke 29 unit test otomatis pada Vitest + V8 Code Coverage. '
+         'Mengacu pada ambang rekomendasi kompleksitas unit oleh Romeo, S.T. (`V(G) <= 10`), empat dari lima fungsi sudah berada di bawah batas (`V(G) = 4..7`), sedangkan `analyzeSMC()` memiliki `V(G) = 15` karena percabangan multi-pola SMC sehingga menjadi kandidat prioritas *refactoring* modular pada iterasi selanjutnya meskipun seluruh cabangnya (`100%`) telah teruji.',
          indent_first=True, after=4)
 
     cfg_rows = [
@@ -415,7 +419,7 @@ def main():
          'job kedua (`api-newman-integration`) menjalankan server staging offline-safe beserta `npm run test:api` dan `npm run test:perf`.',
          indent_first=True, after=4)
     body(doc,
-         'Transparansi pembuktian: workflow telah tersedia aktif di repositori lokal, dan siklus Run 1 Failed (`1638ec1`) $\rightarrow$ perbaikan bug $\rightarrow$ Run 2 Passed (`fa7e01c`) '
+         'Transparansi pembuktian: workflow telah tersedia aktif di repositori lokal, dan siklus Run 1 Failed (`1638ec1`) \u2192 perbaikan bug \u2192 Run 2 Passed (`fa7e01c`) '
          'dieksekusi serta direkam lengkap di lingkungan lokal. Setelah repositori di-push ke akun GitHub mahasiswa, eksekusi cloud GitHub Actions akan muncul langsung pada tab Actions.',
          indent_first=True, after=4)
     figure(doc, CHARTS / 'chart_ci_comparison.png', 13.6, 'Perbandingan Eksekusi Suite CI: Run 1 Failed (1638ec1) vs Run 2 Passed (fa7e01c).')
@@ -496,7 +500,7 @@ def main():
          f'mencapai throughput **{perf_json["performance"]["throughputRps"]} req/s** dengan **{perf_json["performance"]["errorRatePct"]}% error**, '
          f'rata-rata latensi **{perf_json["performance"]["overall"]["avgMs"]} ms**, dan **P95 = {perf_json["performance"]["overall"]["p95Ms"]} ms** (di bawah ambang SLA 200 ms).',
          indent_first=True, after=4)
-    figure(doc, CHARTS / 'chart_coverage_and_perf.png', 13.8, 'Ringkasan Cakupan Kode Vitest V8 dan Latensi Load Benchmark per Endpoint (1.500 Request).')
+    figure(doc, CHARTS / 'chart_coverage_and_perf.png', 12.6, 'Ringkasan Cakupan Kode Vitest V8 dan Latensi Load Benchmark per Endpoint (1.500 Request).')
 
     ep_rows = []
     for ep, met in perf_json['performance']['perEndpoint'].items():
@@ -518,7 +522,7 @@ def main():
     heading(doc, 'BAB 10\nKESIMPULAN DAN REKOMENDASI RILIS', level=1, page_break=True)
     body(doc,
          'Berdasarkan keseluruhan tahapan pengujian pada lingkungan staging lokal, aplikasi **SmartTrade Zone Signal v2.1.0** telah melewati seluruh pengujian struktural dan fungsional '
-         'dengan tingkat kelulusan 100% pasca-perbaikan (`29/29` unit test, `99,19%` Statement Coverage, `75/75` Newman API assertions, seluruh 12 bug riil ditutup, serta performa P95 = 10,43 ms).',
+         f'dengan tingkat kelulusan 100% pasca-perbaikan (`29/29` unit test, `99,19%` Statement Coverage, `75/75` Newman API assertions, seluruh 12 bug riil ditutup, serta performa P95 = {perf_json["performance"]["overall"]["p95Ms"]} ms pada {perf_json["performance"]["throughputRps"]} req/s).',
          indent_first=True, after=6)
     numbered(doc, [
         '**Sebelum Demo UAS:** Laksanakan sesi pengujian UAT bersama 5 penguji manusia dan pengumpulan minimal 10 kuesioner SUS asli menggunakan `tools/uat-sus-collector.html`, lalu tanda tangani `Berita_Acara_UAT_Siap_Tanda_Tangan.pdf`.',
@@ -554,8 +558,17 @@ def main():
         body(doc, rtxt, indent_first=False, after=6)
 
     out_docx = PKG / '01_Test_Report_SmartTrade_Zone_Signal.docx'
-    doc.save(str(out_docx))
-    print('Saved Academic Word Report:', out_docx)
+    try:
+        doc.save(str(out_docx))
+        print('Saved Academic Word Report:', out_docx)
+        return out_docx
+    except PermissionError:
+        fb_dir = PKG / '_UPDATE_SIAP_TIMPA'
+        fb_dir.mkdir(parents=True, exist_ok=True)
+        fb_docx = fb_dir / out_docx.name
+        doc.save(str(fb_docx))
+        print('LOCKED TARGET -> Saved fallback Academic Word Report:', fb_docx)
+        return fb_docx
 
 
 if __name__ == '__main__':

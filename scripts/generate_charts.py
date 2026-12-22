@@ -509,7 +509,7 @@ def make_coverage_and_perf_chart():
     ax2.set_yticklabels(eps, fontsize=8.5, fontweight='bold')
     ax2.set_xlim(0, 42)
     ax2.set_xlabel('Response Time (ms) — SLA p95 < 200 ms', fontweight='bold')
-    ax2.set_title('Load Test 1,500 Req (3,313.6 req/s, 0% Err)', fontsize=10.5, fontweight='bold')
+    ax2.set_title(f"Load Test 1,500 Req ({perf['performance']['throughputRps']} req/s, 0% Err)", fontsize=10.5, fontweight='bold')
     ax2.legend(loc='lower right', fontsize=8)
     ax2.grid(axis='x', linestyle='--', alpha=0.35)
 

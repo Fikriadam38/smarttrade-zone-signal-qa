@@ -5,11 +5,11 @@
     },
     "item": [
       {
-        "id": "7c80f11b-592a-4a00-9e52-af0c65963e7e",
+        "id": "64bf6d7f-6804-4328-a720-81cd57a6c234",
         "name": "01. Modul Auth & Health",
         "item": [
           {
-            "id": "9cb8c8b7-56df-4b01-adf6-3f1569ccb62c",
+            "id": "fbe65e7b-3e24-455a-aeb0-d5405e1d1dd7",
             "name": "01.1 GET /api/health - Cek Status Staging Server (Positive)",
             "request": {
               "url": {
@@ -30,7 +30,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "54147556-0aef-4616-8bdc-b4245bfe9974",
+                  "id": "3fdcb30a-aa95-4297-88f0-79dcbe5b48d6",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code harus 200 OK', () => pm.response.to.have.status(200));",
@@ -39,13 +39,13 @@
                     "pm.test('Respons sesuai JSON Schema Health', () => pm.response.to.have.jsonSchema(schema));",
                     "pm.test('Status service ok', () => pm.expect(pm.response.json().status).to.eql('ok'));"
                   ],
-                  "_lastExecutionId": "0c25afd4-72a8-4dd8-a760-339ce702e33e"
+                  "_lastExecutionId": "d712063c-1041-43a9-a444-4149e5e24293"
                 }
               }
             ]
           },
           {
-            "id": "dc712bd5-f21a-4413-830e-75929ae1b2a0",
+            "id": "a9535e5d-c4b2-4fbd-b234-7028e572cc0c",
             "name": "01.2 POST /api/auth/register - Daftar User Valid (Positive)",
             "request": {
               "url": {
@@ -77,7 +77,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "bcaa53d2-9ef4-426e-83b3-64069d6ce6c4",
+                  "id": "e0940361-f8d9-4427-b6db-ff0745cbac99",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 201 Created', () => pm.response.to.have.status(201));",
@@ -89,13 +89,13 @@
                     "  pm.expect(json.data.email).to.eql('new.trader@smarttrade.local');",
                     "});"
                   ],
-                  "_lastExecutionId": "f2d05a27-2264-4b5a-919a-d3f40b4bc56b"
+                  "_lastExecutionId": "bd8b63ff-5146-4fba-8588-4e266f8ccb46"
                 }
               }
             ]
           },
           {
-            "id": "253c484b-c7b6-4ff7-a2ca-423df4312294",
+            "id": "3e791395-d52b-463b-8a9d-4edc1fac5b2b",
             "name": "01.3 POST /api/auth/register - Email Duplikat (Negative 409)",
             "request": {
               "url": {
@@ -127,19 +127,19 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "1a737811-1f51-41bf-8fd4-1f202c86e780",
+                  "id": "ebd745bb-490d-43fe-8292-373e24f21dfe",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 409 Conflict untuk email duplikat', () => pm.response.to.have.status(409));",
                     "pm.test('Pesan error status error', () => pm.expect(pm.response.json().status).to.eql('error'));"
                   ],
-                  "_lastExecutionId": "35702399-18fb-4192-965d-132e9233a4e6"
+                  "_lastExecutionId": "89ba53be-d691-4e03-81ad-e0ef712f2f2d"
                 }
               }
             ]
           },
           {
-            "id": "f054379b-a6ca-4dba-9ecf-565b146d3acf",
+            "id": "4b49cb7f-b200-48bd-bdc7-f92d8b097a66",
             "name": "01.4 POST /api/auth/login - Login & Request Chaining Token (Positive)",
             "request": {
               "url": {
@@ -171,7 +171,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "2af9992d-9461-4d6d-a5aa-f7b092a2b539",
+                  "id": "b65d90b0-7382-4b09-a636-c47ca8a1b546",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -184,13 +184,13 @@
                     "  pm.environment.set('token', res.token);",
                     "});"
                   ],
-                  "_lastExecutionId": "390b8bbd-1783-4efb-861a-ed00c0533989"
+                  "_lastExecutionId": "a8a20292-39f4-45a5-9d30-d9cc9938e3b7"
                 }
               }
             ]
           },
           {
-            "id": "36e065e6-424b-48b8-9161-412ddfb36339",
+            "id": "11dcb012-465d-41cb-bc28-9641ebaf41f6",
             "name": "01.5 POST /api/auth/login - Password Salah (Negative 401)",
             "request": {
               "url": {
@@ -222,19 +222,19 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "16fee11f-4a10-4489-a788-3fefa96cf0ea",
+                  "id": "d9cc427e-26f1-4338-bb81-e4bdfcddbfaa",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 401 Unauthorized', () => pm.response.to.have.status(401));",
                     "pm.test('Respons memuat field error', () => pm.expect(pm.response.json().error).to.be.a('string'));"
                   ],
-                  "_lastExecutionId": "b7805e6d-28d8-4f7c-89ee-b737877920e2"
+                  "_lastExecutionId": "30216d7b-6e1c-4723-8901-d5efecf55fe6"
                 }
               }
             ]
           },
           {
-            "id": "b380fdd7-f1c6-406d-b1f3-ac45095b3ac9",
+            "id": "d69c76bd-8d25-4e9c-b83a-a668178d1dd3",
             "name": "01.6 GET /api/auth/profile - Chained Token Profil (Positive)",
             "request": {
               "url": {
@@ -262,7 +262,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "017f258b-b605-4494-b211-0277bf265471",
+                  "id": "2f1e4d25-bf22-45b1-8c9c-bf03fa70fe12",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 200 OK dengan Chained Bearer Token', () => pm.response.to.have.status(200));",
@@ -272,13 +272,13 @@
                     "  pm.expect(d.tier).to.eql('VIP');",
                     "});"
                   ],
-                  "_lastExecutionId": "4a15813a-66d4-4f36-9cfd-02240cc5b141"
+                  "_lastExecutionId": "db6458d7-e75f-42fa-a092-0d8223e08a36"
                 }
               }
             ]
           },
           {
-            "id": "b3fe10b8-9bd5-4e44-8969-76744f1d9169",
+            "id": "65494334-2306-43a4-b71d-69439bfe43c5",
             "name": "01.7 GET /api/auth/profile - Tanpa Token (Negative 401)",
             "request": {
               "url": {
@@ -300,19 +300,19 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "f8e5b7b8-88c1-4197-9ea7-9fc39431d368",
+                  "id": "ff08831f-8a36-4cf3-8815-e53e1e6facd1",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 401 saat tanpa Authorization header', () => pm.response.to.have.status(401));",
                     "pm.test('Status respons error', () => pm.expect(pm.response.json().status).to.eql('error'));"
                   ],
-                  "_lastExecutionId": "8c8d2993-7be3-4eb7-a87d-03e8d6c7aba8"
+                  "_lastExecutionId": "b8da56d8-7fa2-4b0a-bc3d-c386d87acfac"
                 }
               }
             ]
           },
           {
-            "id": "532cbeb3-f2b6-4108-b0b1-7f139352c322",
+            "id": "82ae0a45-7eb4-4cb9-8978-dea8bfdc6c99",
             "name": "01.8 GET /api/auth/profile?adminOnly=true - Akses Non-Admin (Negative 403)",
             "request": {
               "url": {
@@ -345,13 +345,13 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "5e5ad72e-a804-4646-9498-e13c389a6c38",
+                  "id": "ad8e0de2-54cf-4fbb-bbe7-c8428d815d57",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 403 Forbidden saat bukan admin', () => pm.response.to.have.status(403));",
                     "pm.test('Pesan penolakan peran tampil', () => pm.expect(pm.response.json().error).to.include('403'));"
                   ],
-                  "_lastExecutionId": "1558b1c2-47a1-4aa6-8249-3cc87db6d9d7"
+                  "_lastExecutionId": "6f3a66f4-8b77-46be-8161-814fceca4624"
                 }
               }
             ]
@@ -360,11 +360,11 @@
         "event": []
       },
       {
-        "id": "01677ca7-f20f-4a3f-9733-85de1457539b",
+        "id": "16c0ea96-0093-464b-9379-ffffe39c29db",
         "name": "02. Modul Signal, SMC & Risk Analysis",
         "item": [
           {
-            "id": "ab8561d4-d0f4-42ea-a227-9a8c0f71d82f",
+            "id": "cc0bc664-6efb-4d18-88e9-81b32ac23521",
             "name": "02.1 GET /api/signal - Sinyal Aktif MT5 XAUUSD (Positive + Defect Check BUG-01)",
             "request": {
               "url": {
@@ -390,7 +390,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "0065b506-c1c9-41f4-adb2-5df3aee9e962",
+                  "id": "14550760-30a7-4376-a591-14e113eddb28",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -401,13 +401,13 @@
                     "  pm.expect(pm.response.json().entry_price).to.be.above(3000);",
                     "});"
                   ],
-                  "_lastExecutionId": "f5cc47e9-5f2a-41a9-bea9-b8d5c63db43e"
+                  "_lastExecutionId": "7e234a6b-53d2-4a56-b5ae-a143e793521a"
                 }
               }
             ]
           },
           {
-            "id": "03ad51b9-d0a4-4d2f-ab1f-2493946da3bc",
+            "id": "280e34b1-77db-42a5-8e8c-d5f881a8be36",
             "name": "02.2 POST /api/signal - Method Tidak Diizinkan (Negative 405 + Defect Check BUG-10)",
             "request": {
               "url": {
@@ -428,18 +428,18 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "7d1abdd9-122d-4b03-95e3-718092e416f1",
+                  "id": "b295bd8f-de7b-4b04-ae48-33fdb77911bb",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('[BUG-10] Endpoint /api/signal harus menolak method POST dengan 405', () => pm.response.to.have.status(405));"
                   ],
-                  "_lastExecutionId": "6cb1be6f-2ae1-46e0-830a-0d256f684815"
+                  "_lastExecutionId": "e082c584-f45c-407d-ac8c-904ef3b9cbd4"
                 }
               }
             ]
           },
           {
-            "id": "e27f39a6-e0c5-4335-aebb-aa3edc16aa01",
+            "id": "867437a0-d422-4a73-b20f-12ad50ad1cc6",
             "name": "02.3 POST /api/smc/analyze - Deteksi BOS Bullish (Positive)",
             "request": {
               "url": {
@@ -471,7 +471,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "58eb6534-b6d9-4493-9f3b-8d1a8babb3bd",
+                  "id": "24772357-4397-4bd9-985d-0654c85d2f76",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -485,13 +485,13 @@
                     "  pm.expect(res.data.confidence).to.eql(90);",
                     "});"
                   ],
-                  "_lastExecutionId": "1b445db5-b936-4615-879e-a508222578c5"
+                  "_lastExecutionId": "8a933676-9a54-4a78-a2f4-ed3dbf6fa606"
                 }
               }
             ]
           },
           {
-            "id": "2ca094b5-8f7f-4018-bba0-e7e868a09c34",
+            "id": "142d2a67-4bb7-4028-b60c-f5bfd86471a0",
             "name": "02.4 POST /api/smc/analyze - Kurang dari 5 Candle BVA (Negative 422)",
             "request": {
               "url": {
@@ -523,19 +523,19 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "93a67a47-9823-4b7f-a2b1-b939dd980c5d",
+                  "id": "c7686b8d-357c-4581-848a-1af14e464aaf",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 422 saat jumlah candle < 5', () => pm.response.to.have.status(422));",
                     "pm.test('Pesan minimal 5 candle tampil', () => pm.expect(pm.response.json().error).to.include('5 candle'));"
                   ],
-                  "_lastExecutionId": "8d986bc3-1be5-46b6-9d9b-3401ae57507f"
+                  "_lastExecutionId": "f9812002-1025-4fa5-8a87-b3fe7736ef79"
                 }
               }
             ]
           },
           {
-            "id": "15afb215-69cf-40e0-a1c9-7e67a3fa9d8b",
+            "id": "c23ac6d6-1c58-42b3-bf72-669800fe5d3c",
             "name": "02.5 POST /api/risk/calculate - Hitung Lot Standar (Positive)",
             "request": {
               "url": {
@@ -567,7 +567,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "5a4a476d-818f-4105-a7c0-5953cf44213a",
+                  "id": "67c729b9-b542-4ee4-9c8f-90c10d1640b5",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -577,13 +577,13 @@
                     "  pm.expect(d.lotSize).to.eql('0.02');",
                     "});"
                   ],
-                  "_lastExecutionId": "0c79fb44-98f6-4a10-9bb4-2be5b733838b"
+                  "_lastExecutionId": "c0394389-fde1-4b32-9635-20b553c1fc0c"
                 }
               }
             ]
           },
           {
-            "id": "845dc724-c898-4623-8381-a2b9efc47ad9",
+            "id": "6a6af37d-e0fc-47bb-9ec0-ed7c13ae5563",
             "name": "02.6 POST /api/risk/calculate - Risiko > 100% (Negative 400 + Defect Check BUG-04)",
             "request": {
               "url": {
@@ -615,18 +615,18 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "a8dbe044-72ed-472a-9cbb-3139c92b4d8a",
+                  "id": "b20f43cd-c987-4a20-ac17-d27c7f32d6ef",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('[BUG-04] Risiko 150% wajib ditolak dengan status 400 Bad Request', () => pm.response.to.have.status(400));"
                   ],
-                  "_lastExecutionId": "f998036e-61f7-4c13-aa39-e706635950c6"
+                  "_lastExecutionId": "6dce5311-764a-4b13-924e-1b99365cfd3b"
                 }
               }
             ]
           },
           {
-            "id": "0260dcfe-dc80-4c6d-b578-bce993164092",
+            "id": "eaa8f576-5b02-433a-8744-94e503406601",
             "name": "02.7 GET /api/market/pivot - Hitung Pivot Harian (Positive)",
             "request": {
               "url": {
@@ -665,7 +665,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "94e125b3-489c-4d3f-bcbf-6cb65012f82d",
+                  "id": "49f51dc6-f1d7-4304-91f1-55b2a65667c8",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -676,13 +676,13 @@
                     "  pm.expect(d.s1).to.be.below(d.pivot);",
                     "});"
                   ],
-                  "_lastExecutionId": "40fc2e0e-3a4c-4804-aa85-89231ee211eb"
+                  "_lastExecutionId": "6e7d7553-6c53-4d80-8dbf-49f8e7903499"
                 }
               }
             ]
           },
           {
-            "id": "ffdc3f75-c47d-4581-8b10-c95d0e3ce69d",
+            "id": "2df68261-5676-4b6e-8b22-ff7152ffde3f",
             "name": "02.8 GET /api/market/pivot - Low > High (Negative 400 + Defect Check BUG-11)",
             "request": {
               "url": {
@@ -717,12 +717,12 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "ce525758-1b7a-4a25-b6ce-94001816bfa4",
+                  "id": "6a7ce4cd-e4a8-4d95-9864-7582e7edcb16",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('[BUG-11] Low lebih besar dari High wajib ditolak dengan 400', () => pm.response.to.have.status(400));"
                   ],
-                  "_lastExecutionId": "12e17556-6384-49de-bf6c-ce484b2c0ff9"
+                  "_lastExecutionId": "ecd61ad5-7ad8-468f-ad87-c64c688dd753"
                 }
               }
             ]
@@ -731,11 +731,11 @@
         "event": []
       },
       {
-        "id": "3addebb3-629a-4dca-b881-3be2d62dad72",
+        "id": "df898878-aa67-4323-8800-402a9aa04fdf",
         "name": "03. Modul Calendar, Proxy & AssetLinks",
         "item": [
           {
-            "id": "e7b9567b-f5aa-46d2-a25c-e5934df3abb0",
+            "id": "34b9ecab-8c43-4733-8187-2fb69ac8c196",
             "name": "03.1 GET /api/calendar - Event Kalender & GDP 4.3% (Positive)",
             "request": {
               "url": {
@@ -756,7 +756,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "66c28b5b-9979-44d3-abad-3884a52952d9",
+                  "id": "d7ae2269-6fdc-4a89-baa9-dae39a4716ca",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -767,13 +767,13 @@
                     "  pm.expect(json.events.gdp.direction_mt5).to.eql('SELL');",
                     "});"
                   ],
-                  "_lastExecutionId": "a510d753-f693-436e-a5ee-b79c7bf47df0"
+                  "_lastExecutionId": "b24808cf-4e4f-43b8-a34c-885562d014f2"
                 }
               }
             ]
           },
           {
-            "id": "a837eec8-c8e6-4bb4-ad5e-f3348e24c817",
+            "id": "350eb4f2-902b-420a-baa5-4b99b0bd6137",
             "name": "03.2 DELETE /api/calendar - Method Invalid (Negative 405 + Defect Check BUG-10b)",
             "request": {
               "url": {
@@ -794,18 +794,18 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "1022bd56-2806-4765-8de7-b677deb3a38b",
+                  "id": "8ad2632a-33b2-4afa-8d4a-b4808705227c",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('[BUG-10b] Endpoint /api/calendar harus menolak DELETE dengan 405', () => pm.response.to.have.status(405));"
                   ],
-                  "_lastExecutionId": "f0dd9197-dbac-428d-b591-ac0f4609dc76"
+                  "_lastExecutionId": "3457a1c2-45e9-4db2-b45b-1d99f92fb011"
                 }
               }
             ]
           },
           {
-            "id": "46a88010-bda3-4966-b9f6-df078c701e62",
+            "id": "785c6037-e28d-4b08-bbf0-643a458057c1",
             "name": "03.3 GET /api/proxy?ticker=OANDA:XAUUSD - Feed Proxy Valid (Positive)",
             "request": {
               "url": {
@@ -831,7 +831,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "984a6bf3-6dd4-4aac-89bf-9113fbe0ca76",
+                  "id": "ed3f89dc-1645-487f-a8f7-f94899e686f8",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -841,13 +841,13 @@
                     "  pm.expect(json.data[0].d[0]).to.be.a('number').above(3000);",
                     "});"
                   ],
-                  "_lastExecutionId": "52efcf53-0314-4818-a991-9d9e6ce1669c"
+                  "_lastExecutionId": "a14cbae3-9957-442d-8b84-f3d06c6caef4"
                 }
               }
             ]
           },
           {
-            "id": "bb8c072e-05c4-4cbf-9f0b-67378d72e888",
+            "id": "20840977-6900-4b92-8b60-bdffadd57994",
             "name": "03.4 GET /api/proxy?ticker=UNKNOWN:XYZ - Ticker Ilegal (Negative 400 + Defect Check BUG-05)",
             "request": {
               "url": {
@@ -873,18 +873,18 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "8e9a57a5-2e3c-4862-9c29-e4adfe475c44",
+                  "id": "5e4d788a-0549-4c8f-9396-ea177b6bccc4",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('[BUG-05] Ticker tidak terdaftar dalam whitelist wajib ditolak dengan 400', () => pm.response.to.have.status(400));"
                   ],
-                  "_lastExecutionId": "918d43b5-04ae-4825-b694-e68846c76b41"
+                  "_lastExecutionId": "322a51ea-f72a-47c4-9eac-bdae12277472"
                 }
               }
             ]
           },
           {
-            "id": "a6f8429e-1e40-4e25-9178-590371803fc2",
+            "id": "ffb242a6-a982-4e80-9730-cd6ea961c046",
             "name": "03.5 GET /.well-known/assetlinks.json - TWA Digital Asset Links (Positive)",
             "request": {
               "url": {
@@ -905,7 +905,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "e50610a0-44fa-4297-b92c-ec04d47882c7",
+                  "id": "fd9bfa74-1d75-4f7d-b052-4b7b73acfb1b",
                   "type": "text/javascript",
                   "exec": [
                     "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -915,7 +915,7 @@
                     "  pm.expect(arr[0].target.package_name).to.eql('app.vercel.smarttradezonesignal.twa');",
                     "});"
                   ],
-                  "_lastExecutionId": "aeb6bb03-e2ad-4f14-b4ef-a9e36d67324e"
+                  "_lastExecutionId": "d588b21c-d381-4d28-b7b2-c2860b08388a"
                 }
               }
             ]
@@ -924,11 +924,11 @@
         "event": []
       },
       {
-        "id": "14c54930-c85d-4e72-9cc9-fb76b7a78bc1",
+        "id": "7d0139b7-70c6-4c8b-9519-5b5bded4377d",
         "name": "04. Data-Driven EP & BVA Suite",
         "item": [
           {
-            "id": "9a5edc4c-9039-4b56-b113-6965a23a5097",
+            "id": "776c606b-0ba2-4082-baa1-01a24d5a8994",
             "name": "04.1 Data-Driven POST /api/auth/register (EP & BVA Password 7/8/20/21)",
             "request": {
               "url": {
@@ -960,7 +960,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "02f3565c-c45a-4da4-ac23-450cb6180448",
+                  "id": "8bcdd6ed-f892-4fc3-8722-5d4a4f18af4f",
                   "type": "text/javascript",
                   "exec": [
                     "const rawExp = pm.iterationData.get('expected_reg_status');",
@@ -976,7 +976,7 @@
             ]
           },
           {
-            "id": "24dfe616-4b45-4d3e-9b7f-41f4454130e3",
+            "id": "0a0f1289-7252-4aa1-84eb-caf579488f25",
             "name": "04.2 Data-Driven POST /api/risk/calculate (EP & BVA Saldo/Risk/SL)",
             "request": {
               "url": {
@@ -1008,7 +1008,7 @@
               {
                 "listen": "test",
                 "script": {
-                  "id": "bf7065ee-db55-4c26-8597-c3b2a6834472",
+                  "id": "bccd0f41-a4e5-4bbf-a5c4-da16f2a4feff",
                   "type": "text/javascript",
                   "exec": [
                     "const rawExp = pm.iterationData.get('expected_risk_status');",
@@ -1067,7 +1067,7 @@
       },
       {
         "type": "any",
-        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEwMDEsImVtYWlsIjoiZmlrcmkudGVzdGVyQHNtYXJ0dHJhZGUubG9jYWwiLCJmdWxsTmFtZSI6IkZpa3JpIEFkYW0iLCJyb2xlIjoidmlwX3RyYWRlciIsInRpZXIiOiJWSVAiLCJpYXQiOjE3OTYyMjM1NzcsImV4cCI6MTc5NjIyNzE3N30.FJvdSd3GaF_bAG9c3-HJgbybpfv8cuLMksR5yRjJOe0",
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEwMDEsImVtYWlsIjoiZmlrcmkudGVzdGVyQHNtYXJ0dHJhZGUubG9jYWwiLCJmdWxsTmFtZSI6IkZpa3JpIEFkYW0iLCJyb2xlIjoidmlwX3RyYWRlciIsInRpZXIiOiJWSVAiLCJpYXQiOjE3OTc5NTQ0MjEsImV4cCI6MTc5Nzk1ODAyMX0.o5RdvNIQGw7imGF1e1uipzTwE5ub6xw5Wu1G1YGo3B8",
         "key": "token"
       },
       {
@@ -1108,7 +1108,7 @@
     ]
   },
   "globals": {
-    "id": "04bceacb-572e-4328-809c-e0a396562e3f",
+    "id": "fde365bf-e089-444d-9293-83fc778759ac",
     "values": []
   },
   "run": {
@@ -1160,10 +1160,10 @@
       }
     },
     "timings": {
-      "responseAverage": 3.5714285714285716,
+      "responseAverage": 3.380952380952381,
       "responseMin": 1,
-      "responseMax": 29,
-      "responseSd": 6.381307737084472,
+      "responseMax": 27,
+      "responseSd": 5.834839455711089,
       "dnsAverage": 0,
       "dnsMin": 0,
       "dnsMax": 0,
@@ -1172,8 +1172,8 @@
       "firstByteMin": 0,
       "firstByteMax": 0,
       "firstByteSd": 0,
-      "started": 1796223577605,
-      "completed": 1796223578904
+      "started": 1797954421611,
+      "completed": 1797954422856
     },
     "executions": [
       {
@@ -1186,11 +1186,11 @@
           "eof": false,
           "bof": true,
           "cr": false,
-          "ref": "ebe3ab34-ff52-4a13-89ed-6de8c8dc0600",
-          "httpRequestId": "710839fb-4200-4205-a0b3-68c0cabd8833"
+          "ref": "ff60db1b-ffb8-4c79-a256-8ec8d41172e8",
+          "httpRequestId": "3f70c430-6446-43f1-8a74-09c67e9ed349"
         },
         "item": {
-          "id": "9cb8c8b7-56df-4b01-adf6-3f1569ccb62c",
+          "id": "fbe65e7b-3e24-455a-aeb0-d5405e1d1dd7",
           "name": "01.1 GET /api/health - Cek Status Staging Server (Positive)",
           "request": {
             "url": {
@@ -1211,7 +1211,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "54147556-0aef-4616-8bdc-b4245bfe9974",
+                "id": "3fdcb30a-aa95-4297-88f0-79dcbe5b48d6",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code harus 200 OK', () => pm.response.to.have.status(200));",
@@ -1220,7 +1220,7 @@
                   "pm.test('Respons sesuai JSON Schema Health', () => pm.response.to.have.jsonSchema(schema));",
                   "pm.test('Status service ok', () => pm.expect(pm.response.json().status).to.eql('ok'));"
                 ],
-                "_lastExecutionId": "0c25afd4-72a8-4dd8-a760-339ce702e33e"
+                "_lastExecutionId": "d712063c-1041-43a9-a444-4149e5e24293"
               }
             }
           ]
@@ -1260,7 +1260,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "65fdbc33-5f0b-4bdf-989c-7f71552d03bf",
+              "value": "69d4fcce-573b-4f6f-a67e-fa7782283824",
               "system": true
             },
             {
@@ -1282,7 +1282,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "be88a771-378c-41ac-adbd-74053d917732",
+          "id": "c7589309-eac6-4837-b3f8-2c598651a544",
           "status": "OK",
           "code": 200,
           "header": [
@@ -1296,7 +1296,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:59:37 GMT"
+              "value": "Tue, 22 Dec 2026 15:47:01 GMT"
             },
             {
               "key": "Connection",
@@ -1498,31 +1498,31 @@
               49,
               50,
               45,
-              48,
+              50,
               50,
               84,
               49,
-              52,
-              58,
               53,
-              57,
               58,
-              51,
+              52,
               55,
+              58,
+              48,
+              49,
               46,
               54,
-              51,
-              54,
+              52,
+              50,
               90,
               34,
               125
             ]
           },
           "cookie": [],
-          "responseTime": 29,
+          "responseTime": 27,
           "responseSize": 202
         },
-        "id": "9cb8c8b7-56df-4b01-adf6-3f1569ccb62c",
+        "id": "fbe65e7b-3e24-455a-aeb0-d5405e1d1dd7",
         "assertions": [
           {
             "assertion": "Status code harus 200 OK",
@@ -1544,15 +1544,15 @@
       },
       {
         "cursor": {
-          "ref": "e391b01f-2eba-4d96-89a2-00572483727f",
+          "ref": "a6cfefa2-fa16-4950-a399-d5bf456d0812",
           "length": 21,
           "cycles": 1,
           "position": 1,
           "iteration": 0,
-          "httpRequestId": "decf2c9e-1f31-474d-85f7-3d95d3d45c1a"
+          "httpRequestId": "5d52922e-e464-4d4a-9bb9-e1dfcb2bdf5c"
         },
         "item": {
-          "id": "dc712bd5-f21a-4413-830e-75929ae1b2a0",
+          "id": "a9535e5d-c4b2-4fbd-b234-7028e572cc0c",
           "name": "01.2 POST /api/auth/register - Daftar User Valid (Positive)",
           "request": {
             "url": {
@@ -1584,7 +1584,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "bcaa53d2-9ef4-426e-83b3-64069d6ce6c4",
+                "id": "e0940361-f8d9-4427-b6db-ff0745cbac99",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code 201 Created', () => pm.response.to.have.status(201));",
@@ -1596,7 +1596,7 @@
                   "  pm.expect(json.data.email).to.eql('new.trader@smarttrade.local');",
                   "});"
                 ],
-                "_lastExecutionId": "f2d05a27-2264-4b5a-919a-d3f40b4bc56b"
+                "_lastExecutionId": "bd8b63ff-5146-4fba-8588-4e266f8ccb46"
               }
             }
           ]
@@ -1641,7 +1641,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "3c7e58cb-c34e-4636-b851-75f73930cbd1",
+              "value": "82e97e55-5b11-42b4-9794-0cff319bd3ab",
               "system": true
             },
             {
@@ -1672,7 +1672,7 @@
           }
         },
         "response": {
-          "id": "d1723247-dfc9-403a-bad0-7c574a09c71d",
+          "id": "fd9eb100-062c-43cf-87e1-ea588834fc1e",
           "status": "Created",
           "code": 201,
           "header": [
@@ -1690,7 +1690,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:59:37 GMT"
+              "value": "Tue, 22 Dec 2026 15:47:01 GMT"
             },
             {
               "key": "Connection",
@@ -1902,10 +1902,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 2,
+          "responseTime": 3,
           "responseSize": 191
         },
-        "id": "dc712bd5-f21a-4413-830e-75929ae1b2a0",
+        "id": "a9535e5d-c4b2-4fbd-b234-7028e572cc0c",
         "assertions": [
           {
             "assertion": "Status code 201 Created",
@@ -1923,15 +1923,15 @@
       },
       {
         "cursor": {
-          "ref": "41f7dc0a-dc82-43e3-b246-3c0606cbe8a9",
+          "ref": "eaeabc7e-1108-4a77-8af0-a1df33bce37e",
           "length": 21,
           "cycles": 1,
           "position": 2,
           "iteration": 0,
-          "httpRequestId": "aaf40d50-4c89-4ce8-be4a-1c49b65a496a"
+          "httpRequestId": "412ed172-acb7-4266-a8e3-051dbfa70266"
         },
         "item": {
-          "id": "253c484b-c7b6-4ff7-a2ca-423df4312294",
+          "id": "3e791395-d52b-463b-8a9d-4edc1fac5b2b",
           "name": "01.3 POST /api/auth/register - Email Duplikat (Negative 409)",
           "request": {
             "url": {
@@ -1963,13 +1963,13 @@
             {
               "listen": "test",
               "script": {
-                "id": "1a737811-1f51-41bf-8fd4-1f202c86e780",
+                "id": "ebd745bb-490d-43fe-8292-373e24f21dfe",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code 409 Conflict untuk email duplikat', () => pm.response.to.have.status(409));",
                   "pm.test('Pesan error status error', () => pm.expect(pm.response.json().status).to.eql('error'));"
                 ],
-                "_lastExecutionId": "35702399-18fb-4192-965d-132e9233a4e6"
+                "_lastExecutionId": "89ba53be-d691-4e03-81ad-e0ef712f2f2d"
               }
             }
           ]
@@ -2014,7 +2014,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "14182c1f-c23e-48e4-b768-3ff7a11b7658",
+              "value": "25df5a2d-0b8c-4057-b859-9d7e0821d9f3",
               "system": true
             },
             {
@@ -2045,7 +2045,7 @@
           }
         },
         "response": {
-          "id": "a6736c88-56bb-4c57-9e3b-b99ca46cf4fa",
+          "id": "40bdd60a-d438-479a-9e62-bde95e0bd611",
           "status": "Conflict",
           "code": 409,
           "header": [
@@ -2063,7 +2063,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:59:37 GMT"
+              "value": "Tue, 22 Dec 2026 15:47:01 GMT"
             },
             {
               "key": "Connection",
@@ -2145,10 +2145,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 3,
+          "responseTime": 2,
           "responseSize": 61
         },
-        "id": "253c484b-c7b6-4ff7-a2ca-423df4312294",
+        "id": "3e791395-d52b-463b-8a9d-4edc1fac5b2b",
         "assertions": [
           {
             "assertion": "Status code 409 Conflict untuk email duplikat",
@@ -2162,15 +2162,15 @@
       },
       {
         "cursor": {
-          "ref": "dfbf4b0a-9221-48ee-9d7b-c9093179fd2f",
+          "ref": "f18746c3-ee5f-451f-a7d1-3f7806e73b3e",
           "length": 21,
           "cycles": 1,
           "position": 3,
           "iteration": 0,
-          "httpRequestId": "8ea35faf-1e14-42d2-a43c-40c8bbc4eeaa"
+          "httpRequestId": "bfc9327e-919c-4c6a-a2e3-51dc7bb6bfac"
         },
         "item": {
-          "id": "f054379b-a6ca-4dba-9ecf-565b146d3acf",
+          "id": "4b49cb7f-b200-48bd-bdc7-f92d8b097a66",
           "name": "01.4 POST /api/auth/login - Login & Request Chaining Token (Positive)",
           "request": {
             "url": {
@@ -2202,7 +2202,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "2af9992d-9461-4d6d-a5aa-f7b092a2b539",
+                "id": "b65d90b0-7382-4b09-a636-c47ca8a1b546",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -2215,7 +2215,7 @@
                   "  pm.environment.set('token', res.token);",
                   "});"
                 ],
-                "_lastExecutionId": "390b8bbd-1783-4efb-861a-ed00c0533989"
+                "_lastExecutionId": "a8a20292-39f4-45a5-9d30-d9cc9938e3b7"
               }
             }
           ]
@@ -2260,7 +2260,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "346dcf41-230a-49c9-84b7-686ca3596918",
+              "value": "735ea5f5-9f02-4520-9380-6f52d691ac5b",
               "system": true
             },
             {
@@ -2291,7 +2291,7 @@
           }
         },
         "response": {
-          "id": "ad2d977e-46a7-4e94-9da2-55575a10c5b7",
+          "id": "31f43ab3-76c7-4bae-a0d2-456fcdda90e6",
           "status": "OK",
           "code": 200,
           "header": [
@@ -2309,7 +2309,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:59:37 GMT"
+              "value": "Tue, 22 Dec 2026 15:47:01 GMT"
             },
             {
               "key": "Connection",
@@ -2551,15 +2551,15 @@
               51,
               79,
               84,
-              89,
-              121,
+              99,
+              53,
+              78,
+              84,
+              81,
+              48,
               77,
               106,
-              77,
-              49,
-              78,
-              122,
-              99,
+              69,
               115,
               73,
               109,
@@ -2574,60 +2574,60 @@
               99,
               53,
               78,
-              106,
-              73,
-              121,
-              78,
               122,
-              69,
-              51,
-              78,
-              51,
+              107,
+              49,
+              79,
+              68,
+              65,
+              121,
+              77,
+              88,
               48,
               46,
-              70,
-              74,
-              118,
-              100,
-              83,
-              100,
-              51,
-              71,
-              97,
-              70,
-              95,
-              98,
-              65,
-              71,
-              57,
-              99,
-              51,
-              45,
-              72,
-              74,
-              103,
-              98,
-              121,
-              98,
-              112,
-              102,
-              118,
-              56,
-              99,
-              117,
-              76,
-              77,
-              107,
-              115,
-              82,
+              111,
               53,
-              121,
               82,
-              106,
-              74,
-              79,
+              100,
+              118,
+              78,
+              73,
+              81,
+              71,
+              119,
+              55,
+              105,
+              109,
+              71,
+              70,
+              49,
               101,
-              48,
+              49,
+              117,
+              105,
+              112,
+              122,
+              84,
+              119,
+              69,
+              53,
+              117,
+              98,
+              54,
+              120,
+              119,
+              53,
+              87,
+              117,
+              49,
+              71,
+              49,
+              89,
+              71,
+              111,
+              51,
+              66,
+              56,
               34,
               44,
               34,
@@ -2790,7 +2790,7 @@
           "responseTime": 2,
           "responseSize": 457
         },
-        "id": "f054379b-a6ca-4dba-9ecf-565b146d3acf",
+        "id": "4b49cb7f-b200-48bd-bdc7-f92d8b097a66",
         "assertions": [
           {
             "assertion": "Status code 200 OK",
@@ -2812,15 +2812,15 @@
       },
       {
         "cursor": {
-          "ref": "f61e7717-8461-4d17-9f1b-ba5b793d0b2b",
+          "ref": "ac26e67e-3d38-4fc4-8f24-ed2b5687d8ec",
           "length": 21,
           "cycles": 1,
           "position": 4,
           "iteration": 0,
-          "httpRequestId": "dc823583-e011-41c6-98fd-2418f022cfd7"
+          "httpRequestId": "1cae56e8-5c45-4c91-bd76-8bb57928dd71"
         },
         "item": {
-          "id": "36e065e6-424b-48b8-9161-412ddfb36339",
+          "id": "11dcb012-465d-41cb-bc28-9641ebaf41f6",
           "name": "01.5 POST /api/auth/login - Password Salah (Negative 401)",
           "request": {
             "url": {
@@ -2852,13 +2852,13 @@
             {
               "listen": "test",
               "script": {
-                "id": "16fee11f-4a10-4489-a788-3fefa96cf0ea",
+                "id": "d9cc427e-26f1-4338-bb81-e4bdfcddbfaa",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code 401 Unauthorized', () => pm.response.to.have.status(401));",
                   "pm.test('Respons memuat field error', () => pm.expect(pm.response.json().error).to.be.a('string'));"
                 ],
-                "_lastExecutionId": "b7805e6d-28d8-4f7c-89ee-b737877920e2"
+                "_lastExecutionId": "30216d7b-6e1c-4723-8901-d5efecf55fe6"
               }
             }
           ]
@@ -2903,7 +2903,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "dc20dbe3-fdf0-43ae-927e-e36063936ceb",
+              "value": "2f1d1cf3-f287-4bf0-9d1a-7366192da366",
               "system": true
             },
             {
@@ -2934,7 +2934,7 @@
           }
         },
         "response": {
-          "id": "b0696d47-a2ec-4a50-8717-98f04f5416c1",
+          "id": "dc24580a-3984-4ad5-ad02-fef2878afb6e",
           "status": "Unauthorized",
           "code": 401,
           "header": [
@@ -2952,7 +2952,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:59:37 GMT"
+              "value": "Tue, 22 Dec 2026 15:47:01 GMT"
             },
             {
               "key": "Connection",
@@ -3030,10 +3030,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 2,
+          "responseTime": 1,
           "responseSize": 57
         },
-        "id": "36e065e6-424b-48b8-9161-412ddfb36339",
+        "id": "11dcb012-465d-41cb-bc28-9641ebaf41f6",
         "assertions": [
           {
             "assertion": "Status code 401 Unauthorized",
@@ -3047,15 +3047,15 @@
       },
       {
         "cursor": {
-          "ref": "135b7a5c-fe29-46a2-860d-af27c550cb36",
+          "ref": "291484b9-21fd-402a-ae1d-7118802b3147",
           "length": 21,
           "cycles": 1,
           "position": 5,
           "iteration": 0,
-          "httpRequestId": "15508f27-9a66-4dc7-b4ab-6c322cba79d5"
+          "httpRequestId": "ddad2886-8c8a-4784-adee-781b23857469"
         },
         "item": {
-          "id": "b380fdd7-f1c6-406d-b1f3-ac45095b3ac9",
+          "id": "d69c76bd-8d25-4e9c-b83a-a668178d1dd3",
           "name": "01.6 GET /api/auth/profile - Chained Token Profil (Positive)",
           "request": {
             "url": {
@@ -3083,7 +3083,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "017f258b-b605-4494-b211-0277bf265471",
+                "id": "2f1e4d25-bf22-45b1-8c9c-bf03fa70fe12",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code 200 OK dengan Chained Bearer Token', () => pm.response.to.have.status(200));",
@@ -3093,7 +3093,7 @@
                   "  pm.expect(d.tier).to.eql('VIP');",
                   "});"
                 ],
-                "_lastExecutionId": "4a15813a-66d4-4f36-9cfd-02240cc5b141"
+                "_lastExecutionId": "db6458d7-e75f-42fa-a092-0d8223e08a36"
               }
             }
           ]
@@ -3119,7 +3119,7 @@
           "header": [
             {
               "key": "Authorization",
-              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEwMDEsImVtYWlsIjoiZmlrcmkudGVzdGVyQHNtYXJ0dHJhZGUubG9jYWwiLCJmdWxsTmFtZSI6IkZpa3JpIEFkYW0iLCJyb2xlIjoidmlwX3RyYWRlciIsInRpZXIiOiJWSVAiLCJpYXQiOjE3OTYyMjM1NzcsImV4cCI6MTc5NjIyNzE3N30.FJvdSd3GaF_bAG9c3-HJgbybpfv8cuLMksR5yRjJOe0"
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEwMDEsImVtYWlsIjoiZmlrcmkudGVzdGVyQHNtYXJ0dHJhZGUubG9jYWwiLCJmdWxsTmFtZSI6IkZpa3JpIEFkYW0iLCJyb2xlIjoidmlwX3RyYWRlciIsInRpZXIiOiJWSVAiLCJpYXQiOjE3OTc5NTQ0MjEsImV4cCI6MTc5Nzk1ODAyMX0.o5RdvNIQGw7imGF1e1uipzTwE5ub6xw5Wu1G1YGo3B8"
             },
             {
               "key": "User-Agent",
@@ -3138,7 +3138,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "f1ac7d47-1d7a-436e-870e-2a053f77982a",
+              "value": "3b79b614-98a9-45e4-98e9-67fbc95a9db1",
               "system": true
             },
             {
@@ -3160,7 +3160,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "4a03cf9e-054f-4d44-9215-3f1cc9e2f3fe",
+          "id": "286ed694-5bad-4acf-b807-921329469150",
           "status": "OK",
           "code": 200,
           "header": [
@@ -3178,7 +3178,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
+              "value": "Tue, 22 Dec 2026 15:47:01 GMT"
             },
             {
               "key": "Connection",
@@ -3335,10 +3335,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 2,
+          "responseTime": 1,
           "responseSize": 136
         },
-        "id": "b380fdd7-f1c6-406d-b1f3-ac45095b3ac9",
+        "id": "d69c76bd-8d25-4e9c-b83a-a668178d1dd3",
         "assertions": [
           {
             "assertion": "Status code 200 OK dengan Chained Bearer Token",
@@ -3352,15 +3352,15 @@
       },
       {
         "cursor": {
-          "ref": "878b10ec-7e72-46b7-9211-af82020275fe",
+          "ref": "da1c7d46-9a12-44f4-878d-ed4c604a811b",
           "length": 21,
           "cycles": 1,
           "position": 6,
           "iteration": 0,
-          "httpRequestId": "a0c69ac6-8e76-4737-bacf-767232305339"
+          "httpRequestId": "0fbf7c43-c3bc-4276-822d-e71509d28464"
         },
         "item": {
-          "id": "b3fe10b8-9bd5-4e44-8969-76744f1d9169",
+          "id": "65494334-2306-43a4-b71d-69439bfe43c5",
           "name": "01.7 GET /api/auth/profile - Tanpa Token (Negative 401)",
           "request": {
             "url": {
@@ -3382,13 +3382,13 @@
             {
               "listen": "test",
               "script": {
-                "id": "f8e5b7b8-88c1-4197-9ea7-9fc39431d368",
+                "id": "ff08831f-8a36-4cf3-8815-e53e1e6facd1",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code 401 saat tanpa Authorization header', () => pm.response.to.have.status(401));",
                   "pm.test('Status respons error', () => pm.expect(pm.response.json().status).to.eql('error'));"
                 ],
-                "_lastExecutionId": "8c8d2993-7be3-4eb7-a87d-03e8d6c7aba8"
+                "_lastExecutionId": "b8da56d8-7fa2-4b0a-bc3d-c386d87acfac"
               }
             }
           ]
@@ -3429,7 +3429,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "6c69194a-c394-470f-ba62-5de17df93077",
+              "value": "11635ea5-385a-42c6-857b-2a6e45648200",
               "system": true
             },
             {
@@ -3451,7 +3451,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "11dc7405-463f-4e15-805e-1f98d9e7b622",
+          "id": "261af2b6-968c-45d2-a510-2b13a9f67847",
           "status": "Unauthorized",
           "code": 401,
           "header": [
@@ -3469,7 +3469,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
+              "value": "Tue, 22 Dec 2026 15:47:02 GMT"
             },
             {
               "key": "Connection",
@@ -3558,10 +3558,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 2,
+          "responseTime": 1,
           "responseSize": 68
         },
-        "id": "b3fe10b8-9bd5-4e44-8969-76744f1d9169",
+        "id": "65494334-2306-43a4-b71d-69439bfe43c5",
         "assertions": [
           {
             "assertion": "Status code 401 saat tanpa Authorization header",
@@ -3575,15 +3575,15 @@
       },
       {
         "cursor": {
-          "ref": "e343740f-e088-420b-9646-2a2bcb9c873a",
+          "ref": "d7838ca3-af27-48cb-90c1-7c495ad8b711",
           "length": 21,
           "cycles": 1,
           "position": 7,
           "iteration": 0,
-          "httpRequestId": "b03b8414-e148-4754-bbf2-5cb52ef74167"
+          "httpRequestId": "50b44061-c886-4ba7-8f0d-4a9760284c69"
         },
         "item": {
-          "id": "532cbeb3-f2b6-4108-b0b1-7f139352c322",
+          "id": "82ae0a45-7eb4-4cb9-8978-dea8bfdc6c99",
           "name": "01.8 GET /api/auth/profile?adminOnly=true - Akses Non-Admin (Negative 403)",
           "request": {
             "url": {
@@ -3616,13 +3616,13 @@
             {
               "listen": "test",
               "script": {
-                "id": "5e5ad72e-a804-4646-9498-e13c389a6c38",
+                "id": "ad8e0de2-54cf-4fbb-bbe7-c8428d815d57",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code 403 Forbidden saat bukan admin', () => pm.response.to.have.status(403));",
                   "pm.test('Pesan penolakan peran tampil', () => pm.expect(pm.response.json().error).to.include('403'));"
                 ],
-                "_lastExecutionId": "1558b1c2-47a1-4aa6-8249-3cc87db6d9d7"
+                "_lastExecutionId": "6f3a66f4-8b77-46be-8161-814fceca4624"
               }
             }
           ]
@@ -3653,7 +3653,7 @@
           "header": [
             {
               "key": "Authorization",
-              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEwMDEsImVtYWlsIjoiZmlrcmkudGVzdGVyQHNtYXJ0dHJhZGUubG9jYWwiLCJmdWxsTmFtZSI6IkZpa3JpIEFkYW0iLCJyb2xlIjoidmlwX3RyYWRlciIsInRpZXIiOiJWSVAiLCJpYXQiOjE3OTYyMjM1NzcsImV4cCI6MTc5NjIyNzE3N30.FJvdSd3GaF_bAG9c3-HJgbybpfv8cuLMksR5yRjJOe0"
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEwMDEsImVtYWlsIjoiZmlrcmkudGVzdGVyQHNtYXJ0dHJhZGUubG9jYWwiLCJmdWxsTmFtZSI6IkZpa3JpIEFkYW0iLCJyb2xlIjoidmlwX3RyYWRlciIsInRpZXIiOiJWSVAiLCJpYXQiOjE3OTc5NTQ0MjEsImV4cCI6MTc5Nzk1ODAyMX0.o5RdvNIQGw7imGF1e1uipzTwE5ub6xw5Wu1G1YGo3B8"
             },
             {
               "key": "User-Agent",
@@ -3672,7 +3672,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "3fe51bcd-99b8-4012-87d6-03612a3ca44a",
+              "value": "a2cf3064-11bc-4017-8f51-9b257afa1960",
               "system": true
             },
             {
@@ -3694,7 +3694,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "dd59a10e-6364-4e0c-b876-99734c750ee8",
+          "id": "1cfd1e32-978c-4aa3-b4c2-88458b6ceb25",
           "status": "Forbidden",
           "code": 403,
           "header": [
@@ -3712,7 +3712,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
+              "value": "Tue, 22 Dec 2026 15:47:02 GMT"
             },
             {
               "key": "Connection",
@@ -3823,7 +3823,7 @@
           "responseTime": 2,
           "responseSize": 87
         },
-        "id": "532cbeb3-f2b6-4108-b0b1-7f139352c322",
+        "id": "82ae0a45-7eb4-4cb9-8978-dea8bfdc6c99",
         "assertions": [
           {
             "assertion": "Status code 403 Forbidden saat bukan admin",
@@ -3837,15 +3837,15 @@
       },
       {
         "cursor": {
-          "ref": "f03785be-8892-41c5-81e0-3e6658b21c6a",
+          "ref": "9d8ec6c6-9db1-4b5f-97fb-99ff5a0bee82",
           "length": 21,
           "cycles": 1,
           "position": 8,
           "iteration": 0,
-          "httpRequestId": "72f4d6c4-59c2-4e45-9e34-66e001559e0d"
+          "httpRequestId": "8c6256f1-e8cb-4f18-aee4-ba9f5cd31ddb"
         },
         "item": {
-          "id": "ab8561d4-d0f4-42ea-a227-9a8c0f71d82f",
+          "id": "cc0bc664-6efb-4d18-88e9-81b32ac23521",
           "name": "02.1 GET /api/signal - Sinyal Aktif MT5 XAUUSD (Positive + Defect Check BUG-01)",
           "request": {
             "url": {
@@ -3871,7 +3871,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "0065b506-c1c9-41f4-adb2-5df3aee9e962",
+                "id": "14550760-30a7-4376-a591-14e113eddb28",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -3882,7 +3882,7 @@
                   "  pm.expect(pm.response.json().entry_price).to.be.above(3000);",
                   "});"
                 ],
-                "_lastExecutionId": "f5cc47e9-5f2a-41a9-bea9-b8d5c63db43e"
+                "_lastExecutionId": "7e234a6b-53d2-4a56-b5ae-a143e793521a"
               }
             }
           ]
@@ -3927,7 +3927,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "ebf21d63-d798-4969-810e-edea760f61f1",
+              "value": "e70caed1-25ce-419d-a187-c2d69d69e9d1",
               "system": true
             },
             {
@@ -3949,7 +3949,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "7250840e-684e-43ec-b1a1-0cc6ee552173",
+          "id": "d64286b3-e5cd-49ac-9178-4a14c83f0c52",
           "status": "OK",
           "code": 200,
           "header": [
@@ -3967,7 +3967,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
+              "value": "Tue, 22 Dec 2026 15:47:02 GMT"
             },
             {
               "key": "Connection",
@@ -3979,7 +3979,7 @@
             },
             {
               "key": "Content-Length",
-              "value": "348"
+              "value": "349"
             }
           ],
           "stream": {
@@ -4282,16 +4282,16 @@
               49,
               55,
               57,
-              54,
-              50,
-              50,
-              51,
-              53,
               55,
-              56,
+              57,
+              53,
+              52,
+              52,
               50,
-              48,
+              50,
+              49,
               51,
+              54,
               44,
               34,
               115,
@@ -4313,6 +4313,7 @@
               58,
               34,
               50,
+              50,
               47,
               49,
               50,
@@ -4324,22 +4325,22 @@
               44,
               32,
               50,
-              49,
+              50,
               46,
-              53,
-              57,
+              52,
+              55,
               46,
-              51,
-              56,
+              48,
+              50,
               34,
               125
             ]
           },
           "cookie": [],
-          "responseTime": 15,
-          "responseSize": 348
+          "responseTime": 13,
+          "responseSize": 349
         },
-        "id": "ab8561d4-d0f4-42ea-a227-9a8c0f71d82f",
+        "id": "cc0bc664-6efb-4d18-88e9-81b32ac23521",
         "assertions": [
           {
             "assertion": "Status code 200 OK",
@@ -4361,15 +4362,15 @@
       },
       {
         "cursor": {
-          "ref": "3a041a1c-4795-4dc5-be7b-9cd333fb6aba",
+          "ref": "46764bf8-a23b-4bbe-829a-5c2eed4feaad",
           "length": 21,
           "cycles": 1,
           "position": 9,
           "iteration": 0,
-          "httpRequestId": "62554faa-6bf9-4dc5-8f91-caba605cb838"
+          "httpRequestId": "25976361-f4ca-459a-bb33-eba2df95a53f"
         },
         "item": {
-          "id": "03ad51b9-d0a4-4d2f-ab1f-2493946da3bc",
+          "id": "280e34b1-77db-42a5-8e8c-d5f881a8be36",
           "name": "02.2 POST /api/signal - Method Tidak Diizinkan (Negative 405 + Defect Check BUG-10)",
           "request": {
             "url": {
@@ -4390,12 +4391,12 @@
             {
               "listen": "test",
               "script": {
-                "id": "7d1abdd9-122d-4b03-95e3-718092e416f1",
+                "id": "b295bd8f-de7b-4b04-ae48-33fdb77911bb",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('[BUG-10] Endpoint /api/signal harus menolak method POST dengan 405', () => pm.response.to.have.status(405));"
                 ],
-                "_lastExecutionId": "6cb1be6f-2ae1-46e0-830a-0d256f684815"
+                "_lastExecutionId": "e082c584-f45c-407d-ac8c-904ef3b9cbd4"
               }
             }
           ]
@@ -4435,7 +4436,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "c303a336-5a1f-4ab7-b5c3-9e6e1df54d22",
+              "value": "1d545d07-1986-4954-aa41-67b0990b8f98",
               "system": true
             },
             {
@@ -4462,7 +4463,7 @@
           "method": "POST"
         },
         "response": {
-          "id": "7e00ab27-c72e-4eb9-964f-c1c2b274e263",
+          "id": "9fcda00e-6a32-4f77-a1e7-33259a44890d",
           "status": "Method Not Allowed",
           "code": 405,
           "header": [
@@ -4480,7 +4481,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
+              "value": "Tue, 22 Dec 2026 15:47:02 GMT"
             },
             {
               "key": "Connection",
@@ -4562,10 +4563,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 1,
+          "responseTime": 2,
           "responseSize": 61
         },
-        "id": "03ad51b9-d0a4-4d2f-ab1f-2493946da3bc",
+        "id": "280e34b1-77db-42a5-8e8c-d5f881a8be36",
         "assertions": [
           {
             "assertion": "[BUG-10] Endpoint /api/signal harus menolak method POST dengan 405",
@@ -4575,15 +4576,15 @@
       },
       {
         "cursor": {
-          "ref": "5ce283cf-998f-4a5b-ac2d-4efab6352ed5",
+          "ref": "45ab2b4a-2e19-4662-aac4-7967d1f5a286",
           "length": 21,
           "cycles": 1,
           "position": 10,
           "iteration": 0,
-          "httpRequestId": "b6278a42-ae62-4b29-86bc-b9b52117c733"
+          "httpRequestId": "33bcd9ee-9466-43af-ae69-8c7930369847"
         },
         "item": {
-          "id": "e27f39a6-e0c5-4335-aebb-aa3edc16aa01",
+          "id": "867437a0-d422-4a73-b20f-12ad50ad1cc6",
           "name": "02.3 POST /api/smc/analyze - Deteksi BOS Bullish (Positive)",
           "request": {
             "url": {
@@ -4615,7 +4616,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "58eb6534-b6d9-4493-9f3b-8d1a8babb3bd",
+                "id": "24772357-4397-4bd9-985d-0654c85d2f76",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -4629,7 +4630,7 @@
                   "  pm.expect(res.data.confidence).to.eql(90);",
                   "});"
                 ],
-                "_lastExecutionId": "1b445db5-b936-4615-879e-a508222578c5"
+                "_lastExecutionId": "8a933676-9a54-4a78-a2f4-ed3dbf6fa606"
               }
             }
           ]
@@ -4674,7 +4675,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "678b2e2b-0d0d-4e12-b8d2-6335f859369d",
+              "value": "b2bf90c7-368c-49f6-8e96-712d7437a85b",
               "system": true
             },
             {
@@ -4705,7 +4706,7 @@
           }
         },
         "response": {
-          "id": "a55d707b-82b9-493d-8b18-f217bea25c4f",
+          "id": "0f6b59ba-88b1-4f74-949d-6afb4dca4f9c",
           "status": "OK",
           "code": 200,
           "header": [
@@ -4723,7 +4724,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
+              "value": "Tue, 22 Dec 2026 15:47:02 GMT"
             },
             {
               "key": "Connection",
@@ -4963,7 +4964,7 @@
           "responseTime": 2,
           "responseSize": 216
         },
-        "id": "e27f39a6-e0c5-4335-aebb-aa3edc16aa01",
+        "id": "867437a0-d422-4a73-b20f-12ad50ad1cc6",
         "assertions": [
           {
             "assertion": "Status code 200 OK",
@@ -4985,15 +4986,15 @@
       },
       {
         "cursor": {
-          "ref": "e3f778cf-46d7-4651-aca7-3f0d5fb268e0",
+          "ref": "b193cd89-d089-445c-b95f-40d05a95fefb",
           "length": 21,
           "cycles": 1,
           "position": 11,
           "iteration": 0,
-          "httpRequestId": "e399785f-a044-4088-9bae-d2c79b4eeb8a"
+          "httpRequestId": "2a489dca-879b-4db1-a8ff-55bbaf85e04a"
         },
         "item": {
-          "id": "2ca094b5-8f7f-4018-bba0-e7e868a09c34",
+          "id": "142d2a67-4bb7-4028-b60c-f5bfd86471a0",
           "name": "02.4 POST /api/smc/analyze - Kurang dari 5 Candle BVA (Negative 422)",
           "request": {
             "url": {
@@ -5025,13 +5026,13 @@
             {
               "listen": "test",
               "script": {
-                "id": "93a67a47-9823-4b7f-a2b1-b939dd980c5d",
+                "id": "c7686b8d-357c-4581-848a-1af14e464aaf",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code 422 saat jumlah candle < 5', () => pm.response.to.have.status(422));",
                   "pm.test('Pesan minimal 5 candle tampil', () => pm.expect(pm.response.json().error).to.include('5 candle'));"
                 ],
-                "_lastExecutionId": "8d986bc3-1be5-46b6-9d9b-3401ae57507f"
+                "_lastExecutionId": "f9812002-1025-4fa5-8a87-b3fe7736ef79"
               }
             }
           ]
@@ -5076,7 +5077,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "c8022b37-2018-416b-b7d8-821ae4245504",
+              "value": "b5a0041b-28d9-484a-9fb3-03b68623ce3c",
               "system": true
             },
             {
@@ -5107,7 +5108,7 @@
           }
         },
         "response": {
-          "id": "9ea59772-189c-4637-a5c4-fd88f64379ff",
+          "id": "d12d7b0d-5f1d-46c5-a9bf-a12b97732b63",
           "status": "Unprocessable Entity",
           "code": 422,
           "header": [
@@ -5125,7 +5126,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
+              "value": "Tue, 22 Dec 2026 15:47:02 GMT"
             },
             {
               "key": "Connection",
@@ -5235,10 +5236,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 1,
+          "responseTime": 2,
           "responseSize": 89
         },
-        "id": "2ca094b5-8f7f-4018-bba0-e7e868a09c34",
+        "id": "142d2a67-4bb7-4028-b60c-f5bfd86471a0",
         "assertions": [
           {
             "assertion": "Status code 422 saat jumlah candle < 5",
@@ -5252,15 +5253,15 @@
       },
       {
         "cursor": {
-          "ref": "7f53dacc-7025-4be2-b1b6-3558f984d9c5",
+          "ref": "1148e6fa-2320-4481-bb1d-fc83a9057589",
           "length": 21,
           "cycles": 1,
           "position": 12,
           "iteration": 0,
-          "httpRequestId": "4ef56513-e630-4a03-abfb-899850d80c04"
+          "httpRequestId": "fc3dd9f0-3d0c-455c-809f-10d4eadc6abe"
         },
         "item": {
-          "id": "15afb215-69cf-40e0-a1c9-7e67a3fa9d8b",
+          "id": "c23ac6d6-1c58-42b3-bf72-669800fe5d3c",
           "name": "02.5 POST /api/risk/calculate - Hitung Lot Standar (Positive)",
           "request": {
             "url": {
@@ -5292,7 +5293,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "5a4a476d-818f-4105-a7c0-5953cf44213a",
+                "id": "67c729b9-b542-4ee4-9c8f-90c10d1640b5",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -5302,7 +5303,7 @@
                   "  pm.expect(d.lotSize).to.eql('0.02');",
                   "});"
                 ],
-                "_lastExecutionId": "0c79fb44-98f6-4a10-9bb4-2be5b733838b"
+                "_lastExecutionId": "c0394389-fde1-4b32-9635-20b553c1fc0c"
               }
             }
           ]
@@ -5347,7 +5348,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "a09a7f25-af83-411f-82fe-e7daaf788b10",
+              "value": "ed54f8e4-81e4-44a9-9380-f14e71916cec",
               "system": true
             },
             {
@@ -5378,7 +5379,7 @@
           }
         },
         "response": {
-          "id": "d1d52465-46dd-4b2c-9489-cf6d80255b56",
+          "id": "fb757454-500e-4724-9aa2-6985a08d9765",
           "status": "OK",
           "code": 200,
           "header": [
@@ -5396,7 +5397,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
+              "value": "Tue, 22 Dec 2026 15:47:02 GMT"
             },
             {
               "key": "Connection",
@@ -5577,7 +5578,7 @@
           "responseTime": 1,
           "responseSize": 157
         },
-        "id": "15afb215-69cf-40e0-a1c9-7e67a3fa9d8b",
+        "id": "c23ac6d6-1c58-42b3-bf72-669800fe5d3c",
         "assertions": [
           {
             "assertion": "Status code 200 OK",
@@ -5591,15 +5592,15 @@
       },
       {
         "cursor": {
-          "ref": "2e7c1e28-781b-4174-b663-55abcd149f94",
+          "ref": "8f924db3-b0c7-4ef5-853d-bc1d6271af2c",
           "length": 21,
           "cycles": 1,
           "position": 13,
           "iteration": 0,
-          "httpRequestId": "bb88e061-e042-462e-918d-c70e3190db1e"
+          "httpRequestId": "03ce217d-580a-44af-a80f-52fd8f31192e"
         },
         "item": {
-          "id": "845dc724-c898-4623-8381-a2b9efc47ad9",
+          "id": "6a6af37d-e0fc-47bb-9ec0-ed7c13ae5563",
           "name": "02.6 POST /api/risk/calculate - Risiko > 100% (Negative 400 + Defect Check BUG-04)",
           "request": {
             "url": {
@@ -5631,12 +5632,12 @@
             {
               "listen": "test",
               "script": {
-                "id": "a8dbe044-72ed-472a-9cbb-3139c92b4d8a",
+                "id": "b20f43cd-c987-4a20-ac17-d27c7f32d6ef",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('[BUG-04] Risiko 150% wajib ditolak dengan status 400 Bad Request', () => pm.response.to.have.status(400));"
                 ],
-                "_lastExecutionId": "f998036e-61f7-4c13-aa39-e706635950c6"
+                "_lastExecutionId": "6dce5311-764a-4b13-924e-1b99365cfd3b"
               }
             }
           ]
@@ -5681,7 +5682,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "94feecad-4e0a-4047-a789-a99ebf1bd829",
+              "value": "5ea632c3-1660-4db1-be73-2762771ecc2d",
               "system": true
             },
             {
@@ -5712,7 +5713,7 @@
           }
         },
         "response": {
-          "id": "f293df95-e09f-4010-b107-0a87473175f9",
+          "id": "90a4faea-c88e-4939-8b63-e3b4ef45d1ed",
           "status": "Bad Request",
           "code": 400,
           "header": [
@@ -5730,7 +5731,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
+              "value": "Tue, 22 Dec 2026 15:47:02 GMT"
             },
             {
               "key": "Connection",
@@ -5827,7 +5828,7 @@
           "responseTime": 2,
           "responseSize": 73
         },
-        "id": "845dc724-c898-4623-8381-a2b9efc47ad9",
+        "id": "6a6af37d-e0fc-47bb-9ec0-ed7c13ae5563",
         "assertions": [
           {
             "assertion": "[BUG-04] Risiko 150% wajib ditolak dengan status 400 Bad Request",
@@ -5837,15 +5838,15 @@
       },
       {
         "cursor": {
-          "ref": "f6db9705-b36a-4029-b0f2-4407a9f6d396",
+          "ref": "476fa543-4c16-4dc4-a4a5-e418f50d097d",
           "length": 21,
           "cycles": 1,
           "position": 14,
           "iteration": 0,
-          "httpRequestId": "18565ed3-3341-4a64-aa44-580aaec07df9"
+          "httpRequestId": "6b0345a5-ae78-4de0-819b-763107806772"
         },
         "item": {
-          "id": "0260dcfe-dc80-4c6d-b578-bce993164092",
+          "id": "eaa8f576-5b02-433a-8744-94e503406601",
           "name": "02.7 GET /api/market/pivot - Hitung Pivot Harian (Positive)",
           "request": {
             "url": {
@@ -5884,7 +5885,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "94e125b3-489c-4d3f-bcbf-6cb65012f82d",
+                "id": "49f51dc6-f1d7-4304-91f1-55b2a65667c8",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -5895,7 +5896,7 @@
                   "  pm.expect(d.s1).to.be.below(d.pivot);",
                   "});"
                 ],
-                "_lastExecutionId": "40fc2e0e-3a4c-4804-aa85-89231ee211eb"
+                "_lastExecutionId": "6e7d7553-6c53-4d80-8dbf-49f8e7903499"
               }
             }
           ]
@@ -5953,7 +5954,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "9123e575-a746-49ee-9937-05de7ee0d731",
+              "value": "9378756e-6f79-4695-8733-f734de54ddb1",
               "system": true
             },
             {
@@ -5975,7 +5976,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "7862940a-bef5-4bb4-8a3b-4bd7370ec703",
+          "id": "adaff1d9-5ac8-4397-9bd7-1657cf3ef5c2",
           "status": "OK",
           "code": 200,
           "header": [
@@ -5993,7 +5994,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
+              "value": "Tue, 22 Dec 2026 15:47:02 GMT"
             },
             {
               "key": "Connection",
@@ -6159,10 +6160,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 2,
+          "responseTime": 1,
           "responseSize": 145
         },
-        "id": "0260dcfe-dc80-4c6d-b578-bce993164092",
+        "id": "eaa8f576-5b02-433a-8744-94e503406601",
         "assertions": [
           {
             "assertion": "Status code 200 OK",
@@ -6176,15 +6177,15 @@
       },
       {
         "cursor": {
-          "ref": "ecd2c9c5-ad6a-4d38-928d-24a28ff5739e",
+          "ref": "30611b56-4f1e-4a64-a233-52bef9763d04",
           "length": 21,
           "cycles": 1,
           "position": 15,
           "iteration": 0,
-          "httpRequestId": "9fece4ca-3d2f-4a6f-8e61-fc97b234cf59"
+          "httpRequestId": "f340aa01-985f-4b71-ab0c-516561369a2a"
         },
         "item": {
-          "id": "ffdc3f75-c47d-4581-8b10-c95d0e3ce69d",
+          "id": "2df68261-5676-4b6e-8b22-ff7152ffde3f",
           "name": "02.8 GET /api/market/pivot - Low > High (Negative 400 + Defect Check BUG-11)",
           "request": {
             "url": {
@@ -6219,12 +6220,12 @@
             {
               "listen": "test",
               "script": {
-                "id": "ce525758-1b7a-4a25-b6ce-94001816bfa4",
+                "id": "6a7ce4cd-e4a8-4d95-9864-7582e7edcb16",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('[BUG-11] Low lebih besar dari High wajib ditolak dengan 400', () => pm.response.to.have.status(400));"
                 ],
-                "_lastExecutionId": "12e17556-6384-49de-bf6c-ce484b2c0ff9"
+                "_lastExecutionId": "ecd61ad5-7ad8-468f-ad87-c64c688dd753"
               }
             }
           ]
@@ -6278,7 +6279,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "959675ed-0f1a-4c93-9e1a-565a029209ad",
+              "value": "499278e9-ded3-46d1-b50f-e750096e936a",
               "system": true
             },
             {
@@ -6300,7 +6301,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "66bf673b-2489-4a09-ab4a-ad3c1d336e5a",
+          "id": "30c0706e-8ac6-4f21-9023-5ec72ded44a6",
           "status": "Bad Request",
           "code": 400,
           "header": [
@@ -6318,7 +6319,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
+              "value": "Tue, 22 Dec 2026 15:47:02 GMT"
             },
             {
               "key": "Connection",
@@ -6420,10 +6421,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 1,
+          "responseTime": 2,
           "responseSize": 81
         },
-        "id": "ffdc3f75-c47d-4581-8b10-c95d0e3ce69d",
+        "id": "2df68261-5676-4b6e-8b22-ff7152ffde3f",
         "assertions": [
           {
             "assertion": "[BUG-11] Low lebih besar dari High wajib ditolak dengan 400",
@@ -6433,15 +6434,15 @@
       },
       {
         "cursor": {
-          "ref": "b4f586dd-f8e2-4ac8-aa46-298b40bfde28",
+          "ref": "56886afa-f2ec-44c4-b171-f4128e95f798",
           "length": 21,
           "cycles": 1,
           "position": 16,
           "iteration": 0,
-          "httpRequestId": "36427358-5ed5-4ba4-bcbf-d6b89dc94c89"
+          "httpRequestId": "5691d314-cb38-45a4-b152-6a59f4601f5d"
         },
         "item": {
-          "id": "e7b9567b-f5aa-46d2-a25c-e5934df3abb0",
+          "id": "34b9ecab-8c43-4733-8187-2fb69ac8c196",
           "name": "03.1 GET /api/calendar - Event Kalender & GDP 4.3% (Positive)",
           "request": {
             "url": {
@@ -6462,7 +6463,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "66c28b5b-9979-44d3-abad-3884a52952d9",
+                "id": "d7ae2269-6fdc-4a89-baa9-dae39a4716ca",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -6473,7 +6474,7 @@
                   "  pm.expect(json.events.gdp.direction_mt5).to.eql('SELL');",
                   "});"
                 ],
-                "_lastExecutionId": "a510d753-f693-436e-a5ee-b79c7bf47df0"
+                "_lastExecutionId": "b24808cf-4e4f-43b8-a34c-885562d014f2"
               }
             }
           ]
@@ -6513,7 +6514,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "7f4063eb-a903-4189-86bc-fe4393720e89",
+              "value": "cb089e4f-51fb-4077-b6fb-e4b4e9a3cf29",
               "system": true
             },
             {
@@ -6535,7 +6536,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "4ee5d7cc-cc1a-4fcb-856b-5ad80724e813",
+          "id": "be517079-61ea-4a09-bc75-0cbadb538126",
           "status": "OK",
           "code": 200,
           "header": [
@@ -6557,7 +6558,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
+              "value": "Tue, 22 Dec 2026 15:47:02 GMT"
             },
             {
               "key": "Connection",
@@ -6569,7 +6570,7 @@
             },
             {
               "key": "Content-Length",
-              "value": "643"
+              "value": "1341"
             }
           ],
           "stream": {
@@ -6638,21 +6639,21 @@
               49,
               50,
               45,
-              48,
+              50,
               50,
               84,
               49,
-              52,
-              58,
               53,
-              57,
               58,
-              51,
-              56,
+              52,
+              55,
+              58,
+              48,
+              50,
               46,
               54,
+              48,
               56,
-              57,
               90,
               34,
               44,
@@ -6666,278 +6667,6 @@
               34,
               58,
               123,
-              34,
-              112,
-              112,
-              105,
-              34,
-              58,
-              123,
-              34,
-              116,
-              105,
-              116,
-              108,
-              101,
-              34,
-              58,
-              34,
-              80,
-              80,
-              73,
-              34,
-              44,
-              34,
-              102,
-              111,
-              114,
-              101,
-              99,
-              97,
-              115,
-              116,
-              34,
-              58,
-              34,
-              48,
-              46,
-              52,
-              37,
-              34,
-              44,
-              34,
-              112,
-              114,
-              101,
-              118,
-              105,
-              111,
-              117,
-              115,
-              34,
-              58,
-              34,
-              49,
-              46,
-              51,
-              37,
-              34,
-              44,
-              34,
-              97,
-              99,
-              116,
-              117,
-              97,
-              108,
-              34,
-              58,
-              34,
-              48,
-              46,
-              51,
-              37,
-              34,
-              44,
-              34,
-              115,
-              116,
-              97,
-              116,
-              117,
-              115,
-              34,
-              58,
-              34,
-              114,
-              101,
-              108,
-              101,
-              97,
-              115,
-              101,
-              100,
-              34,
-              44,
-              34,
-              100,
-              105,
-              114,
-              101,
-              99,
-              116,
-              105,
-              111,
-              110,
-              95,
-              109,
-              116,
-              53,
-              34,
-              58,
-              34,
-              66,
-              85,
-              89,
-              34,
-              44,
-              34,
-              105,
-              109,
-              112,
-              97,
-              99,
-              116,
-              34,
-              58,
-              34,
-              72,
-              105,
-              103,
-              104,
-              34,
-              125,
-              44,
-              34,
-              114,
-              101,
-              116,
-              97,
-              105,
-              108,
-              34,
-              58,
-              123,
-              34,
-              116,
-              105,
-              116,
-              108,
-              101,
-              34,
-              58,
-              34,
-              82,
-              69,
-              84,
-              65,
-              73,
-              76,
-              34,
-              44,
-              34,
-              102,
-              111,
-              114,
-              101,
-              99,
-              97,
-              115,
-              116,
-              34,
-              58,
-              34,
-              48,
-              46,
-              51,
-              37,
-              34,
-              44,
-              34,
-              112,
-              114,
-              101,
-              118,
-              105,
-              111,
-              117,
-              115,
-              34,
-              58,
-              34,
-              43,
-              48,
-              46,
-              56,
-              37,
-              34,
-              44,
-              34,
-              97,
-              99,
-              116,
-              117,
-              97,
-              108,
-              34,
-              58,
-              34,
-              48,
-              46,
-              52,
-              37,
-              34,
-              44,
-              34,
-              115,
-              116,
-              97,
-              116,
-              117,
-              115,
-              34,
-              58,
-              34,
-              114,
-              101,
-              108,
-              101,
-              97,
-              115,
-              101,
-              100,
-              34,
-              44,
-              34,
-              100,
-              105,
-              114,
-              101,
-              99,
-              116,
-              105,
-              111,
-              110,
-              95,
-              109,
-              116,
-              53,
-              34,
-              58,
-              34,
-              83,
-              69,
-              76,
-              76,
-              34,
-              44,
-              34,
-              105,
-              109,
-              112,
-              97,
-              99,
-              116,
-              34,
-              58,
-              34,
-              72,
-              105,
-              103,
-              104,
-              34,
-              125,
-              44,
               34,
               103,
               100,
@@ -7203,6 +6932,976 @@
               104,
               34,
               125,
+              44,
+              34,
+              110,
+              102,
+              112,
+              34,
+              58,
+              123,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              78,
+              70,
+              80,
+              34,
+              44,
+              34,
+              102,
+              111,
+              114,
+              101,
+              99,
+              97,
+              115,
+              116,
+              34,
+              58,
+              34,
+              57,
+              48,
+              75,
+              34,
+              44,
+              34,
+              112,
+              114,
+              101,
+              118,
+              105,
+              111,
+              117,
+              115,
+              34,
+              58,
+              34,
+              49,
+              52,
+              52,
+              75,
+              34,
+              44,
+              34,
+              97,
+              99,
+              116,
+              117,
+              97,
+              108,
+              34,
+              58,
+              34,
+              45,
+              54,
+              75,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              114,
+              101,
+              108,
+              101,
+              97,
+              115,
+              101,
+              100,
+              34,
+              44,
+              34,
+              100,
+              105,
+              114,
+              101,
+              99,
+              116,
+              105,
+              111,
+              110,
+              95,
+              109,
+              116,
+              53,
+              34,
+              58,
+              34,
+              66,
+              85,
+              89,
+              34,
+              44,
+              34,
+              105,
+              109,
+              112,
+              97,
+              99,
+              116,
+              34,
+              58,
+              34,
+              72,
+              105,
+              103,
+              104,
+              34,
+              125,
+              44,
+              34,
+              102,
+              111,
+              109,
+              99,
+              34,
+              58,
+              123,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              70,
+              79,
+              77,
+              67,
+              34,
+              44,
+              34,
+              102,
+              111,
+              114,
+              101,
+              99,
+              97,
+              115,
+              116,
+              34,
+              58,
+              34,
+              52,
+              46,
+              50,
+              53,
+              37,
+              34,
+              44,
+              34,
+              112,
+              114,
+              101,
+              118,
+              105,
+              111,
+              117,
+              115,
+              34,
+              58,
+              34,
+              52,
+              46,
+              48,
+              48,
+              37,
+              34,
+              44,
+              34,
+              97,
+              99,
+              116,
+              117,
+              97,
+              108,
+              34,
+              58,
+              34,
+              52,
+              46,
+              50,
+              53,
+              37,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              114,
+              101,
+              108,
+              101,
+              97,
+              115,
+              101,
+              100,
+              34,
+              44,
+              34,
+              100,
+              105,
+              114,
+              101,
+              99,
+              116,
+              105,
+              111,
+              110,
+              95,
+              109,
+              116,
+              53,
+              34,
+              58,
+              34,
+              83,
+              69,
+              76,
+              76,
+              34,
+              44,
+              34,
+              105,
+              109,
+              112,
+              97,
+              99,
+              116,
+              34,
+              58,
+              34,
+              72,
+              105,
+              103,
+              104,
+              34,
+              125,
+              44,
+              34,
+              99,
+              112,
+              105,
+              34,
+              58,
+              123,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              67,
+              80,
+              73,
+              34,
+              44,
+              34,
+              102,
+              111,
+              114,
+              101,
+              99,
+              97,
+              115,
+              116,
+              34,
+              58,
+              34,
+              45,
+              48,
+              46,
+              49,
+              37,
+              34,
+              44,
+              34,
+              112,
+              114,
+              101,
+              118,
+              105,
+              111,
+              117,
+              115,
+              34,
+              58,
+              34,
+              48,
+              46,
+              52,
+              37,
+              34,
+              44,
+              34,
+              97,
+              99,
+              116,
+              117,
+              97,
+              108,
+              34,
+              58,
+              34,
+              45,
+              48,
+              46,
+              49,
+              37,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              114,
+              101,
+              108,
+              101,
+              97,
+              115,
+              101,
+              100,
+              34,
+              44,
+              34,
+              100,
+              105,
+              114,
+              101,
+              99,
+              116,
+              105,
+              111,
+              110,
+              95,
+              109,
+              116,
+              53,
+              34,
+              58,
+              34,
+              87,
+              65,
+              73,
+              84,
+              34,
+              44,
+              34,
+              105,
+              109,
+              112,
+              97,
+              99,
+              116,
+              34,
+              58,
+              34,
+              72,
+              105,
+              103,
+              104,
+              34,
+              125,
+              44,
+              34,
+              112,
+              112,
+              105,
+              34,
+              58,
+              123,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              80,
+              80,
+              73,
+              34,
+              44,
+              34,
+              102,
+              111,
+              114,
+              101,
+              99,
+              97,
+              115,
+              116,
+              34,
+              58,
+              34,
+              45,
+              48,
+              46,
+              49,
+              37,
+              34,
+              44,
+              34,
+              112,
+              114,
+              101,
+              118,
+              105,
+              111,
+              117,
+              115,
+              34,
+              58,
+              34,
+              48,
+              46,
+              51,
+              37,
+              34,
+              44,
+              34,
+              97,
+              99,
+              116,
+              117,
+              97,
+              108,
+              34,
+              58,
+              34,
+              45,
+              48,
+              46,
+              49,
+              37,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              114,
+              101,
+              108,
+              101,
+              97,
+              115,
+              101,
+              100,
+              34,
+              44,
+              34,
+              100,
+              105,
+              114,
+              101,
+              99,
+              116,
+              105,
+              111,
+              110,
+              95,
+              109,
+              116,
+              53,
+              34,
+              58,
+              34,
+              83,
+              69,
+              76,
+              76,
+              34,
+              44,
+              34,
+              105,
+              109,
+              112,
+              97,
+              99,
+              116,
+              34,
+              58,
+              34,
+              72,
+              105,
+              103,
+              104,
+              34,
+              125,
+              44,
+              34,
+              99,
+              111,
+              114,
+              101,
+              95,
+              112,
+              112,
+              105,
+              34,
+              58,
+              123,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              67,
+              79,
+              82,
+              69,
+              95,
+              80,
+              80,
+              73,
+              34,
+              44,
+              34,
+              102,
+              111,
+              114,
+              101,
+              99,
+              97,
+              115,
+              116,
+              34,
+              58,
+              34,
+              48,
+              46,
+              50,
+              37,
+              34,
+              44,
+              34,
+              112,
+              114,
+              101,
+              118,
+              105,
+              111,
+              117,
+              115,
+              34,
+              58,
+              34,
+              48,
+              46,
+              51,
+              37,
+              34,
+              44,
+              34,
+              97,
+              99,
+              116,
+              117,
+              97,
+              108,
+              34,
+              58,
+              34,
+              48,
+              46,
+              52,
+              37,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              114,
+              101,
+              108,
+              101,
+              97,
+              115,
+              101,
+              100,
+              34,
+              44,
+              34,
+              100,
+              105,
+              114,
+              101,
+              99,
+              116,
+              105,
+              111,
+              110,
+              95,
+              109,
+              116,
+              53,
+              34,
+              58,
+              34,
+              83,
+              69,
+              76,
+              76,
+              34,
+              44,
+              34,
+              105,
+              109,
+              112,
+              97,
+              99,
+              116,
+              34,
+              58,
+              34,
+              72,
+              105,
+              103,
+              104,
+              34,
+              125,
+              44,
+              34,
+              114,
+              101,
+              116,
+              97,
+              105,
+              108,
+              34,
+              58,
+              123,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              82,
+              69,
+              84,
+              65,
+              73,
+              76,
+              34,
+              44,
+              34,
+              102,
+              111,
+              114,
+              101,
+              99,
+              97,
+              115,
+              116,
+              34,
+              58,
+              34,
+              48,
+              46,
+              48,
+              37,
+              34,
+              44,
+              34,
+              112,
+              114,
+              101,
+              118,
+              105,
+              111,
+              117,
+              115,
+              34,
+              58,
+              34,
+              48,
+              46,
+              50,
+              37,
+              34,
+              44,
+              34,
+              97,
+              99,
+              116,
+              117,
+              97,
+              108,
+              34,
+              58,
+              34,
+              48,
+              46,
+              48,
+              37,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              114,
+              101,
+              108,
+              101,
+              97,
+              115,
+              101,
+              100,
+              34,
+              44,
+              34,
+              100,
+              105,
+              114,
+              101,
+              99,
+              116,
+              105,
+              111,
+              110,
+              95,
+              109,
+              116,
+              53,
+              34,
+              58,
+              34,
+              83,
+              69,
+              76,
+              76,
+              34,
+              44,
+              34,
+              105,
+              109,
+              112,
+              97,
+              99,
+              116,
+              34,
+              58,
+              34,
+              72,
+              105,
+              103,
+              104,
+              34,
+              125,
+              44,
+              34,
+              99,
+              111,
+              114,
+              101,
+              95,
+              114,
+              101,
+              116,
+              97,
+              105,
+              108,
+              34,
+              58,
+              123,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              67,
+              79,
+              82,
+              69,
+              95,
+              82,
+              69,
+              84,
+              65,
+              73,
+              76,
+              34,
+              44,
+              34,
+              102,
+              111,
+              114,
+              101,
+              99,
+              97,
+              115,
+              116,
+              34,
+              58,
+              34,
+              45,
+              48,
+              46,
+              49,
+              37,
+              34,
+              44,
+              34,
+              112,
+              114,
+              101,
+              118,
+              105,
+              111,
+              117,
+              115,
+              34,
+              58,
+              34,
+              48,
+              46,
+              54,
+              37,
+              34,
+              44,
+              34,
+              97,
+              99,
+              116,
+              117,
+              97,
+              108,
+              34,
+              58,
+              34,
+              48,
+              46,
+              48,
+              37,
+              34,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              114,
+              101,
+              108,
+              101,
+              97,
+              115,
+              101,
+              100,
+              34,
+              44,
+              34,
+              100,
+              105,
+              114,
+              101,
+              99,
+              116,
+              105,
+              111,
+              110,
+              95,
+              109,
+              116,
+              53,
+              34,
+              58,
+              34,
+              83,
+              69,
+              76,
+              76,
+              34,
+              44,
+              34,
+              105,
+              109,
+              112,
+              97,
+              99,
+              116,
+              34,
+              58,
+              34,
+              72,
+              105,
+              103,
+              104,
+              34,
+              125,
               125,
               44,
               34,
@@ -7216,15 +7915,15 @@
               116,
               34,
               58,
-              52,
+              57,
               125
             ]
           },
           "cookie": [],
           "responseTime": 2,
-          "responseSize": 643
+          "responseSize": 1341
         },
-        "id": "e7b9567b-f5aa-46d2-a25c-e5934df3abb0",
+        "id": "34b9ecab-8c43-4733-8187-2fb69ac8c196",
         "assertions": [
           {
             "assertion": "Status code 200 OK",
@@ -7242,15 +7941,15 @@
       },
       {
         "cursor": {
-          "ref": "5cba330d-f852-4d48-a307-487522986456",
+          "ref": "f33b8d17-93bc-47cb-a1a6-42e7c1309724",
           "length": 21,
           "cycles": 1,
           "position": 17,
           "iteration": 0,
-          "httpRequestId": "bfb0fd53-48e3-4ac8-9bb2-aa97c0572f7f"
+          "httpRequestId": "b9b6b69a-4961-4c87-8d4f-2cf5d83eea08"
         },
         "item": {
-          "id": "a837eec8-c8e6-4bb4-ad5e-f3348e24c817",
+          "id": "350eb4f2-902b-420a-baa5-4b99b0bd6137",
           "name": "03.2 DELETE /api/calendar - Method Invalid (Negative 405 + Defect Check BUG-10b)",
           "request": {
             "url": {
@@ -7271,12 +7970,12 @@
             {
               "listen": "test",
               "script": {
-                "id": "1022bd56-2806-4765-8de7-b677deb3a38b",
+                "id": "8ad2632a-33b2-4afa-8d4a-b4808705227c",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('[BUG-10b] Endpoint /api/calendar harus menolak DELETE dengan 405', () => pm.response.to.have.status(405));"
                 ],
-                "_lastExecutionId": "f0dd9197-dbac-428d-b591-ac0f4609dc76"
+                "_lastExecutionId": "3457a1c2-45e9-4db2-b45b-1d99f92fb011"
               }
             }
           ]
@@ -7316,7 +8015,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "3698ab49-aef4-4ba0-b446-f7102494a19c",
+              "value": "f545038b-c0e3-4086-9539-7001708fc8dc",
               "system": true
             },
             {
@@ -7338,7 +8037,7 @@
           "method": "DELETE"
         },
         "response": {
-          "id": "ba01fced-8c65-437e-a8dd-2a9f868f23c7",
+          "id": "df7afdbf-1395-46f9-9bcb-e4f027a322a4",
           "status": "Method Not Allowed",
           "code": 405,
           "header": [
@@ -7360,7 +8059,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
+              "value": "Tue, 22 Dec 2026 15:47:02 GMT"
             },
             {
               "key": "Connection",
@@ -7442,10 +8141,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 1,
+          "responseTime": 2,
           "responseSize": 61
         },
-        "id": "a837eec8-c8e6-4bb4-ad5e-f3348e24c817",
+        "id": "350eb4f2-902b-420a-baa5-4b99b0bd6137",
         "assertions": [
           {
             "assertion": "[BUG-10b] Endpoint /api/calendar harus menolak DELETE dengan 405",
@@ -7455,15 +8154,15 @@
       },
       {
         "cursor": {
-          "ref": "9343bd46-3774-43ea-86fc-36143f95951b",
+          "ref": "fdcb3537-9823-4035-98ed-8c347273cdf7",
           "length": 21,
           "cycles": 1,
           "position": 18,
           "iteration": 0,
-          "httpRequestId": "575f4d05-ba11-4faa-8044-3f4524002081"
+          "httpRequestId": "2fccf3ee-7bb0-4cda-ac0c-76beee20d96c"
         },
         "item": {
-          "id": "46a88010-bda3-4966-b9f6-df078c701e62",
+          "id": "785c6037-e28d-4b08-bbf0-643a458057c1",
           "name": "03.3 GET /api/proxy?ticker=OANDA:XAUUSD - Feed Proxy Valid (Positive)",
           "request": {
             "url": {
@@ -7489,7 +8188,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "984a6bf3-6dd4-4aac-89bf-9113fbe0ca76",
+                "id": "ed3f89dc-1645-487f-a8f7-f94899e686f8",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -7499,7 +8198,7 @@
                   "  pm.expect(json.data[0].d[0]).to.be.a('number').above(3000);",
                   "});"
                 ],
-                "_lastExecutionId": "52efcf53-0314-4818-a991-9d9e6ce1669c"
+                "_lastExecutionId": "a14cbae3-9957-442d-8b84-f3d06c6caef4"
               }
             }
           ]
@@ -7544,7 +8243,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "593f8ba8-516a-4da0-b970-d61cc541313a",
+              "value": "bf2eed97-cb86-436e-bbf5-2c0ab55ac897",
               "system": true
             },
             {
@@ -7566,7 +8265,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "15a8eb72-a558-41c9-85e6-198e000d96b4",
+          "id": "0cb7adcf-67b3-4a24-9ae7-a62487197b9e",
           "status": "OK",
           "code": 200,
           "header": [
@@ -7584,7 +8283,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
+              "value": "Tue, 22 Dec 2026 15:47:02 GMT"
             },
             {
               "key": "Connection",
@@ -7667,7 +8366,7 @@
           "responseTime": 1,
           "responseSize": 59
         },
-        "id": "46a88010-bda3-4966-b9f6-df078c701e62",
+        "id": "785c6037-e28d-4b08-bbf0-643a458057c1",
         "assertions": [
           {
             "assertion": "Status code 200 OK",
@@ -7681,15 +8380,15 @@
       },
       {
         "cursor": {
-          "ref": "22b585a2-2c84-4537-b48c-faf26115d390",
+          "ref": "f180d9a9-a02e-4c3c-8c99-98b2f7ae2728",
           "length": 21,
           "cycles": 1,
           "position": 19,
           "iteration": 0,
-          "httpRequestId": "1d78f6a8-3304-4139-8f78-f9a708814dd4"
+          "httpRequestId": "11f6e6b4-42b7-4d94-a57d-1d22c3515d56"
         },
         "item": {
-          "id": "bb8c072e-05c4-4cbf-9f0b-67378d72e888",
+          "id": "20840977-6900-4b92-8b60-bdffadd57994",
           "name": "03.4 GET /api/proxy?ticker=UNKNOWN:XYZ - Ticker Ilegal (Negative 400 + Defect Check BUG-05)",
           "request": {
             "url": {
@@ -7715,12 +8414,12 @@
             {
               "listen": "test",
               "script": {
-                "id": "8e9a57a5-2e3c-4862-9c29-e4adfe475c44",
+                "id": "5e4d788a-0549-4c8f-9396-ea177b6bccc4",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('[BUG-05] Ticker tidak terdaftar dalam whitelist wajib ditolak dengan 400', () => pm.response.to.have.status(400));"
                 ],
-                "_lastExecutionId": "918d43b5-04ae-4825-b694-e68846c76b41"
+                "_lastExecutionId": "322a51ea-f72a-47c4-9eac-bdae12277472"
               }
             }
           ]
@@ -7765,7 +8464,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "2c6f9c72-8b63-4f0b-a40b-21ec3883df7e",
+              "value": "63ba31ec-ae41-4ad3-b46a-9436103b9fdc",
               "system": true
             },
             {
@@ -7787,7 +8486,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "c8a675ba-ea12-4d67-b5f3-3b37b5f79a9f",
+          "id": "77b77cde-234b-4c8e-b297-d2b8f36ee18b",
           "status": "Bad Request",
           "code": 400,
           "header": [
@@ -7805,7 +8504,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
+              "value": "Tue, 22 Dec 2026 15:47:02 GMT"
             },
             {
               "key": "Connection",
@@ -7943,7 +8642,7 @@
           "responseTime": 1,
           "responseSize": 114
         },
-        "id": "bb8c072e-05c4-4cbf-9f0b-67378d72e888",
+        "id": "20840977-6900-4b92-8b60-bdffadd57994",
         "assertions": [
           {
             "assertion": "[BUG-05] Ticker tidak terdaftar dalam whitelist wajib ditolak dengan 400",
@@ -7953,15 +8652,15 @@
       },
       {
         "cursor": {
-          "ref": "c1aa23b9-2910-4321-a68c-50ba73e89a53",
+          "ref": "ecf194e9-7947-4834-8d83-da0fc794b903",
           "length": 21,
           "cycles": 1,
           "position": 20,
           "iteration": 0,
-          "httpRequestId": "f8d9f995-3f87-4179-ad88-31ab32fa8faa"
+          "httpRequestId": "c0948029-2c63-4e12-9f87-b17db9e41e16"
         },
         "item": {
-          "id": "a6f8429e-1e40-4e25-9178-590371803fc2",
+          "id": "ffb242a6-a982-4e80-9730-cd6ea961c046",
           "name": "03.5 GET /.well-known/assetlinks.json - TWA Digital Asset Links (Positive)",
           "request": {
             "url": {
@@ -7982,7 +8681,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "e50610a0-44fa-4297-b92c-ec04d47882c7",
+                "id": "fd9bfa74-1d75-4f7d-b052-4b7b73acfb1b",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status code 200 OK', () => pm.response.to.have.status(200));",
@@ -7992,7 +8691,7 @@
                   "  pm.expect(arr[0].target.package_name).to.eql('app.vercel.smarttradezonesignal.twa');",
                   "});"
                 ],
-                "_lastExecutionId": "aeb6bb03-e2ad-4f14-b4ef-a9e36d67324e"
+                "_lastExecutionId": "d588b21c-d381-4d28-b7b2-c2860b08388a"
               }
             }
           ]
@@ -8032,7 +8731,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "1e69c916-565c-4547-b98f-7cad6390dbda",
+              "value": "7c273306-ecd1-4759-9e6d-09cf3f0fae5d",
               "system": true
             },
             {
@@ -8054,7 +8753,7 @@
           "method": "GET"
         },
         "response": {
-          "id": "ab78e74f-f164-42c4-bd54-4c0a0c6660d9",
+          "id": "ac239208-c2c2-4b26-be4d-5c331f965c6c",
           "status": "OK",
           "code": 200,
           "header": [
@@ -8068,7 +8767,7 @@
             },
             {
               "key": "Date",
-              "value": "Wed, 02 Dec 2026 14:59:38 GMT"
+              "value": "Tue, 22 Dec 2026 15:47:02 GMT"
             },
             {
               "key": "Connection",
@@ -8370,7 +9069,7 @@
           "responseTime": 1,
           "responseSize": 278
         },
-        "id": "a6f8429e-1e40-4e25-9178-590371803fc2",
+        "id": "ffb242a6-a982-4e80-9730-cd6ea961c046",
         "assertions": [
           {
             "assertion": "Status code 200 OK",
@@ -8384,7 +9083,7 @@
       }
     ],
     "transfers": {
-      "responseTotal": 3584
+      "responseTotal": 4283
     },
     "failures": [],
     "error": null

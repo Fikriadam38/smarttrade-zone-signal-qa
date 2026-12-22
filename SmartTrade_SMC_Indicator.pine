@@ -1,122 +1,333 @@
 //@version=5
-indicator("SmartTrade Zone - Smart Money Concepts (SMC) & Order Block", "SmartTrade SMC", overlay=true, max_boxes_count=100, max_lines_count=100, max_labels_count=100)
+indicator("SmartTrade Zone AI - Pro SMC & Signal (M5/M15)", "SmartTrade AI SMC", overlay=true, scale=scale.right, max_boxes_count=80, max_lines_count=120, max_labels_count=120)
 
 // ==============================================================================
 // 1. INPUT PENGATURAN USER
 // ==============================================================================
-grp_struct = "1. PENGATURAN STRUKTUR PASAR (SMC)"
-swingLength = input.int(5, "Panjang Swing (Sensitivitas)", minval=2, maxval=30, group=grp_struct, tooltip="Semakin kecil angka, semakin sensitif mendeteksi swing")
-showBOS     = input.bool(true, "Tampilkan BOS (Break of Structure)", group=grp_struct)
-showCHoCH   = input.bool(true, "Tampilkan CHoCH (Change of Character)", group=grp_struct)
+grp_struct  = "1. STRUKTUR PASAR SMC (BOS & CHoCH)"
+swingLength = input.int(5, "Sensitivitas Swing (Pivot Kiri/Kanan)", minval=2, maxval=25, group=grp_struct, tooltip="Default 5 menjaga chart bersih di M5/M15; turunkan ke 3 jika ingin sinyal lebih cepat")
+showBOS     = input.bool(true, "Tampilkan Garis & Label BOS", group=grp_struct)
+showCHoCH   = input.bool(true, "Tampilkan Garis & Label CHoCH", group=grp_struct)
 
-grp_ob = "2. ORDER BLOCK (OB)"
-showOB      = input.bool(true, "Tampilkan Order Block (Kotak Demand & Supply)", group=grp_ob)
-colorBullOB = input.color(color.new(#00E676, 75), "Warna Bullish OB (Demand/Beli)", group=grp_ob)
-colorBearOB = input.color(color.new(#FF5252, 75), "Warna Bearish OB (Supply/Jual)", group=grp_ob)
+grp_zone    = "2. ORDER BLOCK (OB) & FAIR VALUE GAP (FVG)"
+showOB      = input.bool(true, "Tampilkan Order Block Aktif (Otomatis Hapus Jika Tembus)", group=grp_zone)
+showFVG     = input.bool(false, "Tampilkan Fair Value Gap (FVG)", group=grp_zone, tooltip="Matikan secara default agar chart M5 tetap bersih")
+colorBullOB = input.color(color.new(#00E676, 82), "Warna Bullish OB (Demand)", group=grp_zone)
+colorBearOB = input.color(color.new(#FF5252, 82), "Warna Bearish OB (Supply)", group=grp_zone)
+colorBullFVG= input.color(color.new(#00E5FF, 86), "Warna Bullish FVG", group=grp_zone)
+colorBearFVG= input.color(color.new(#FF9100, 86), "Warna Bearish FVG", group=grp_zone)
 
-grp_fvg = "3. FAIR VALUE GAP (FVG / KETIDAKSEIMBANGAN)"
-showFVG     = input.bool(true, "Tampilkan FVG (Imbalance)", group=grp_fvg)
-colorBullFVG= input.color(color.new(#00E5FF, 80), "Warna Bullish FVG", group=grp_fvg)
-colorBearFVG= input.color(color.new(#FF9100, 80), "Warna Bearish FVG", group=grp_fvg)
+grp_ai      = "3. SINYAL AI, ANTI LATE-ENTRY & SL/TP OTOMATIS"
+showSignals = input.bool(true, "Tampilkan Sinyal BUY / SELL", group=grp_ai)
+showWait    = input.bool(false, "Tampilkan Label WAIT (Late Entry) di Chart", group=grp_ai)
+showSLTP    = input.bool(true, "Tampilkan Garis Entry, SL, TP1 & TP2 Aktif", group=grp_ai)
+maxLateAtr  = input.float(2.8, "Batas Aman Late Entry (x ATR)", minval=1.0, maxval=6.0, step=0.2, group=grp_ai, tooltip="Adaptif untuk XAUUSD M5/M15 dan BTCUSD; mencegah entry jika harga > N x ATR dari OB")
+minCooldown = input.int(5, "Jeda Minimal Antar Sinyal (Candle)", minval=2, maxval=30, group=grp_ai)
+atrLen      = input.int(14, "Periode ATR (Volatilitas SL)", minval=5, maxval=50, group=grp_ai)
+atrMultSL   = input.float(1.5, "Pengali ATR untuk Stop Loss", minval=0.5, maxval=4.0, step=0.1, group=grp_ai)
+rr1         = input.float(1.5, "Risk-to-Reward TP1", minval=1.0, maxval=3.0, step=0.1, group=grp_ai)
+rr2         = input.float(2.5, "Risk-to-Reward TP2", minval=1.5, maxval=5.0, step=0.1, group=grp_ai)
+
+grp_hud     = "4. PIVOT POINT & DASHBOARD HUD"
+showPivotLine = input.bool(false, "Tampilkan Garis Daily Pivot di Chart", group=grp_hud)
+showHUD       = input.bool(true, "Tampilkan Panel AI SmartTrade (Kanan Atas)", group=grp_hud)
 
 // ==============================================================================
-// 2. DETEKSI SWING HIGH & SWING LOW (PIVOT M15)
+// 2. KONVERSI PIPS & PARAMETER MOMENTUM (MODEL ML M5)
+// ==============================================================================
+isGold        = str.contains(syminfo.ticker, "XAU") or str.contains(syminfo.ticker, "GOLD")
+pipSize       = syminfo.type == "crypto" ? 1.0 : (isGold ? 0.10 : syminfo.mintick * 10.0)
+
+rsi14         = ta.rsi(close, 14)
+atr14         = ta.atr(atrLen)
+candleRange   = math.max(high - low, syminfo.mintick)
+bodyRatio     = math.abs(close - open) / candleRange
+volAvg20      = ta.sma(volume, 20)
+volSpike      = na(volAvg20) or volAvg20 == 0 ? 1.0 : volume / volAvg20
+
+// Daily Pivot Point + Jangkar Harga Transparan agar skala tidak terlepas
+[dHigh, dLow, dClose] = request.security(syminfo.tickerid, "D", [high[1], low[1], close[1]], lookahead=barmerge.lookahead_on)
+dailyPivot    = (dHigh + dLow + dClose) / 3.0
+distPivotPips = (close - dailyPivot) / pipSize
+plot(showPivotLine ? dailyPivot : na, "Daily Pivot", color=color.new(#F59E0B, 45), linewidth=1, style=plot.style_circles)
+plot(close, "Price Anchor", color=color.new(color.white, 100), editable=false)
+
+// ==============================================================================
+// 3. DETEKSI SWING HIGH & SWING LOW
 // ==============================================================================
 pHi = ta.pivothigh(high, swingLength, swingLength)
 pLo = ta.pivotlow(low, swingLength, swingLength)
 
-var float lastHigh = na
-var int lastHighBar = na
-var float prevHigh = na
+var float lastHigh    = na
+var int   lastHighBar = na
+var float lastLow     = na
+var int   lastLowBar  = na
 
-var float lastLow = na
-var int lastLowBar = na
-var float prevLow = na
+var int   trend       = 0
+var string smcStatus  = "SIDEWAYS"
+var int   structEpoch = 0
 
-var int trend = 0 // 1 = Bullish, -1 = Bearish
+var float bullOBHigh  = na
+var float bullOBLow   = na
+var float bearOBHigh  = na
+var float bearOBLow   = na
+
+var box bullOBBox = na
+var box bearOBBox = na
 
 if not na(pHi)
-    prevHigh := lastHigh
-    lastHigh := pHi
-    lastHighBar := bar_index[swingLength]
+    lastHigh    := pHi
+    lastHighBar := math.max(0, bar_index - swingLength)
 
 if not na(pLo)
-    prevLow := lastLow
-    lastLow := pLo
-    lastLowBar := bar_index[swingLength]
+    lastLow     := pLo
+    lastLowBar  := math.max(0, bar_index - swingLength)
 
 // ==============================================================================
-// 3. LOGIKA BREAK OF STRUCTURE (BOS) & CHANGE OF CHARACTER (CHoCH)
+// 4. LOGIKA BOS, CHoCH, ORDER BLOCK & PEMBERSIHAN OB YANG SUDAH TEMBUS
 // ==============================================================================
-// Konfirmasi penembusan harga (Body Close)
-bullBreak = not na(lastHigh) and ta.crossover(close, lastHigh)
-bearBreak = not na(lastLow) and ta.crossunder(close, lastLow)
+// Hapus OB lama jika harga close menembus zona OB tersebut (sudah tidak valid/mitigated)
+if not na(bullOBLow) and close < bullOBLow
+    box.delete(bullOBBox)
+    bullOBBox  := na
+    bullOBHigh := na
+    bullOBLow  := na
+
+if not na(bearOBHigh) and close > bearOBHigh
+    box.delete(bearOBBox)
+    bearOBBox  := na
+    bearOBHigh := na
+    bearOBLow  := na
+
+bullBreak = not na(lastHigh) and close > lastHigh and close[1] <= lastHigh
+bearBreak = not na(lastLow) and close < lastLow and close[1] >= lastLow
+
+isBullCHoCH = false
+isBullBOS   = false
+isBearCHoCH = false
+isBearBOS   = false
 
 if bullBreak
-    if trend == -1 and showCHoCH
-        // Terjadi Pembalikan dari Downtrend ke Uptrend (CHoCH Bullish)
-        line.new(lastHighBar, lastHigh, bar_index, lastHigh, color=color.green, width=2, style=line.style_solid)
-        label.new(bar_index, lastHigh, "CHoCH", color=color.green, textcolor=color.white, style=label.style_label_down, size=size.tiny)
-    else if showBOS
-        // Kelanjutan Tren Naik (BOS Bullish)
-        line.new(lastHighBar, lastHigh, bar_index, lastHigh, color=color.new(color.green, 30), width=1, style=line.style_dashed)
-        label.new(bar_index, lastHigh, "BOS", color=color.new(color.green, 30), textcolor=color.white, style=label.style_label_down, size=size.tiny)
-    trend := 1
-    lastHigh := na // Reset agar tidak terpicu berulang
+    structEpoch := structEpoch + 1
+    if trend == -1
+        isBullCHoCH := true
+        smcStatus   := "CHoCH Bullish"
+        if showCHoCH
+            line.new(lastHighBar, lastHigh, bar_index, lastHigh, color=color.new(#00E676, 15), width=2, style=line.style_solid)
+            label.new(bar_index, lastHigh, "CHoCH", color=color.new(#00E676, 20), textcolor=color.white, style=label.style_label_down, size=size.tiny)
+    else
+        isBullBOS   := true
+        smcStatus   := "BOS Bullish"
+        if showBOS
+            line.new(lastHighBar, lastHigh, bar_index, lastHigh, color=color.new(#00E676, 40), width=1, style=line.style_dashed)
+            label.new(bar_index, lastHigh, "BOS", color=color.new(#00E676, 35), textcolor=color.white, style=label.style_label_down, size=size.tiny)
+    trend    := 1
+    lastHigh := na
+
+    for i = 1 to 8
+        if bar_index >= i and close[i] < open[i]
+            bullOBHigh := high[i]
+            bullOBLow  := low[i]
+            if showOB
+                box.delete(bullOBBox)
+                bullOBBox := box.new(left=bar_index[i], top=high[i], right=bar_index + 14, bottom=low[i], border_color=color.new(#00E676, 45), bgcolor=colorBullOB, text="Demand OB", text_size=size.tiny, text_color=#00E676)
+            break
 
 if bearBreak
-    if trend == 1 and showCHoCH
-        // Terjadi Pembalikan dari Uptrend ke Downtrend (CHoCH Bearish)
-        line.new(lastLowBar, lastLow, bar_index, lastLow, color=color.red, width=2, style=line.style_solid)
-        label.new(bar_index, lastLow, "CHoCH", color=color.red, textcolor=color.white, style=label.style_label_up, size=size.tiny)
-    else if showBOS
-        // Kelanjutan Tren Turun (BOS Bearish)
-        line.new(lastLowBar, lastLow, bar_index, lastLow, color=color.new(color.red, 30), width=1, style=line.style_dashed)
-        label.new(bar_index, lastLow, "BOS", color=color.new(color.red, 30), textcolor=color.white, style=label.style_label_up, size=size.tiny)
-    trend := -1
-    lastLow := na // Reset agar tidak terpicu berulang
+    structEpoch := structEpoch + 1
+    if trend == 1
+        isBearCHoCH := true
+        smcStatus   := "CHoCH Bearish"
+        if showCHoCH
+            line.new(lastLowBar, lastLow, bar_index, lastLow, color=color.new(#FF5252, 15), width=2, style=line.style_solid)
+            label.new(bar_index, lastLow, "CHoCH", color=color.new(#FF5252, 20), textcolor=color.white, style=label.style_label_up, size=size.tiny)
+    else
+        isBearBOS   := true
+        smcStatus   := "BOS Bearish"
+        if showBOS
+            line.new(lastLowBar, lastLow, bar_index, lastLow, color=color.new(#FF5252, 40), width=1, style=line.style_dashed)
+            label.new(bar_index, lastLow, "BOS", color=color.new(#FF5252, 35), textcolor=color.white, style=label.style_label_up, size=size.tiny)
+    trend   := -1
+    lastLow := na
 
-// ==============================================================================
-// 4. LOGIKA ORDER BLOCK (OB) OTOMATIS
-// ==============================================================================
-// Bullish OB: Candle Bearish terakhir sebelum lonjakan Bullish kuat
-if showOB and bullBreak
-    // Cari candle merah terakhir dalam 5 bar terakhir
-    for i = 1 to 5
-        if close[i] < open[i]
-            box.new(left=bar_index[i], top=high[i], right=bar_index + 20, bottom=low[i],
-                    border_color=color.new(color.green, 50),
-                    bgcolor=colorBullOB,
-                    text="Bullish OB (Demand)", text_size=size.tiny, text_color=color.green)
+    for i = 1 to 8
+        if bar_index >= i and close[i] > open[i]
+            bearOBHigh := high[i]
+            bearOBLow  := low[i]
+            if showOB
+                box.delete(bearOBBox)
+                bearOBBox := box.new(left=bar_index[i], top=high[i], right=bar_index + 14, bottom=low[i], border_color=color.new(#FF5252, 45), bgcolor=colorBearOB, text="Supply OB", text_size=size.tiny, text_color=#FF5252)
             break
 
-// Bearish OB: Candle Bullish terakhir sebelum penurunan Bearish kuat
-if showOB and bearBreak
-    // Cari candle hijau terakhir dalam 5 bar terakhir
-    for i = 1 to 5
-        if close[i] > open[i]
-            box.new(left=bar_index[i], top=high[i], right=bar_index + 20, bottom=low[i],
-                    border_color=color.new(color.red, 50),
-                    bgcolor=colorBearOB,
-                    text="Bearish OB (Supply)", text_size=size.tiny, text_color=color.red)
-            break
+// Perpanjang otomatis kotak OB yang masih aktif & valid
+if showOB and not na(bullOBBox)
+    box.set_right(bullOBBox, bar_index + 10)
+if showOB and not na(bearOBBox)
+    box.set_right(bearOBBox, bar_index + 10)
 
 // ==============================================================================
-// 5. LOGIKA FAIR VALUE GAP (FVG)
+// 5. FAIR VALUE GAP (OPSIONAL)
 // ==============================================================================
-if showFVG
-    // Bullish FVG: Low bar sekarang lebih tinggi dari High bar 2 bar lalu
-    bullishFVG = low > high[2] and close[1] > open[1]
+if showFVG and bar_index >= 2
+    bullishFVG = low > high[2] and close[1] > open[1] and (low - high[2]) > atr14 * 0.4
     if bullishFVG
-        box.new(left=bar_index[2], top=low, right=bar_index + 10, bottom=high[2],
-                border_color=color.new(color.teal, 60),
-                bgcolor=colorBullFVG,
-                text="FVG", text_size=size.tiny, text_color=color.teal)
+        box.new(left=bar_index[2], top=low, right=bar_index + 6, bottom=high[2], border_color=color.new(#00E5FF, 60), bgcolor=colorBullFVG, text="FVG", text_size=size.tiny, text_color=#00E5FF)
 
-    // Bearish FVG: High bar sekarang lebih rendah dari Low bar 2 bar lalu
-    bearishFVG = high < low[2] and close[1] < open[1]
+    bearishFVG = high < low[2] and close[1] < open[1] and (low[2] - high) > atr14 * 0.4
     if bearishFVG
-        box.new(left=bar_index[2], top=low[2], right=bar_index + 10, bottom=high,
-                border_color=color.new(color.orange, 60),
-                bgcolor=colorBearFVG,
-                text="FVG", text_size=size.tiny, text_color=color.orange)
+        box.new(left=bar_index[2], top=low[2], right=bar_index + 6, bottom=high, border_color=color.new(#FF9100, 60), bgcolor=colorBearFVG, text="FVG", text_size=size.tiny, text_color=#FF9100)
+
+// ==============================================================================
+// 6. DYNAMIC MOMENTUM SCORING & SINYAL BUY / SELL / WAIT (ADAPTIF ATR)
+// ==============================================================================
+distBullOBPrice = not na(bullOBHigh) ? math.max(0.0, close - bullOBHigh) : 0.0
+distBearOBPrice = not na(bearOBLow)  ? math.max(0.0, bearOBLow - close)  : 0.0
+activeDistPrice = trend == 1 ? distBullOBPrice : (trend == -1 ? distBearOBPrice : 0.0)
+activeDistPips  = activeDistPrice / pipSize
+lateThreshPrice = atr14 * maxLateAtr
+isLateEntry     = activeDistPrice > lateThreshPrice
+
+float aiScore = 35.0
+if trend == 1
+    aiScore := aiScore + ((isBullBOS or smcStatus == "BOS Bullish") ? 24.0 : 20.0)
+    if close > dailyPivot
+        aiScore := aiScore + 12.0
+    if rsi14 >= 45 and rsi14 <= 74
+        aiScore := aiScore + 12.0
+else if trend == -1
+    aiScore := aiScore + ((isBearBOS or smcStatus == "BOS Bearish") ? 24.0 : 20.0)
+    if close < dailyPivot
+        aiScore := aiScore + 12.0
+    if rsi14 >= 26 and rsi14 <= 55
+        aiScore := aiScore + 12.0
+
+if bodyRatio >= 0.40
+    aiScore := aiScore + 9.0
+if volSpike >= 1.05
+    aiScore := aiScore + 8.0
+if isLateEntry
+    aiScore := aiScore - 28.0
+aiScore := math.max(15.0, math.min(98.0, aiScore))
+
+bullRetestOB = trend == 1 and not na(bullOBHigh) and low <= bullOBHigh and close > bullOBLow and close > open
+bearRetestOB = trend == -1 and not na(bearOBLow) and high >= bearOBLow and close < bearOBHigh and close < open
+
+rawBuyCond  = (bullBreak or bullRetestOB) and rsi14 >= 44 and bodyRatio >= 0.30
+rawSellCond = (bearBreak or bearRetestOB) and rsi14 <= 56 and bodyRatio >= 0.30
+
+var int lastSigDir   = 0
+var int lastSigBar   = -100
+var int lastSigEpoch = -1
+
+canFireNew  = (bar_index - lastSigBar) >= minCooldown and structEpoch != lastSigEpoch
+buyTrigger  = rawBuyCond and not isLateEntry and (canFireNew or lastSigDir != 1)
+sellTrigger = rawSellCond and not isLateEntry and (canFireNew or lastSigDir != -1)
+waitLateBuy = rawBuyCond and isLateEntry and not isLateEntry[1]
+waitLateSell= rawSellCond and isLateEntry and not isLateEntry[1]
+
+var float sigEntry = na
+var float sigSL    = na
+var float sigTP1   = na
+var float sigTP2   = na
+
+var line lnEntry = na
+var line lnSL    = na
+var line lnTP1   = na
+var line lnTP2   = na
+var label lbEntry = na
+var label lbSL    = na
+var label lbTP1   = na
+var label lbTP2   = na
+
+if buyTrigger
+    lastSigDir   := 1
+    lastSigBar   := bar_index
+    lastSigEpoch := structEpoch
+    sigEntry     := close
+    slDist       = math.max(atr14 * atrMultSL, not na(bullOBLow) ? (close - bullOBLow) + atr14 * 0.25 : atr14 * 1.5)
+    sigSL        := close - slDist
+    sigTP1       := close + (slDist * rr1)
+    sigTP2       := close + (slDist * rr2)
+
+    if showSignals
+        label.new(bar_index, low, "BUY " + str.tostring(math.round(aiScore)) + "%", color=#00E676, textcolor=#0B1120, style=label.style_label_up, size=size.small)
+
+if sellTrigger
+    lastSigDir   := -1
+    lastSigBar   := bar_index
+    lastSigEpoch := structEpoch
+    sigEntry     := close
+    slDist       = math.max(atr14 * atrMultSL, not na(bearOBHigh) ? (bearOBHigh - close) + atr14 * 0.25 : atr14 * 1.5)
+    sigSL        := close + slDist
+    sigTP1       := close - (slDist * rr1)
+    sigTP2       := close - (slDist * rr2)
+
+    if showSignals
+        label.new(bar_index, high, "SELL " + str.tostring(math.round(aiScore)) + "%", color=#FF5252, textcolor=color.white, style=label.style_label_down, size=size.small)
+
+if showWait and (waitLateBuy or waitLateSell)
+    label.new(bar_index, waitLateBuy ? low : high, "WAIT", color=color.new(#F59E0B, 15), textcolor=#0B1120, style=waitLateBuy ? label.style_label_up : label.style_label_down, size=size.tiny)
+
+if showSLTP and (buyTrigger or sellTrigger)
+    line.delete(lnEntry)
+    line.delete(lnSL)
+    line.delete(lnTP1)
+    line.delete(lnTP2)
+    label.delete(lbEntry)
+    label.delete(lbSL)
+    label.delete(lbTP1)
+    label.delete(lbTP2)
+
+    x2 = bar_index + 16
+    lnEntry := line.new(bar_index, sigEntry, x2, sigEntry, color=#38BDF8, width=1, style=line.style_solid)
+    lnSL    := line.new(bar_index, sigSL, x2, sigSL, color=#FF5252, width=2, style=line.style_dotted)
+    lnTP1   := line.new(bar_index, sigTP1, x2, sigTP1, color=#00E676, width=1, style=line.style_dashed)
+    lnTP2   := line.new(bar_index, sigTP2, x2, sigTP2, color=#00E5FF, width=2, style=line.style_dashed)
+
+    lbEntry := label.new(x2, sigEntry, "ENTRY " + str.tostring(sigEntry, format.mintick), color=#38BDF8, textcolor=#0B1120, style=label.style_label_left, size=size.tiny)
+    lbSL    := label.new(x2, sigSL,    "SL "    + str.tostring(sigSL, format.mintick),    color=#FF5252, textcolor=color.white, style=label.style_label_left, size=size.tiny)
+    lbTP1   := label.new(x2, sigTP1,   "TP1 "   + str.tostring(sigTP1, format.mintick),   color=#00E676, textcolor=#0B1120, style=label.style_label_left, size=size.tiny)
+    lbTP2   := label.new(x2, sigTP2,   "TP2 "   + str.tostring(sigTP2, format.mintick),   color=#00E5FF, textcolor=#0B1120, style=label.style_label_left, size=size.tiny)
+
+// ==============================================================================
+// 7. DASHBOARD HUD SMARTTRADE ZONE (POJOK KANAN ATAS)
+// ==============================================================================
+var table hud = table.new(position.top_right, 2, 8, bgcolor=color.new(#0F172A, 8), border_color=#334155, border_width=1, frame_color=#10B981, frame_width=1)
+
+if showHUD and barstate.islast
+    sigText  = isLateEntry ? "WAIT (Late Entry)" : (lastSigDir == 1 ? "BUY" : (lastSigDir == -1 ? "SELL" : "WAIT / NETRAL"))
+    sigColor = isLateEntry ? #F59E0B : (lastSigDir == 1 ? #00E676 : (lastSigDir == -1 ? #FF5252 : #F59E0B))
+    obText   = str.tostring(activeDistPips, "0.0") + " pips" + (isLateEntry ? " (LATE)" : " (AMAN)")
+    pivText  = (distPivotPips >= 0 ? "+" : "") + str.tostring(distPivotPips, "0.0") + " pips"
+
+    table.cell(hud, 0, 0, "SmartTrade Zone AI", text_color=#00E676, text_size=size.small, bgcolor=#1E293B)
+    table.cell(hud, 1, 0, timeframe.period + " • " + syminfo.ticker, text_color=#38BDF8, text_size=size.small, bgcolor=#1E293B)
+
+    table.cell(hud, 0, 1, "Status Sinyal", text_color=#94A3B8, text_size=size.tiny)
+    table.cell(hud, 1, 1, sigText, text_color=sigColor, text_size=size.small)
+
+    table.cell(hud, 0, 2, "AI Confidence", text_color=#94A3B8, text_size=size.tiny)
+    table.cell(hud, 1, 2, str.tostring(math.round(aiScore)) + "%", text_color=color.white, text_size=size.tiny)
+
+    table.cell(hud, 0, 3, "Struktur SMC", text_color=#94A3B8, text_size=size.tiny)
+    table.cell(hud, 1, 3, smcStatus, text_color=trend == 1 ? #00E676 : (trend == -1 ? #FF5252 : #F59E0B), text_size=size.tiny)
+
+    table.cell(hud, 0, 4, "Jarak Pivot / RSI", text_color=#94A3B8, text_size=size.tiny)
+    table.cell(hud, 1, 4, pivText + " | " + str.tostring(rsi14, "0.0"), text_color=color.white, text_size=size.tiny)
+
+    table.cell(hud, 0, 5, "Jarak OB (Filter)", text_color=#94A3B8, text_size=size.tiny)
+    table.cell(hud, 1, 5, obText, text_color=isLateEntry ? #F59E0B : #00E676, text_size=size.tiny)
+
+    table.cell(hud, 0, 6, "Entry / SL", text_color=#94A3B8, text_size=size.tiny)
+    table.cell(hud, 1, 6, (na(sigEntry) ? "-" : str.tostring(sigEntry, format.mintick)) + " / " + (na(sigSL) ? "-" : str.tostring(sigSL, format.mintick)), text_color=#FF5252, text_size=size.tiny)
+
+    table.cell(hud, 0, 7, "TP1 / TP2", text_color=#94A3B8, text_size=size.tiny)
+    table.cell(hud, 1, 7, (na(sigTP1) ? "-" : str.tostring(sigTP1, format.mintick)) + " / " + (na(sigTP2) ? "-" : str.tostring(sigTP2, format.mintick)), text_color=#00E676, text_size=size.tiny)
+
+// ==============================================================================
+// 8. ALERT KONDISI OTOMATIS TRADINGVIEW
+// ==============================================================================
+alertcondition(buyTrigger,  title="SmartTrade BUY Signal",  message="SmartTrade Zone AI: Sinyal BUY terkonfirmasi (BOS/OB + Anti Late-Entry AMAN)")
+alertcondition(sellTrigger, title="SmartTrade SELL Signal", message="SmartTrade Zone AI: Sinyal SELL terkonfirmasi (BOS/OB + Anti Late-Entry AMAN)")
+alertcondition(waitLateBuy or waitLateSell, title="SmartTrade Late Entry Warning", message="SmartTrade Zone AI: WAIT - Harga sudah terlalu jauh dari Order Block (Late Entry)")
+```

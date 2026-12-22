@@ -16,6 +16,10 @@ ROOT = Path(__file__).resolve().parent.parent
 PKG = ROOT / 'UAS-PDV-Kelompok'
 CHARTS = ROOT / 'reports' / 'charts'
 SHOTS = PKG / '06_Bug_Report_dan_Bukti' / 'screenshots'
+PERF = json.loads((ROOT / 'reports' / 'perf' / 'perf-security-summary.json').read_text(encoding='utf-8'))
+PERF_RPS = PERF['performance']['throughputRps']
+PERF_AVG = PERF['performance']['overall']['avgMs']
+PERF_P95 = PERF['performance']['overall']['p95Ms']
 
 BG_DARK = RGBColor(15, 23, 42)
 CARD_BG = RGBColor(30, 41, 59)
@@ -63,7 +67,7 @@ def new_slide(prs, title_text, subtitle_text, slide_num):
     return slide
 
 
-def add_card(slide, left, top, w, h, heading, bullets, accent=ACCENT_TEAL):
+def add_card(slide, left, top, w, h, heading, bullets, accent=ACCENT_TEAL, bullet_size=12):
     box = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(left), Inches(top), Inches(w), Inches(h))
     box.fill.solid()
     box.fill.fore_color.rgb = CARD_BG
@@ -78,14 +82,14 @@ def add_card(slide, left, top, w, h, heading, bullets, accent=ACCENT_TEAL):
     p0.font.size = Pt(14.5)
     p0.font.bold = True
     p0.font.color.rgb = accent
-    p0.space_after = Pt(6)
+    p0.space_after = Pt(4 if bullet_size < 12 else 6)
 
     for b in bullets:
         p = tf.add_paragraph()
         p.text = f'• {b}'
-        p.font.size = Pt(12)
+        p.font.size = Pt(bullet_size)
         p.font.color.rgb = TEXT_WHITE
-        p.space_after = Pt(4)
+        p.space_after = Pt(2 if bullet_size < 12 else 4)
 
 
 def add_picture_fit(slide, img_path, left, top, max_w, max_h):
@@ -137,20 +141,23 @@ def build_slides():
     p2.font.color.rgb = ACCENT_BLUE
     p2.space_before = Pt(12)
 
-    add_card(s1, 0.9, 4.7, 3.6, 1.85, 'Identitas Kelompok', [
-        'Nama/Owner: Fikri Adam',
-        'Kelompok: [No Kelompok]',
-        'Universitas Pancasila (2026)'
-    ], ACCENT_BLUE)
-    add_card(s1, 4.8, 4.7, 3.8, 1.85, 'Cakupan Pengujian Real', [
+    add_card(s1, 0.6, 4.35, 4.75, 2.45, 'Identitas Kelompok ([No Kelompok])', [
+        'Fikri Adam (4523215001) — Owner & Test Lead',
+        'Havyzulhaq Aulia (4523215002)',
+        'Audrey Rizki Khafila Wijaksono (4523210025)',
+        'Aldi Deriansyah (4523215005)',
+        'Arjuna Satria (4523210021)',
+        'Teknik Informatika — Universitas Pancasila (2026)'
+    ], ACCENT_BLUE, bullet_size=10)
+    add_card(s1, 5.55, 4.35, 3.6, 2.45, 'Cakupan Pengujian Real', [
         '3 Modul & 11 REST Endpoints',
         '50 Black-Box + 15 RTM',
         '29 Unit (99.19% Stmt) + 75 API Asserts'
     ], ACCENT_TEAL)
-    add_card(s1, 8.9, 4.7, 3.6, 1.85, 'Jejak CI & Bonus (+5)', [
+    add_card(s1, 9.35, 4.35, 3.4, 2.45, 'Jejak CI & Bonus (+5)', [
         'Fail (1638ec1) -> Pass (fa7e01c)',
         '12 Bug Riil Fixed & Verified',
-        'Perf 3,313 req/s | Sec 5/5 Pass'
+        f'Perf {PERF_RPS} req/s | Sec 5/5 Pass'
     ], ACCENT_GOLD)
 
     # Slide 2: System Overview & 3 Modules
@@ -295,10 +302,10 @@ def build_slides():
     add_picture_fit(s11, SHOTS / '01_ui_login_bug06_fixed.png', 6.8, 1.5, 5.9, 4.9)
 
     # Slide 12: Bonus Performance, Security & Demo Plan
-    s12 = new_slide(prs, 'Bonus (+5 Poin): Load Test, Security Baseline & Demo Plan', '1,500 Request Konkuren (3,313.6 req/s, p95 = 10.43 ms) & 5/5 Guard Keamanan Staging', 12)
+    s12 = new_slide(prs, 'Bonus (+5 Poin): Load Test, Security Baseline & Demo Plan', f'1,500 Request Konkuren ({PERF_RPS} req/s, p95 = {PERF_P95} ms) & 5/5 Guard Keamanan Staging', 12)
     add_card(s12, 0.6, 1.5, 5.9, 5.0, 'Hasil Bonus & Keamanan Staging', [
         'Load Benchmark (20 VUs x 15 x 5 endpoints): 1,500 reqs, 0% Error',
-        'Throughput: 3,313.6 req/s | Avg: 5.93 ms | P95: 10.43 ms (<200ms)',
+        f'Throughput: {PERF_RPS} req/s | Avg: {PERF_AVG} ms | P95: {PERF_P95} ms (<200ms)',
         'SEC-01..05 PASS: Auth 401, Method 405, Proxy SSRF 400, SQLi Guard',
         'Lampiran Transparansi AI disertakan pada Bab 10 Laporan'
     ], ACCENT_BLUE)
@@ -331,10 +338,11 @@ def build_companion_slides_pdf(out_pdf):
     slides_content = [
         ('1. Pengujian & Validasi SPK Sinyal Trading Real-Time Berbasis SMC',
          'SmartTrade Zone Signal v2.1.0 — AI DSS XAUUSD/BTCUSD PWA, 11 REST Endpoints & MT5 Bridge',
-         ['Author / Owner: Fikri Adam (Kelompok [No Kelompok], Universitas Pancasila 2026)',
+         ['Kelompok [No Kelompok] (TI Univ. Pancasila 2026): Fikri Adam (4523215001) & Havyzulhaq Aulia (4523215002)',
+          'Anggota: Audrey Rizki Khafila Wijaksono (4523210025), Aldi Deriansyah (4523215005), Arjuna Satria (4523210021)',
           'Cakupan: 3 Modul Utama | 50 Black-Box + 15 RTM | 5 Fungsi CFG | 29/29 Unit PASS (99.19% Stmts)',
           'API & CI: 75/75 Newman Assertions PASS | Run 1 Fail (1638ec1) -> Run 2 Pass (fa7e01c)',
-          'Bonus: 1,500 Req Load Test (3,313.6 rps, p95 10.43 ms, 0% err) & 5/5 Security Checks'], None),
+          f'Bonus: 1,500 Req Load Test ({PERF_RPS} rps, p95 {PERF_P95} ms, 0% err) & 5/5 Security Checks'], None),
         ('2. Arsitektur Sistem & Dekomposisi 3 Modul Uji (Staging Local)',
          'Seluruh pengujian berjalan terisolasi di http://127.0.0.1:3100 (STAGING_OFFLINE_MOCK=1)',
          ['Modul 1 (Auth & UI PWA): /api/health, /api/auth/register, /api/auth/login, /api/auth/profile, Settings & WA',
@@ -380,7 +388,7 @@ def build_companion_slides_pdf(out_pdf):
          ['Instrumen siap pakai: tools/uat-sus-collector.html, Rekap_UAT_dan_SUS_Asli.xlsx, Berita_Acara_UAT.pdf'],
          SHOTS / '01_ui_login_bug06_fixed.png'),
         ('12. Bonus Performance Load Test, Security Baseline & Panduan Live Demo',
-         'Load Benchmark 1,500 Requests @ 20 VUs: 3,313.6 req/s | 0% Error | Avg 5.93ms | P95 10.43ms (<200ms)',
+         f'Load Benchmark 1,500 Requests @ 20 VUs: {PERF_RPS} req/s | 0% Error | Avg {PERF_AVG} ms | P95 {PERF_P95} ms (<200ms)',
          ['Security Scan (SEC-01..05): Auth 401, Method 405, Proxy SSRF 400, SQLi/Stack-Trace Guard, Headers — 5/5 PASS',
           'Live Demo: npm test -> npm run test:coverage -> npm run test:api -> Uji UI Staging & Git Log 1638ec1..fa7e01c'], None),
     ]
@@ -403,7 +411,7 @@ def build_companion_slides_pdf(out_pdf):
             c.setFillColor(colors.HexColor('#1E293B'))
             c.roundRect(1.4*cm, y_top - 0.55*cm, w - 2.8*cm, 0.9*cm, 6, stroke=1, fill=1)
             c.setFillColor(colors.white)
-            c.setFont('Helvetica', 10.5)
+            c.setFont('Helvetica', 9.5 if len(b) > 95 else 10.5)
             c.drawString(1.8*cm, y_top - 0.22*cm, f'• {b}')
             y_top -= 1.25*cm
 

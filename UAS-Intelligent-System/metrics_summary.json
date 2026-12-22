@@ -1,0 +1,253 @@
+{
+  "dataset_rows": 100,
+  "dataset_features": [
+    "Trend_Struktur",
+    "Pola_SMC",
+    "Jarak_Pivot_Pips",
+    "RSI_14",
+    "Rasio_Body_Candle",
+    "Rasio_Volume_Spike",
+    "Sentimen_Makro_USD",
+    "Jarak_Entry_Pips"
+  ],
+  "class_distribution": {
+    "BUY": 36,
+    "SELL": 34,
+    "WAIT": 30
+  },
+  "train_size": 80,
+  "test_size": 20,
+  "models": {
+    "Random Forest": {
+      "test_accuracy": 90.0,
+      "precision_weighted": 90.71,
+      "recall_weighted": 90.0,
+      "f1_weighted": 90.0,
+      "cv_mean_accuracy": 89.0,
+      "cv_std_accuracy": 8.6,
+      "cv_folds": [
+        90.0,
+        85.0,
+        95.0,
+        75.0,
+        100.0
+      ],
+      "confusion_matrix": [
+        [
+          6,
+          0,
+          1
+        ],
+        [
+          1,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          6
+        ]
+      ],
+      "classification_report": "              precision    recall  f1-score   support\n\n         BUY     0.8571    0.8571    0.8571         7\n        SELL     1.0000    0.8571    0.9231         7\n        WAIT     0.8571    1.0000    0.9231         6\n\n    accuracy                         0.9000        20\n   macro avg     0.9048    0.9048    0.9011        20\nweighted avg     0.9071    0.9000    0.9000        20\n"
+    },
+    "Decision Tree (CART)": {
+      "test_accuracy": 75.0,
+      "precision_weighted": 73.47,
+      "recall_weighted": 75.0,
+      "f1_weighted": 71.96,
+      "cv_mean_accuracy": 81.0,
+      "cv_std_accuracy": 7.35,
+      "cv_folds": [
+        85.0,
+        85.0,
+        70.0,
+        75.0,
+        90.0
+      ],
+      "confusion_matrix": [
+        [
+          6,
+          0,
+          1
+        ],
+        [
+          0,
+          7,
+          0
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "classification_report": "              precision    recall  f1-score   support\n\n         BUY     0.7500    0.8571    0.8000         7\n        SELL     0.7778    1.0000    0.8750         7\n        WAIT     0.6667    0.3333    0.4444         6\n\n    accuracy                         0.7500        20\n   macro avg     0.7315    0.7302    0.7065        20\nweighted avg     0.7347    0.7500    0.7196        20\n"
+    },
+    "K-NN (k=7)": {
+      "test_accuracy": 85.0,
+      "precision_weighted": 86.25,
+      "recall_weighted": 85.0,
+      "f1_weighted": 85.31,
+      "cv_mean_accuracy": 92.0,
+      "cv_std_accuracy": 5.1,
+      "cv_folds": [
+        100.0,
+        90.0,
+        90.0,
+        85.0,
+        95.0
+      ],
+      "confusion_matrix": [
+        [
+          6,
+          0,
+          1
+        ],
+        [
+          1,
+          6,
+          0
+        ],
+        [
+          1,
+          0,
+          5
+        ]
+      ],
+      "classification_report": "              precision    recall  f1-score   support\n\n         BUY     0.7500    0.8571    0.8000         7\n        SELL     1.0000    0.8571    0.9231         7\n        WAIT     0.8333    0.8333    0.8333         6\n\n    accuracy                         0.8500        20\n   macro avg     0.8611    0.8492    0.8521        20\nweighted avg     0.8625    0.8500    0.8531        20\n"
+    }
+  },
+  "feature_importance_pct": {
+    "Jarak_Pivot_Pips": 21.26,
+    "Jarak_Entry_Pips": 19.92,
+    "RSI_14": 15.58,
+    "Rasio_Volume_Spike": 12.16,
+    "Trend_Struktur": 11.65,
+    "Rasio_Body_Candle": 9.13,
+    "Pola_SMC": 7.91,
+    "Sentimen_Makro_USD": 2.38
+  },
+  "sample_head": [
+    {
+      "ID_Sampel": "M5-001",
+      "Trend_Struktur": 1,
+      "Pola_SMC": 2,
+      "Jarak_Pivot_Pips": 26.4,
+      "RSI_14": 46.7,
+      "Rasio_Body_Candle": 0.54,
+      "Rasio_Volume_Spike": 1.27,
+      "Sentimen_Makro_USD": 0,
+      "Jarak_Entry_Pips": 5.5,
+      "Label_Sinyal": "BUY"
+    },
+    {
+      "ID_Sampel": "M5-002",
+      "Trend_Struktur": 1,
+      "Pola_SMC": 1,
+      "Jarak_Pivot_Pips": 12.2,
+      "RSI_14": 62.8,
+      "Rasio_Body_Candle": 0.68,
+      "Rasio_Volume_Spike": 2.19,
+      "Sentimen_Makro_USD": 1,
+      "Jarak_Entry_Pips": 2.6,
+      "Label_Sinyal": "BUY"
+    },
+    {
+      "ID_Sampel": "M5-003",
+      "Trend_Struktur": -1,
+      "Pola_SMC": 1,
+      "Jarak_Pivot_Pips": 4.4,
+      "RSI_14": 53.2,
+      "Rasio_Body_Candle": 0.43,
+      "Rasio_Volume_Spike": 1.39,
+      "Sentimen_Makro_USD": -1,
+      "Jarak_Entry_Pips": 6.9,
+      "Label_Sinyal": "WAIT"
+    },
+    {
+      "ID_Sampel": "M5-004",
+      "Trend_Struktur": 0,
+      "Pola_SMC": 2,
+      "Jarak_Pivot_Pips": 16.1,
+      "RSI_14": 57.3,
+      "Rasio_Body_Candle": 0.79,
+      "Rasio_Volume_Spike": 0.95,
+      "Sentimen_Makro_USD": 0,
+      "Jarak_Entry_Pips": 9.1,
+      "Label_Sinyal": "BUY"
+    },
+    {
+      "ID_Sampel": "M5-005",
+      "Trend_Struktur": -1,
+      "Pola_SMC": -1,
+      "Jarak_Pivot_Pips": -5.2,
+      "RSI_14": 53.4,
+      "Rasio_Body_Candle": 0.25,
+      "Rasio_Volume_Spike": 0.91,
+      "Sentimen_Makro_USD": -1,
+      "Jarak_Entry_Pips": 4.8,
+      "Label_Sinyal": "WAIT"
+    },
+    {
+      "ID_Sampel": "M5-006",
+      "Trend_Struktur": 1,
+      "Pola_SMC": 2,
+      "Jarak_Pivot_Pips": 13.0,
+      "RSI_14": 64.5,
+      "Rasio_Body_Candle": 0.86,
+      "Rasio_Volume_Spike": 1.38,
+      "Sentimen_Makro_USD": -1,
+      "Jarak_Entry_Pips": 3.8,
+      "Label_Sinyal": "BUY"
+    },
+    {
+      "ID_Sampel": "M5-007",
+      "Trend_Struktur": 1,
+      "Pola_SMC": 0,
+      "Jarak_Pivot_Pips": 11.7,
+      "RSI_14": 61.6,
+      "Rasio_Body_Candle": 0.9,
+      "Rasio_Volume_Spike": 1.9,
+      "Sentimen_Makro_USD": 0,
+      "Jarak_Entry_Pips": 9.4,
+      "Label_Sinyal": "BUY"
+    },
+    {
+      "ID_Sampel": "M5-008",
+      "Trend_Struktur": -1,
+      "Pola_SMC": -1,
+      "Jarak_Pivot_Pips": -1.9,
+      "RSI_14": 35.6,
+      "Rasio_Body_Candle": 0.75,
+      "Rasio_Volume_Spike": 1.76,
+      "Sentimen_Makro_USD": 1,
+      "Jarak_Entry_Pips": 1.8,
+      "Label_Sinyal": "SELL"
+    },
+    {
+      "ID_Sampel": "M5-009",
+      "Trend_Struktur": -1,
+      "Pola_SMC": -2,
+      "Jarak_Pivot_Pips": -16.8,
+      "RSI_14": 20.8,
+      "Rasio_Body_Candle": 0.49,
+      "Rasio_Volume_Spike": 0.91,
+      "Sentimen_Makro_USD": 1,
+      "Jarak_Entry_Pips": 13.1,
+      "Label_Sinyal": "WAIT"
+    },
+    {
+      "ID_Sampel": "M5-010",
+      "Trend_Struktur": -1,
+      "Pola_SMC": -1,
+      "Jarak_Pivot_Pips": -20.6,
+      "RSI_14": 44.7,
+      "Rasio_Body_Candle": 0.45,
+      "Rasio_Volume_Spike": 2.03,
+      "Sentimen_Makro_USD": 1,
+      "Jarak_Entry_Pips": 2.6,
+      "Label_Sinyal": "SELL"
+    }
+  ]
+}

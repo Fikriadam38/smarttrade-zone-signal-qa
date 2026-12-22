@@ -1,0 +1,58 @@
+{
+  "root": "C:\\Users\\USER\\.gemini\\antigravity\\scratch\\SmartTradeZoneSignal",
+  "generatedAt": "2026-12-17T11:10:03.375Z",
+  "results": {
+    "X:BB32": {
+      "passed": true,
+      "detail": "BTCUSD -> HTTP 200, entry_price=96420; symbol INVALID -> HTTP 400"
+    },
+    "X:BB39": {
+      "passed": true,
+      "detail": "input 0 / negatif / non-numerik ditolak semua: true"
+    },
+    "X:BB41": {
+      "passed": true,
+      "detail": "High=Low=Close=3550 -> valid=true, pivot=3550, bias=NETRAL"
+    },
+    "S:BUG06": {
+      "passed": true,
+      "detail": "login-password type=password: true; aturan panjang/angka pada handleLogin: true"
+    },
+    "S:BUG09": {
+      "passed": true,
+      "detail": "checkbox pref-* tersimpan: true; handler wa.me: true"
+    },
+    "S:BUG03": {
+      "passed": true,
+      "detail": "listener DOMContentLoaded yang memanggil runNewsCountdownClock: 1; serviceWorker.register: 1"
+    },
+    "S:BUG07": {
+      "passed": true,
+      "detail": "class bar-container lama dipakai: false; btc-bar di dalam .ai-score > .progress-bar: true"
+    },
+    "S:BUG08": {
+      "passed": true,
+      "detail": "guard Array.isArray(tvData?.data) pada fetchLiveCandleSignals: true"
+    },
+    "S:BUG12": {
+      "passed": true,
+      "detail": "isi #cell-fc-pce = \"+0.3%\" (acuan API/aktual: 0.3%)"
+    },
+    "S:BUG02a": {
+      "passed": true,
+      "detail": "teks cooldown memakai pengali 5 detik: true"
+    },
+    "S:BUG02b": {
+      "passed": true,
+      "detail": "saveState() dipanggil pada blok cooldown === 0: true"
+    },
+    "S:BUG04ui": {
+      "passed": true,
+      "detail": "calculateRisk() di app.js menolak risiko > 100% dan menaikkan lot mikro ke 0.01"
+    },
+    "S:STATE": {
+      "passed": true,
+      "detail": "app.js memuat transisi state.status = 'ACTIVE' dan 'WAITING'"
+    }
+  }
+}

@@ -5,9 +5,11 @@ param(
 $ErrorActionPreference = 'Stop'
 $word = $null
 $doc = $null
+$hadDocs = $false
 try {
   $word = New-Object -ComObject Word.Application
-  $word.Visible = $false
+  $hadDocs = ($word.Documents.Count -gt 0)
+  if (-not $hadDocs) { $word.Visible = $false }
   $word.DisplayAlerts = 0
   $doc = $word.Documents.Open($DocxPath)
   $doc.Repaginate()
@@ -16,9 +18,9 @@ try {
   foreach ($f in $doc.TablesOfFigures) { $f.Update() }
   $doc.Repaginate()
   $doc.Save()
-  $doc.SaveAs([ref]$PdfPath, [ref]17)
+  $doc.ExportAsFixedFormat($PdfPath, 17)
   Write-Output "Exported PDF successfully: $PdfPath"
 } finally {
   if ($doc -ne $null) { $doc.Close($false) }
-  if ($word -ne $null) { $word.Quit() }
+  if ($word -ne $null -and (-not $hadDocs)) { $word.Quit() }
 }
