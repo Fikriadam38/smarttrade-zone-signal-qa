@@ -10,7 +10,7 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parent.parent
-PKG = ROOT / 'UAS-PDV-Kelompok'
+PKG = ROOT / 'UAS-PDV-Kelompok 3'
 CHARTS = ROOT / 'reports' / 'charts'
 
 FONT = 'Arial'
@@ -359,9 +359,11 @@ def main():
 
     role_tbl = [
         ['Peran Tim QA', 'Penanggung Jawab Tim', 'Tanggung Jawab Utama dalam Proyek UAS'],
-        ['Test Lead & Owner', 'Fikri Adam (4523215001)', 'Menyusun Test Plan ISO 29119-3, Risk Matrix, mengawal gerbang Exit Criteria, dan menyatukan Laporan Akhir.'],
-        ['Test Engineer (Black-Box & UAT)', 'Anggota Tim (Havyzulhaq Aulia, Audrey Rizki Khafila Wijaksono, Aldi Deriansyah, Arjuna Satria — sesuai Lembar Kontribusi)', 'Merancang 50 test case EP/BVA/Decision Table/State Transition, RTM 15 kebutuhan, mengelola Defect Log BUG-01..12, serta memimpin sesi UAT & SUS nyata.'],
-        ['Automation & White-Box Engineer', 'Anggota Tim (Havyzulhaq Aulia, Audrey Rizki Khafila Wijaksono, Aldi Deriansyah, Arjuna Satria — sesuai Lembar Kontribusi)', 'Menggambar 5 CFG & V(G), menulis 29 Vitest unit tests, membangun 4 folder Postman/Newman + CSV DDT, serta mengeksekusi pipeline CI Run 1 Failed -> Run 2 Passed dan Load Benchmark.'],
+        ['Pemilik Aplikasi & Test Lead', 'Fikri Adam (4523215001)', 'Penyusunan Test Plan ISO 29119-3, arsitektur SmartTrade, koordinasi perbaikan bug & Laporan Akhir.'],
+        ['Bug / Defect Management', 'Havyzulhaq Aulia (4523215002)', 'Mencatat bug, menetapkan severity & priority, memantau perbaikan developer, dan retesting pasca-fix via Defect_Tracker_SmartTrade.xlsx & GitHub.'],
+        ['Test Engineer (Black-Box & Defect)', 'Audrey Rizki Khafila Wijaksono (4523210025)', 'Merancang 50 test case EP/BVA/Decision Table/State Transition, RTM 15 kebutuhan, serta verifikasi bug (BUG-01..12).'],
+        ['System Test, UAT & Usability', 'Aldi Deriansyah (4523215005)', 'Menyusun skenario UAT end-to-end, Berita Acara UAT 5 pengguna, kuesioner SUS 10 responden beserta perhitungan skor & interpretasi.'],
+        ['Automation & White-Box Engineer', 'Arjuna Satria (4523210021)', 'Analisis White-Box (5 CFG & V(G)), 29 Vitest unit tests (99,19% coverage), Postman/Newman (75 assertions + CSV DDT), & GitHub Actions CI.'],
     ]
     add_table(doc, role_tbl, [4.2, 4.4, 9.2], zebra=True)
 

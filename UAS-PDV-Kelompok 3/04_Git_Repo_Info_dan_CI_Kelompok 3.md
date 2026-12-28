@@ -12,7 +12,8 @@ Seluruh source code aplikasi dan otomasi pengujian tersimpan lengkap di direktor
 
 ## Status GitHub Repository & GitHub Actions Cloud (Terverifikasi Online)
 - **Tautan Repositori Publik:** `https://github.com/Fikriadam38/smarttrade-zone-signal-qa` (Branch `main`)
-- **Status Workflow CI Cloud:** **Success** (`SmartTrade Zone Signal CI #1` — `18s` job Vitest & V8 Coverage + `17s` job Newman API, total `46s`, `2 Artifacts`)
+- **Status Workflow CI Cloud:** **Success** (`SmartTrade Zone Signal CI` — `Vitest & V8 Coverage` + `Automated API Newman` + Artifacts)
+- **Keterpisahan Mata Kuliah:** Repositori publik ini khusus berisi kode aplikasi SmartTrade Zone Signal dan deliverable **UAS PVAL (`UAS-PDV-Kelompok 3`)** tanpa file tugas mata kuliah lain.
 - **Perintah Pembaruan (bila ada update data UAT/SUS):**
   ```bash
   git add .

@@ -11,7 +11,7 @@ from reportlab.platypus import (
 from reportlab.lib.enums import TA_CENTER, TA_LEFT
 
 ROOT = Path(__file__).resolve().parent.parent
-PKG = ROOT / 'UAS-PDV-Kelompok'
+PKG = ROOT / 'UAS-PDV-Kelompok 3'
 CHARTS = ROOT / 'reports' / 'charts'
 
 NAVY = colors.HexColor('#0F172A')
@@ -89,7 +89,7 @@ def styled_table(data, col_widths, st, zebra=True):
 
 def build_test_plan_pdf():
     st = make_styles()
-    out = PKG / '02_Test_Plan_dan_Risk_Analysis.pdf'
+    out = PKG / '02_Test_Plan_dan_Risk_Analysis_Kelompok 3.pdf'
     doc = SimpleDocTemplate(str(out), pagesize=A4, leftMargin=1.6*cm, rightMargin=1.6*cm, topMargin=1.8*cm, bottomMargin=1.7*cm)
     story = []
 
@@ -186,9 +186,11 @@ def build_test_plan_pdf():
 
     role_tbl = [
         ['Peran Tim QA', 'Penanggung Jawab Tim', 'Tanggung Jawab Utama dalam Proyek UAS'],
-        ['Test Lead & Owner', 'Fikri Adam (4523215001)', 'Menyusun Test Plan ISO 29119-3, Risk Matrix, mengawal gerbang Exit Criteria, dan menyatukan Laporan Akhir.'],
-        ['Test Engineer (Black-Box & UAT)', 'Anggota Tim (Havyzulhaq Aulia, Audrey Rizki Khafila Wijaksono, Aldi Deriansyah, Arjuna Satria — sesuai Lembar Kontribusi)', 'Merancang 50 test case EP/BVA/Decision Table/State Transition, RTM 15 kebutuhan, mengelola Defect Log BUG-01..12, serta memimpin sesi UAT & SUS nyata.'],
-        ['Automation & White-Box Engineer', 'Anggota Tim (Havyzulhaq Aulia, Audrey Rizki Khafila Wijaksono, Aldi Deriansyah, Arjuna Satria — sesuai Lembar Kontribusi)', 'Menggambar 5 CFG & V(G), menulis 29 Vitest unit tests, membangun 4 folder Postman/Newman + CSV DDT, serta mengeksekusi pipeline CI Run 1 Failed -> Run 2 Passed dan Load Benchmark.'],
+        ['Pemilik Aplikasi & Test Lead', 'Fikri Adam (4523215001)', 'Penyusunan Test Plan ISO 29119-3, arsitektur SmartTrade, koordinasi perbaikan bug & Laporan Akhir.'],
+        ['Bug / Defect Management', 'Havyzulhaq Aulia (4523215002)', 'Mencatat bug, menetapkan severity & priority, memantau perbaikan developer, dan retesting pasca-fix via Defect_Tracker_SmartTrade.xlsx & GitHub.'],
+        ['Test Engineer (Black-Box & Defect)', 'Audrey Rizki Khafila Wijaksono (4523210025)', 'Merancang 50 test case EP/BVA/Decision Table/State Transition, RTM 15 kebutuhan, serta verifikasi bug (BUG-01..12).'],
+        ['System Test, UAT & Usability', 'Aldi Deriansyah (4523215005)', 'Menyusun skenario UAT end-to-end, Berita Acara UAT 5 pengguna, kuesioner SUS 10 responden beserta perhitungan skor & interpretasi.'],
+        ['Automation & White-Box Engineer', 'Arjuna Satria (4523210021)', 'Analisis White-Box (5 CFG & V(G)), 29 Vitest unit tests (99,19% coverage), Postman/Newman (75 assertions + CSV DDT), & GitHub Actions CI.'],
     ]
     story.append(styled_table(role_tbl, [4.2*cm, 4.2*cm, 9.0*cm], st))
 
@@ -295,7 +297,7 @@ def build_uat_and_member_templates():
     print('Saved:', out_sus)
 
     # Deliverable 9: Lembar Kontribusi Anggota
-    out_mem = PKG / '09_Lembar_Kontribusi_Anggota.pdf'
+    out_mem = PKG / '09_Lembar_Kontribusi_Anggota_Kelompok 3.pdf'
     doc3 = SimpleDocTemplate(str(out_mem), pagesize=A4, leftMargin=1.6*cm, rightMargin=1.6*cm, topMargin=1.8*cm, bottomMargin=1.7*cm)
     s3 = []
     s3.append(Paragraph('LEMBAR KONTRIBUSI ANGGOTA KELOMPOK', st['title']))
@@ -312,16 +314,16 @@ def build_uat_and_member_templates():
     s3.append(Spacer(1, 0.3*cm))
     mem_tbl = [['No', 'Nama Lengkap Mahasiswa', 'NPM / NIM', 'Peran QA Utama', 'Daftar Deliverable / Tugas Spesifik yang Dikerjakan', '% Bobot', 'Paraf Asli']]
     members = [
-        ('1', 'Fikri Adam', '4523215001', 'Pemilik Aplikasi & Test Lead', 'Penyusunan Test Plan, arsitektur aplikasi SmartTrade, koordinasi perbaikan bug & laporan akhir.'),
-        ('2', 'Havyzulhaq Aulia', '4523215002', '[Test Eng / Automation Eng]', '[Isi rincian modul/bagian uji yang dikerjakan]'),
-        ('3', 'Audrey Rizki Khafila Wijaksono', '4523210025', '[Test Eng / Automation Eng]', '[Isi rincian modul/bagian uji yang dikerjakan]'),
-        ('4', 'Aldi Deriansyah', '4523215005', '[Test Eng / Automation Eng]', '[Isi rincian modul/bagian uji yang dikerjakan]'),
-        ('5', 'Arjuna Satria', '4523210021', '[Test Eng / Automation Eng]', '[Isi rincian modul/bagian uji yang dikerjakan]'),
+        ('1', 'Fikri Adam', '4523215001', 'Pemilik Aplikasi & Test Lead', 'Penyusunan Test Plan, arsitektur aplikasi SmartTrade, koordinasi perbaikan bug & laporan akhir.', '20%'),
+        ('2', 'Havyzulhaq Aulia', '4523215002', 'Bug / Defect Management', 'Mencatat bug yang ditemukan, menentukan prioritas & severity, mengirim laporan bug ke developer, memantau perbaikan, serta retesting pasca-fix. Tools: Defect_Tracker_SmartTrade.xlsx & GitHub.', '20%'),
+        ('3', 'Audrey Rizki Khafila Wijaksono', '4523210025', 'Test Engineer (Black-Box & Defect)', 'Test case black-box (EP, BVA, Decision Table, State Transition), RTM 15 kebutuhan, serta pencatatan & verifikasi bug (BUG-01..12).', '20%'),
+        ('4', 'Aldi Deriansyah', '4523215005', 'System Test, UAT & Usability', 'Skenario UAT end-to-end, Berita Acara UAT, kuesioner SUS beserta perhitungan skor dan interpretasi.', '20%'),
+        ('5', 'Arjuna Satria', '4523210021', 'Automation & White-Box Engineer', 'Analisis White-Box (CFG & Cyclomatic Complexity 5 fungsi inti), 29 unit test Vitest (coverage 99,19%), Automated API Testing Postman & Newman (8+ endpoint, 75 assertion, data-driven CSV), serta pipeline CI GitHub Actions.', '20%'),
     ]
-    for no_m, nama_m, npm_m, peran_m, tugas_m in members:
-        mem_tbl.append([no_m, nama_m, npm_m, peran_m, tugas_m, '[__]%', '\n'])
+    for no_m, nama_m, npm_m, peran_m, tugas_m, pct_m in members:
+        mem_tbl.append([no_m, nama_m, npm_m, peran_m, tugas_m, pct_m, '\n\n'])
     mem_tbl.append(['', 'TOTAL KONTRIBUSI', '', '', 'Wajib genap 100% sesuai kontribusi aktual seluruh anggota.', '100%', ''])
-    s3.append(styled_table(mem_tbl, [0.8*cm, 3.9*cm, 2.3*cm, 2.7*cm, 4.2*cm, 1.4*cm, 2.1*cm], st))
+    s3.append(styled_table(mem_tbl, [0.8*cm, 3.6*cm, 2.2*cm, 2.8*cm, 4.7*cm, 1.3*cm, 2.0*cm], st))
     s3.append(Spacer(1, 0.4*cm))
     s3.append(Paragraph('<b>Deklarasi Etika & Penggunaan Alat Bantu AI:</b> Kami menyatakan bahwa seluruh hasil eksekusi pengujian unit, API, coverage, CI, bug report, dan survei pengguna akhir dikumpulkan secara jujur serta transparan.', st['body']))
     doc3.build(s3, onFirstPage=footer_canvas('Deliverable 9: Lembar Kontribusi Anggota'), onLaterPages=footer_canvas('Deliverable 9: Lembar Kontribusi Anggota'))
@@ -388,7 +390,8 @@ Seluruh source code aplikasi dan otomasi pengujian tersimpan lengkap di direktor
 
 ## Status GitHub Repository & GitHub Actions Cloud (Terverifikasi Online)
 - **Tautan Repositori Publik:** `https://github.com/Fikriadam38/smarttrade-zone-signal-qa` (Branch `main`)
-- **Status Workflow CI Cloud:** **Success** (`SmartTrade Zone Signal CI #1` — `18s` job Vitest & V8 Coverage + `17s` job Newman API, total `46s`, `2 Artifacts`)
+- **Status Workflow CI Cloud:** **Success** (`SmartTrade Zone Signal CI` — `Vitest & V8 Coverage` + `Automated API Newman` + Artifacts)
+- **Keterpisahan Mata Kuliah:** Repositori publik ini khusus berisi kode aplikasi SmartTrade Zone Signal dan deliverable **UAS PVAL (`UAS-PDV-Kelompok 3`)** tanpa file tugas mata kuliah lain.
 - **Perintah Pembaruan (bila ada update data UAT/SUS):**
   ```bash
   git add .
@@ -413,8 +416,8 @@ Seluruh source code aplikasi dan otomasi pengujian tersimpan lengkap di direktor
         .replace('__SEC_PASS__', f"{perf_json['securityBaseline']['passedChecks']}")
         .replace('__SEC_TOTAL__', f"{perf_json['securityBaseline']['totalChecks']}")
     )
-    (PKG / '04_Git_Repo_Info_dan_CI.md').write_text(git_md, encoding='utf-8')
-    print('Saved:', PKG / '04_Git_Repo_Info_dan_CI.md')
+    (PKG / '04_Git_Repo_Info_dan_CI_Kelompok 3.md').write_text(git_md, encoding='utf-8')
+    print('Saved:', PKG / '04_Git_Repo_Info_dan_CI_Kelompok 3.md')
 
 
 if __name__ == '__main__':

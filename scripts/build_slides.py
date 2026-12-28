@@ -16,7 +16,7 @@ from pptx.oxml.xmlchemy import OxmlElement
 from pptx.util import Inches, Pt
 
 ROOT = Path(__file__).resolve().parent.parent
-PKG = ROOT / 'UAS-PDV-Kelompok'
+PKG = ROOT / 'UAS-PDV-Kelompok 3'
 R = ROOT / 'reports'
 CHARTS = R / 'charts'
 SHOTS = PKG / '06_Bug_Report_dan_Bukti' / 'screenshots'
@@ -432,13 +432,13 @@ def build_slides():
         s1, 0.72, 4.45, 7.65, 2.50,
         ['Nama Mahasiswa (Kelompok 3)', 'NPM / NIM', 'Peran QA'],
         [
-            ['Fikri Adam', '4523215001', 'Owner & Test Lead'],
-            ['Havyzulhaq Aulia', '4523215002', 'QA / Test Engineer'],
-            ['Audrey Rizki Khafila Wijaksono', '4523210025', 'QA / Test Engineer'],
-            ['Aldi Deriansyah', '4523215005', 'Automation / QA Engineer'],
-            ['Arjuna Satria', '4523210021', 'Automation / QA Engineer'],
+            ['Fikri Adam', '4523215001', 'Pemilik Aplikasi & Test Lead'],
+            ['Havyzulhaq Aulia', '4523215002', 'Bug / Defect Management'],
+            ['Audrey Rizki Khafila Wijaksono', '4523210025', 'Test Eng. (Black-Box & Defect)'],
+            ['Aldi Deriansyah', '4523215005', 'System Test, UAT & Usability'],
+            ['Arjuna Satria', '4523210021', 'Automation & White-Box Eng.'],
         ],
-        [3.35, 1.65, 2.65], font_size=9.5
+        [3.10, 1.55, 3.00], font_size=9.5
     )
 
     add_panel(s1, 8.60, 4.45, 4.15, 2.50, 'Ringkasan Integritas & Bukti', [
@@ -513,11 +513,12 @@ def build_slides():
         ('Lapangan: ', '5 penguji UAT bertanda tangan & 10 SUS asli'),
     ], SKY, font_size=10.5)
 
-    add_panel(s3, 8.42, 4.45, 4.36, 2.37, 'Struktur Peran Tim QA (5 Anggota)', [
-        ('Test Lead: ', 'Rencana uji, koordinasi bug & laporan'),
-        ('Test Engineer: ', '50 skenario Black-Box, RTM & UAT/SUS'),
-        ('Automation Eng: ', 'CFG V(G), Vitest V8, Newman & GitHub CI'),
-    ], GOLD, font_size=10.5)
+    add_panel(s3, 8.42, 4.45, 4.36, 2.37, 'Struktur Peran Tim QA (Kelompok 3)', [
+        ('Test Lead (Fikri): ', 'Test Plan, arsitektur, koordinasi bug & laporan'),
+        ('Defect & Black-Box (Havyzulhaq & Audrey): ', 'Defect Log, 50 TC & RTM'),
+        ('System, UAT & SUS (Aldi): ', '12 UAT end-to-end & 10 SUS'),
+        ('Automation & White-Box (Arjuna): ', 'CFG V(G), Vitest, Newman & CI'),
+    ], GOLD, font_size=9.8)
 
     # ================= SLIDE 4: ROI AUTOMATION =================
     s4 = new_slide(prs, 'Strategi Piramida & Break-Even ROI Otomasi (Pertemuan 5)',
@@ -712,7 +713,7 @@ def build_slides():
         ('Tahap 3 — App & Artefak: ', 'Jalankan npm start -> uji UI Staging BUG-06/BUG-04 & tunjukkan Excel, Test Report, Artikel PVAL'),
     ], SKY, font_size=10, numbered=False)
 
-    out_pptx = PKG / '08_Slide_Demo_UAS.pptx'
+    out_pptx = PKG / '08_Slide_Demo_UAS_Kelompok 3.pptx'
     try:
         prs.save(str(out_pptx))
         print('Saved Executive PPTX:', out_pptx)
@@ -724,7 +725,7 @@ def build_slides():
         print('LOCKED -> Saved fallback PPTX:', out_pptx)
 
     # Convert PPTX -> PDF identically if LibreOffice is present (PowerPoint COM handled via export_pptx_to_pdf.ps1)
-    out_pdf = PKG / '08_Slide_Demo_UAS.pdf'
+    out_pdf = PKG / '08_Slide_Demo_UAS_Kelompok 3.pdf'
     soffice = shutil.which('soffice') or shutil.which('libreoffice')
     if soffice:
         subprocess.run([soffice, '--headless', '--convert-to', 'pdf', '--outdir', str(PKG), str(out_pptx)], check=True)

@@ -12,7 +12,7 @@ from docx_helpers import (
 )
 
 ROOT = Path(__file__).resolve().parent.parent
-PKG = ROOT / 'UAS-PDV-Kelompok'
+PKG = ROOT / 'UAS-PDV-Kelompok 3'
 R = ROOT / 'reports'
 CHARTS = R / 'charts'
 SHOTS = PKG / '06_Bug_Report_dan_Bukti' / 'screenshots'
@@ -36,7 +36,7 @@ def main():
     extra_r1 = load_json(R / 'evidence' / 'extra-run1-baseline.json')['results']
     extra_r2 = load_json(R / 'evidence' / 'extra-run2-fixed.json')['results']
 
-    wb_rtm = openpyxl.load_workbook(PKG / '03_Test_Case_RTM_Eksekusi.xlsx', data_only=False)
+    wb_rtm = openpyxl.load_workbook(PKG / '03_Test_Case_RTM_Eksekusi_Kelompok 3.xlsx', data_only=False)
     wb_bug = openpyxl.load_workbook(PKG / '06_Bug_Report_dan_Bukti' / 'Defect_Tracker_SmartTrade.xlsx', data_only=False)
 
     # Hitung agregat Black-Box langsung dari data terverifikasi (tanpa angka ketik manual)
