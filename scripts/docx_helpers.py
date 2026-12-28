@@ -209,7 +209,7 @@ def _cell_margins(table, top=40, bottom=40, left=70, right=70):
     tblpr.append(mar)
 
 
-def table(doc, title, headers, rows, widths, font=9.5, center_cols=(), status_cols=(), caption_kind='Tabel'):
+def table(doc, title, headers, rows, widths, font=9.5, center_cols=(), status_cols=(), caption_kind='Tabel', trailing_space=True):
     """Tabel dengan judul di atas. status_cols: indeks kolom berisi PASS/FAIL untuk diberi warna."""
     caption(doc, caption_kind, title)
     t = doc.add_table(rows=1, cols=len(headers))
@@ -263,11 +263,12 @@ def table(doc, title, headers, rows, widths, font=9.5, center_cols=(), status_co
     for r in t.rows:
         for i, c in enumerate(r.cells):
             c.width = Cm(widths[i])
-    sp = doc.add_paragraph()
-    sp.paragraph_format.space_before = Pt(0)
-    sp.paragraph_format.space_after = Pt(2)
-    r_sp = sp.add_run()
-    r_sp.font.size = Pt(2)
+    if trailing_space:
+        sp = doc.add_paragraph()
+        sp.paragraph_format.space_before = Pt(0)
+        sp.paragraph_format.space_after = Pt(2)
+        r_sp = sp.add_run()
+        r_sp.font.size = Pt(2)
     return t
 
 

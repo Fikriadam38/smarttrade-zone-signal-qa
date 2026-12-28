@@ -686,8 +686,8 @@ def main():
     j_para(doc,
            'Program Studi Teknik Informatika, Fakultas Teknik, Universitas Pancasila, Jakarta Selatan, Indonesia\n'
            'NPM: 4523215001 (1), 4523215002 (2), 4523210025 (3), 4523215005 (4), 4523210021 (5)\n'
-           'Korespondensi (\u2217): [[email.ketua@univpancasila.ac.id]]  |  Kelompok: [[Isi Nomor Kelompok]]  |  '
-           'Dosen Pengampu: [[Nama Dosen Pengampu PVAL]]',
+           'Korespondensi (\u2217): adam9523001@univpancasila.ac.id  |  Kelompok: 3  |  '
+           'Dosen Pengampu: Ninuk Wiliani, S.Si., M.Kom., Ph.D',
            size=8.8, align=WD_ALIGN_PARAGRAPH.CENTER, after=10, indent=0, italic=True, color=RGBColor(51, 65, 85))
 
     # Abstrak

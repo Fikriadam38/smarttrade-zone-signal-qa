@@ -66,7 +66,7 @@ def main():
     ], size=11, bold=False, space_after=24)
 
     center_block(doc, [
-        'Kelompok [[Isi Nomor Kelompok]]',
+        'Kelompok 3',
         'Disusun Oleh:',
         'Fikri Adam  (4523215001)',
         'Havyzulhaq Aulia  (4523215002)',
@@ -75,7 +75,7 @@ def main():
         'Arjuna Satria  (4523210021)',
         '',
         'Dosen Pengampu:',
-        '[[Nama Dosen Pengampu PVAL]]'
+        'Ninuk Wiliani, S.Si., M.Kom., Ph.D'
     ], size=11.5, bold=False, space_after=24)
 
     center_block(doc, [
@@ -88,21 +88,15 @@ def main():
     # ================= KATA PENGANTAR =================
     heading(doc, 'KATA PENGANTAR', level=1, page_break=True)
     body(doc,
-         'Puji syukur penulis panjatkan kepada Tuhan Yang Maha Esa atas terselesaikannya laporan Proyek Besar Ujian Akhir Semester '
-         '(UAS) mata kuliah Pengujian dan Validasi Perangkat Lunak Terintegrasi dengan judul **Pengujian dan Validasi Sistem Pendukung '
-         'Keputusan Sinyal Trading Real-Time Berbasis Smart Money Concepts**. Laporan ini mendokumentasikan satu siklus utuh '
-         '*Software Testing Life Cycle* (STLC) pada aplikasi **SmartTrade Zone Signal v2.1.0**, mencakup perencanaan pengujian berbasis risiko, '
-         'perancangan kasus uji Black-Box dan White-Box, otomatisasi pengujian unit dan REST API, integrasi berkelanjutan (CI), '
-         'manajemen cacat (*defect management*), protokol UAT/SUS lapangan dengan data manusia nyata, serta pengujian beban dan keamanan dasar.',
+         'Puji syukur kami panjatkan ke hadirat Tuhan Yang Maha Esa karena laporan Proyek Besar Ujian Akhir Semester (UAS) mata kuliah Pengujian dan Validasi Perangkat Lunak ini dapat kami selesaikan tepat waktu. '
+         'Laporan berjudul **Pengujian dan Validasi Sistem Pendukung Keputusan Sinyal Trading Real-Time Berbasis Smart Money Concepts** ini merangkum seluruh proses pengujian terhadap aplikasi **SmartTrade Zone Signal v2.1.0**, mulai dari penyusunan rencana uji berbasis risiko, perancangan skenario Black-Box dan White-Box, pembuatan skrip unit test dan API otomatis, jalannya CI di GitHub Actions, pencatatan 12 temuan bug, hingga persiapan uji pengguna dan pengujian beban.',
          indent_first=True, after=6)
     body(doc,
-         'Seluruh eksekusi pengujian otomatis, pengukuran cakupan kode, tolok ukur performa, serta pencatatan 12 temuan cacat (*defect*) '
-         'dilakukan secara nyata pada lingkungan staging lokal (`http://127.0.0.1:3100`) untuk menjaga integritas sistem produksi serta etika '
-         'akademik. Instrumen pengujian pengguna akhir (UAT dan kuesioner SUS) disiapkan kosong agar diisi langsung oleh responden manusia asli tanpa rekayasa data.',
+         'Semua eksekusi pengujian kode, pengukuran cakupan (coverage), uji performa, dan perbaikan 12 bug pada laporan ini dijalankan langsung pada server staging lokal (`http://127.0.0.1:3100`) agar tidak mengganggu aplikasi produksi maupun akun broker pengguna. '
+         'Sementara itu, formulir uji penerimaan pengguna (UAT) dan kuesioner SUS sengaja kami biarkan kosong di dokumen ini supaya nantinya diisi murni oleh pengguna dan responden asli di lapangan.',
          indent_first=True, after=6)
     body(doc,
-         'Penulis menyampaikan terima kasih kepada [[Nama Dosen Pengampu PVAL]] selaku dosen pengampu mata kuliah Pengujian dan Validasi '
-         'Perangkat Lunak serta Ibu Desti Fitriati, S.Kom., M.Kom. selaku dosen pengampu mata kuliah *Intelligent System* atas bimbingan terhadap aplikasi SmartTrade Zone.',
+         'Kami mengucapkan terima kasih kepada Ninuk Wiliani, S.Si., M.Kom., Ph.D selaku dosen pengampu mata kuliah Pengujian dan Validasi Perangkat Lunak serta Ibu Desti Fitriati, S.Kom., M.Kom. selaku dosen pengampu mata kuliah *Intelligent System* atas arahan dan bimbingannya selama pengerjaan aplikasi serta pengujiannya.',
          indent_first=True, after=12)
 
     # ================= DAFTAR ISI, DAFTAR TABEL, DAFTAR GAMBAR =================
@@ -117,20 +111,17 @@ def main():
     heading(doc, 'BAB 1\nPENDAHULUAN', level=1, page_break=True)
     heading(doc, '1.1 Latar Belakang', level=2)
     body(doc,
-         '**SmartTrade Zone Signal** merupakan aplikasi *Progressive Web App* (PWA) sistem pendukung keputusan (*Decision Support System*) '
-         'yang dikembangkan untuk membantu trader menganalisis struktur pergerakan harga pasar emas (`XAU/USD`) dan kripto (`BTC/USDT`) secara '
-         '*real-time* menggunakan metodologi *Smart Money Concepts* (SMC), menghitung manajemen risiko posisi lot, mengevaluasi rilis kalender makroekonomi AS '
-         '(*Prelim GDP*, *PPI*, *Retail Sales*, *Core PCE*), serta menjembatani sinyal eksekusi menuju Expert Advisor MetaTrader 5 (`mt5/AutoEntry_SmartTrade.mq5`).',
+         '**SmartTrade Zone Signal** adalah aplikasi web progresif (PWA) yang membantu trader membaca pergerakan harga emas (`XAU/USD`) dan kripto (`BTC/USDT`) secara langsung. '
+         'Aplikasi ini menggabungkan deteksi struktur *Smart Money Concepts* (SMC), penghitung lot dan manajemen risiko, pemantauan rilis berita ekonomi AS (*Prelim GDP*, *PPI*, *Retail Sales*, *Core PCE*), serta koneksi API menuju Expert Advisor MetaTrader 5 (`mt5/AutoEntry_SmartTrade.mq5`).',
          indent_first=True, after=6)
     body(doc,
-         'Karena keputusan transaksi finansial sangat peka terhadap ketepatan algoritma, akurasi kalkulasi lot risiko, konsistensi data kalender berita, '
-         'dan reliabilitas titik akhir API, kesalahan perangkat lunak sekecil apa pun berpotensi menimbulkan kerugian finansial bagi pengguna. '
-         'Oleh sebab itu, diterapkan rangkaian pengujian dan validasi perangkat lunak terintegrasi dari level fungsi internal (White-Box) hingga sistem end-to-end dan usability.',
+         'Karena berurusan langsung dengan kalkulasi posisi trading, bug kecil seperti salah hitung lot minimum, harga patokan yang sudah kedaluwarsa, atau data berita yang tidak sinkron dengan antarmuka dapat langsung merugikan pengguna. '
+         'Atas dasar itu, aplikasi ini diuji bertahap mulai dari fungsi logika terkecil (*White-Box*), skenario input dan alur status (*Black-Box*), kontrak API, hingga kesiapan pakai di sisi pengguna.',
          indent_first=True, after=6)
 
     heading(doc, '1.2 Ruang Lingkup Sistem yang Diuji (3 Modul & 11 Endpoint)', level=2)
     body(doc,
-         'Pengujian mencakup 3 modul fungsional utama dan 11 endpoint backend serverless pada lingkungan staging lokal (`http://127.0.0.1:3100` dengan mode `STAGING_OFFLINE_MOCK=1`), sesuai batasan etis larangan uji destruktif pada domain produksi publik.',
+         'Pengujian difokuskan pada 3 modul utama dan 11 endpoint REST API yang dijalankan di server staging lokal (`http://127.0.0.1:3100` dengan mode `STAGING_OFFLINE_MOCK=1`). Lingkungan lokal ini dipilih agar pengujian berulang maupun uji beban tidak mengganggu layanan publik yang sedang online.',
          indent_first=True, after=4)
     mod_rows = [
         ['Modul 1: Auth, Sesi & Lifecycle PWA', '`index.html` (#login-container, #modal-pengaturan, #modal-bantuan), `src/core/auth.js`',
@@ -166,9 +157,8 @@ def main():
     # ================= BAB 2 =================
     heading(doc, 'BAB 2\nTEST PLAN DAN ANALISIS RISIKO (ISO/IEC/IEEE 29119-3)', level=1, page_break=True)
     body(doc,
-         'Perencanaan pengujian mengacu pada standar **ISO/IEC/IEEE 29119-3** serta konsep *Risk-Based Testing* dan *ROI Otomasi* '
-         'dari materi kuliah (*Pertemuan 1–2*, *Pertemuan 5 — Strategi Testing*, dan *Testing dan Implementasi Sistem — Romeo, S.T.*). '
-         'Dokumen Test Plan berdiri sendiri tersedia terpisah pada `02_Test_Plan_dan_Risk_Analysis.pdf` (5 halaman).',
+         'Penyusunan rencana pengujian mengikuti standar **ISO/IEC/IEEE 29119-3** serta materi kuliah (*Pertemuan 1–2*, *Strategi Testing Pertemuan 5*, dan modul *Testing dan Implementasi Sistem* dari Romeo, S.T.). '
+         'Versi ringkas Test Plan yang berdiri sendiri juga sudah disediakan terpisah pada berkas `02_Test_Plan_dan_Risk_Analysis.pdf` (5 halaman).',
          indent_first=True, after=6)
 
     heading(doc, '2.1 Matriks Analisis Risiko per Fitur', level=2)
@@ -188,10 +178,10 @@ def main():
 
     heading(doc, '2.2 Strategi Pengujian, Entry/Exit Criteria & Analisis ROI Otomasi', level=2)
     body(doc,
-         'Eksekusi mengikuti **Piramida Pengujian** (*Unit/White-Box* di dasar \u2192 *API Integrasi* di tengah \u2192 *System/UAT* di puncak). '
-         'Berdasarkan model *ROI Otomasi Testing* (Pertemuan 5), regresi manual terhadap 50 skenario dan 8 baris data CSV memerlukan estimasi 4,5 jam-orang per siklus, '
-         'sedangkan penyusunan suite Vitest + Newman membutuhkan investasi awal 16 jam dengan biaya ulang 0,25 jam per *push* CI. Titik impas (*break-even*) tercapai pada '
-         'siklus ke `16 / (4,5 - 0,25) = 3,76` (sebelum rilis ke-4), menghemat > 35 jam kerja sepanjang 12 siklus rilis.',
+         'Urutan pengujian kami susun mengikuti konsep **Piramida Pengujian**, dimulai dari unit test yang paling cepat dijalankan (`src/core/*.js`), berlanjut ke integrasi API Newman, lalu ke pengujian sistem dan penerimaan pengguna. '
+         'Jika 50 skenario Black-Box dan 8 skenario data CSV dicek manual setiap ada perubahan kode, tim butuh waktu sekitar 4,5 jam setiap siklus. '
+         'Sebaliknya, penyiapan skrip Vitest dan Newman membutuhkan waktu awal sekitar 16 jam, lalu setiap kali dijalankan ulang hanya memakan waktu ~0,25 jam. '
+         'Dari hitungan `16 / (4,5 - 0,25) = 3,76`, biaya waktu sudah balik modal sebelum rilis ke-4 dan bisa menghemat lebih dari 35 jam kerja jika proyek berjalan sampai 12 kali rilis.',
          indent_first=True, after=4)
     figure(doc, CHARTS / 'chart_roi_otomasi.png', 13.5, 'Kurva Break-Even dan ROI Otomasi Testing (Konsep Pertemuan 5 — Strategi Testing).')
 
@@ -207,10 +197,8 @@ def main():
     # ================= BAB 3 =================
     heading(doc, 'BAB 3\nPENGUJIAN BLACK-BOX DAN REQUIREMENT TRACEABILITY MATRIX', level=1, page_break=True)
     body(doc,
-         'Sebanyak **50 kasus uji Black-Box (`BB-01` s.d. `BB-50`)** dirancang mencakup seluruh kebutuhan menggunakan kombinasi *Equivalence Partitioning* (EP), '
-         '*Boundary Value Analysis* (BVA), *Decision Table* (DT), dan *State Transition Testing* (ST). Untuk menjaga kejujuran pelaporan, status Run 1 dan Run 2 '
-         'diturunkan langsung secara terprogram (`scripts/blackbox_evidence.py`) dari empat sumber bukti: eksekusi otomatis Vitest/Newman (`1638ec1` vs `fa7e01c`), '
-         'eksekusi langsung handler API/fungsi pada checkout commit baseline vs `HEAD`, inspeksi statis DOM/kode otomatis, dan hasil benchmark beban/keamanan.',
+         'Untuk menguji perilaku aplikasi dari sudut pandang pengguna, kami merancang **50 kasus uji Black-Box (`BB-01` s.d. `BB-50`)** memakai teknik *Equivalence Partitioning* (EP), *Boundary Value Analysis* (BVA), *Decision Table* (DT), dan *State Transition* (ST). '
+         'Status PASS dan FAIL pada kolom Run 1 serta Run 2 di bawah tidak kami isi asal tebak, melainkan ditarik langsung oleh skrip `scripts/blackbox_evidence.py` dari hasil eksekusi Vitest/Newman (`1638ec1` vs `fa7e01c`), pemanggilan langsung handler API, pemeriksaan elemen HTML/DOM, dan hasil uji beban.',
          indent_first=True, after=6)
 
     heading(doc, '3.1 Rancangan Equivalence Partitioning, BVA, Decision Table & State Transition', level=2)
@@ -279,7 +267,7 @@ def main():
           sum_bb, [4.2, 1.3, 1.5, 4.7, 2.3], font=8.5, center_cols=(1, 2), status_cols=(4,))
 
     body(doc,
-         'Tabel berikut merinci seluruh 50 kasus uji beserta sumber bukti penentu status Run 1 dan Run 2 (`Otomatis Vitest/Newman`, `Eksekusi langsung handler`, `Inspeksi statis otomatis`, atau `Load/Security`).',
+         'Rincian ke-50 kasus uji beserta sumber bukti pencatatannya pada Run 1 dan Run 2 dirangkum dalam tabel berikut.',
          indent_first=True, after=4)
     bb_full = []
     for r in bb_rows_xl:
@@ -293,8 +281,8 @@ def main():
     heading(doc, 'BAB 4\nPENGUJIAN WHITE-BOX, CFG DAN UNIT TESTING', level=1, page_break=True)
     heading(doc, '4.1 Control Flow Graph (CFG) dan Cyclomatic Complexity V(G)', level=2)
     body(doc,
-         'Analisis White-Box dilakukan menggunakan *Control Flow Graph* (CFG) dan *Cyclomatic Complexity* V(G) (dengan rumus ekuivalen `V(G) = E - N + 2 = P + 1`) pada **5 fungsi kritis** modul `src/core/*.js`. Seluruh 5 fungsi telah digambarkan diagram CFG-nya beserta basis path uji yang dipetakan langsung ke 29 unit test otomatis pada Vitest + V8 Code Coverage. '
-         'Mengacu pada ambang rekomendasi kompleksitas unit oleh Romeo, S.T. (`V(G) <= 10`), empat dari lima fungsi sudah berada di bawah batas (`V(G) = 4..7`), sedangkan `analyzeSMC()` memiliki `V(G) = 15` karena percabangan multi-pola SMC sehingga menjadi kandidat prioritas *refactoring* modular pada iterasi selanjutnya meskipun seluruh cabangnya (`100%`) telah teruji.',
+         'Pada tahap White-Box, kami memetakan **Control Flow Graph (CFG)** dan menghitung *Cyclomatic Complexity* `V(G) = E - N + 2 = P + 1` untuk **5 fungsi inti** di dalam `src/core/*.js`. Setiap jalur keputusan dari CFG tersebut langsung dibuatkan pengujiannya ke dalam 29 unit test di Vitest dengan pengukuran V8 Code Coverage. '
+         'Jika dibandingkan dengan batas ideal kompleksitas fungsi pada materi kuliah (`V(G) <= 10`), empat fungsi sudah tergolong aman (`V(G)` antara 4 sampai 7), sedangkan fungsi `analyzeSMC()` mencapai `V(G) = 15` karena menangani banyak pola SMC sekaligus. Meskipun seluruh cabangnya (`100%`) sudah tertutup oleh unit test, fungsi ini ke depan perlu dipecah menjadi beberapa fungsi lebih kecil agar lebih mudah dirawat.',
          indent_first=True, after=4)
 
     cfg_rows = [
@@ -331,8 +319,8 @@ def main():
           ['File Modul Core', '% Statements', '% Branches', '% Functions', '% Lines', 'Ambang', 'Status'],
           cov_rows, [3.6, 2.0, 1.9, 1.9, 1.8, 1.4, 1.4], font=8.5, center_cols=(1, 2, 3, 4, 5), status_cols=(6,))
     body(doc,
-         'Catatan cakupan cabang `news.js` (56,66% Branches): baris cabang yang belum terpukul adalah `branch` parameter default dan variasi `buildLiveSignalPayload("BTCUSD")` di luar XAUUSD, '
-         'sementara seluruh cabang inti pada `risk.js` (100%), `smc.js` (100%), dan `auth.js` (95,45%) sudah teruji penuh sehingga total keseluruhan mencapai **99,19% Statements** dan **90,19% Branches**.',
+         'Khusus pada berkas `news.js`, angka *Branches* tercatat 56,66% karena ada beberapa percabangan tampilan dan pilihan pasangan aset lain (`BTCUSD`) yang memang dirancang berjalan saat terpasang di browser. '
+         'Adapun untuk modul logika utama seperti `risk.js` (100%), `smc.js` (100%), dan `auth.js` (95,45%), hampir seluruh jalurnya sudah tersentuh pengujian sehingga total cakupan proyek mencapai **99,19% Statements** dan **90,19% Branches**.',
          indent_first=True, after=4)
 
     r1_fail_ut = {'UT-NEWS-05', 'UT-RISK-03', 'UT-RISK-04', 'UT-SMC-10', 'UT-SMC-11'}
@@ -352,9 +340,8 @@ def main():
     # ================= BAB 5 =================
     heading(doc, 'BAB 5\nOTOMATISASI PENGUJIAN API REST (NEWMAN)', level=1, page_break=True)
     body(doc,
-         'Suite API pada `postman/SmartTradeZoneSignal.postman_collection.json` menguji 11 endpoint dalam 4 folder: (1) Auth & Health, (2) Signal, SMC & Risk, '
-         '(3) Calendar, Proxy & AssetLinks, serta (4) Data-Driven Testing 8 skenario dari `postman/data/ep_bva_dataset.csv`. Pengujian menerapkan skenario positif/negatif, '
-         'validasi status HTTP, ambang response time `< 500 ms`, validasi JSON Schema (Ajv), dan **request chaining Bearer token** dari `POST /api/auth/login` ke `GET /api/auth/profile`.',
+         'Pengujian API otomatis kami susun di Postman melalui file `postman/SmartTradeZoneSignal.postman_collection.json` yang mencakup 11 endpoint dalam 4 folder: Auth & Health, Signal/SMC/Risk, Calendar/Proxy/AssetLinks, serta uji *Data-Driven* menggunakan 8 baris data dari `postman/data/ep_bva_dataset.csv`. '
+         'Setiap request mengecek skenario valid maupun error, status kode HTTP, batas waktu respons di bawah 500 ms, kecocokan format JSON memakai Ajv Schema, serta *request chaining* yang meneruskan token JWT hasil `POST /api/auth/login` secara otomatis ke `GET /api/auth/profile`.',
          indent_first=True, after=4)
 
     n1_s, n2_s = newman_r1['run']['stats'], newman_r2['run']['stats']
@@ -414,15 +401,14 @@ def main():
     # ================= BAB 6 =================
     heading(doc, 'BAB 6\nCONTINUOUS INTEGRATION (GITHUB ACTIONS)', level=1, page_break=True)
     body(doc,
-         'Berkas `.github/workflows/ci.yml` mengotomasi dua job berurutan pada setiap `push` maupun `pull_request`: '
-         'job pertama (`unit-and-coverage`) menjalankan `npm run test:unit` serta `npm run test:coverage` dan mengunggah artefak coverage; '
-         'job kedua (`api-newman-integration`) menjalankan server staging offline-safe beserta `npm run test:api` dan `npm run test:perf`.',
+         'Alur CI otomatis ditulis pada berkas `.github/workflows/ci.yml` yang berjalan setiap ada *push* atau *pull request* ke GitHub. Ada dua job yang berjalan berurutan: job pertama (`unit-and-coverage`) menjalankan `npm run test:unit` dan `npm run test:coverage` lalu menyimpan laporan coverage, sedangkan job kedua (`api-newman-integration`) menyalakan server staging lokal dan menjalankan `npm run test:api` serta `npm run test:perf`.',
          indent_first=True, after=4)
     body(doc,
-         'Transparansi pembuktian: workflow telah tersedia aktif di repositori lokal, dan siklus Run 1 Failed (`1638ec1`) \u2192 perbaikan bug \u2192 Run 2 Passed (`fa7e01c`) '
-         'dieksekusi serta direkam lengkap di lingkungan lokal. Setelah repositori di-push ke akun GitHub mahasiswa, eksekusi cloud GitHub Actions akan muncul langsung pada tab Actions.',
+         'Kami merekam prosesnya dalam dua tahap: kondisi awal pada commit `1638ec1` ketika bug belum diperbaiki (Run 1 gagal) hingga seluruh pengujian lulus setelah diperbaiki di commit `fa7e01c` (Run 2 berhasil). '
+         'Repositori ini juga sudah kami *push* ke GitHub publik **`https://github.com/Fikriadam38/smarttrade-zone-signal-qa`** (branch `main`) dengan status eksekusi **GitHub Actions `Success`** (total 46 detik: `18s` Vitest + `17s` Newman, menghasilkan 2 berkas *Artifacts*).',
          indent_first=True, after=4)
-    figure(doc, CHARTS / 'chart_ci_comparison.png', 13.6, 'Perbandingan Eksekusi Suite CI: Run 1 Failed (1638ec1) vs Run 2 Passed (fa7e01c).')
+    figure(doc, CHARTS / 'chart_ci_comparison.png', 13.4, 'Perbandingan Eksekusi Suite CI: Run 1 Failed (1638ec1) vs Run 2 Passed (fa7e01c).')
+    figure(doc, SHOTS / '08_github_actions_ci_passed.png', 13.4, 'Bukti Eksekusi Cloud GitHub Actions CI Run #1 (Success 46s — Vitest 18s & Newman 17s) pada Fikriadam38/smarttrade-zone-signal-qa.')
 
     ci_excerpt = [ln.strip() for ln in r1_log_txt.splitlines() if ('×' in ln or 'expected' in ln or 'Test Files' in ln or 'Tests ' in ln)][:9]
     table(doc, 'Kutipan Log Asli Kegagalan Vitest pada Commit Baseline 1638ec1',
@@ -432,8 +418,7 @@ def main():
     # ================= BAB 7 =================
     heading(doc, 'BAB 7\nSYSTEM TEST, UAT DAN PENGUKURAN USABILITY (SUS)', level=1, page_break=True)
     body(doc,
-         'Sesuai ketentuan integritas akademik halaman 5 PDF tugas (*"Data asli. Hasil uji, bug, dan respons SUS harus berasal dari pengujian sungguhan. Data rekayasa = nilai UAS 0"*), '
-         'bab ini menetapkan instrumen lengkap yang **sengaja dikosongkan** dari responden atau skor buatan agar diisi langsung oleh pengguna nyata pada sesi pengujian lapangan.',
+         'Mengacu pada ketentuan proyek bahwa hasil UAT dan kuesioner SUS tidak boleh diisi data buatan, tabel-tabel pada bab ini masih kami biarkan kosong dan siap diisi saat aplikasi diuji langsung oleh pengguna nyata di lapangan.',
          indent_first=True, after=4)
 
     uat_rows = []
@@ -444,7 +429,7 @@ def main():
           uat_rows, [1.8, 8.8, 3.4], font=8.3)
 
     body(doc,
-         'Evaluasi penerimaan usability mengacu pada kriteria usability (*Testing dan Implementasi Sistem — Romeo, S.T.*: efektivitas interaksi, efisiensi alur tugas, daya ingat, kemudahan dipelajari, pencegahan error, dan kepuasan pengguna) serta 10 pernyataan resmi **System Usability Scale (SUS)** oleh John Brooke (1996) dengan perhitungan skor `((Skor_Ganjil - 1) + (5 - Skor_Genap)) * 2,5`.',
+         'Penilaian usability mengacu pada aspek kemudahan belajar, efisiensi penggunaan, daya ingat, toleransi kesalahan, serta kepuasan pengguna dari materi kuliah, lalu diukur memakai 10 pertanyaan resmi **System Usability Scale (SUS)** dari John Brooke (1996) dengan rumus `((Skor_Ganjil - 1) + (5 - Skor_Genap)) * 2,5`.',
          indent_first=True, after=4)
     sus_rows = []
     for row in openpyxl.load_workbook(PKG / '07_Data_UAT_dan_SUS' / 'Rekap_UAT_dan_SUS_Asli.xlsx')['SUS_10_Responden'].iter_rows(min_row=19, max_row=28, values_only=True):
@@ -454,14 +439,14 @@ def main():
           sus_rows, [1.6, 9.0, 3.4], font=8.3)
 
     body(doc,
-         'Cara pengumpulan lapangan: gunakan `tools/uat-sus-collector.html` saat demonstrasi kepada minimal 5 penguji UAT dan 10 responden SUS, ekspor ke CSV, salin ke `Rekap_UAT_dan_SUS_Asli.xlsx` (rumus SUS dan interpretasi Grade otomatis terhitung), serta mintakan tanda tangan penguji pada `Berita_Acara_UAT_Siap_Tanda_Tangan.pdf`.',
+         'Untuk pengambilan data di lapangan, kami menyiapkan form `tools/uat-sus-collector.html` yang bisa langsung dipakai saat demo kepada minimal 5 penguji UAT dan 10 responden SUS. Hasilnya tinggal diekspor ke CSV, disalin ke `Rekap_UAT_dan_SUS_Asli.xlsx` agar nilai rata-rata dan *Grade* otomatis terhitung, lalu disahkan dengan tanda tangan penguji pada `Berita_Acara_UAT_Siap_Tanda_Tangan.pdf`.',
          indent_first=True, after=4)
 
     # ================= BAB 8 =================
     heading(doc, 'BAB 8\nMANAJEMEN DEFECT (BUG-01 s.d. BUG-12) DAN METRIK KUALITAS', level=1, page_break=True)
     body(doc,
-         'Seluruh temuan cacat dikelola mengikuti *Defect Life Cycle* (`New -> Assigned -> Open -> Fixed -> Retest -> Verified -> Closed`) di workbook `Defect_Tracker_SmartTrade.xlsx`. '
-         'Audit kode dan eksekusi baseline `1638ec1` mengungkap **12 bug nyata** (tanpa ada bug rekayasa), dan seluruhnya berstatus *Closed (Verified)* pada commit `fa7e01c`.',
+         'Setiap bug yang ditemukan selama pemeriksaan kode dan pengujian Run 1 dicatat lengkap pada berkas `Defect_Tracker_SmartTrade.xlsx` mengikuti alur *Defect Life Cycle* (`New -> Assigned -> Open -> Fixed -> Retest -> Verified -> Closed`). '
+         'Total ada **12 bug asli** yang berhasil ditemukan pada commit `1638ec1`, tanpa ada bug buatan, dan semuanya sudah diperbaiki serta lulus uji ulang (*Closed*) pada commit `fa7e01c`.',
          indent_first=True, after=4)
 
     bug_tbl = []
@@ -495,10 +480,9 @@ def main():
     # ================= BAB 9 (BONUS) =================
     heading(doc, 'BAB 9\nBONUS (+5 POIN): PENGUJIAN PERFORMA DAN KEAMANAN DASAR', level=1, page_break=True)
     body(doc,
-         'Pengujian beban dilakukan khusus terhadap server staging lokal `http://127.0.0.1:3100` (bukan server produksi) menggunakan skenario `tests/perf/k6-load-test.js` '
-         'dan runner konkuren `scripts/run-perf-security-ci.js`. Hasil eksekusi sebanyak **1.500 HTTP request paralel** (20 *Virtual Users* × 15 iterasi × 5 endpoint) '
-         f'mencapai throughput **{perf_json["performance"]["throughputRps"]} req/s** dengan **{perf_json["performance"]["errorRatePct"]}% error**, '
-         f'rata-rata latensi **{perf_json["performance"]["overall"]["avgMs"]} ms**, dan **P95 = {perf_json["performance"]["overall"]["p95Ms"]} ms** (di bawah ambang SLA 200 ms).',
+         'Uji beban dijalankan khusus di server staging lokal (`http://127.0.0.1:3100`) agar tidak membebani layanan produksi, menggunakan skrip `tests/perf/k6-load-test.js` dan runner konkuren `scripts/run-perf-security-ci.js`. '
+         f'Dari total **1.500 HTTP request paralel** (20 *Virtual Users* × 15 iterasi × 5 endpoint), server mencatat kecepatan **{perf_json["performance"]["throughputRps"]} req/s** dengan **{perf_json["performance"]["errorRatePct"]}% error**, '
+         f'rata-rata latensi **{perf_json["performance"]["overall"]["avgMs"]} ms**, dan **P95 = {perf_json["performance"]["overall"]["p95Ms"]} ms** (masih jauh di bawah batas toleransi SLA 200 ms).',
          indent_first=True, after=4)
     figure(doc, CHARTS / 'chart_coverage_and_perf.png', 12.6, 'Ringkasan Cakupan Kode Vitest V8 dan Latensi Load Benchmark per Endpoint (1.500 Request).')
 
@@ -516,29 +500,29 @@ def main():
                 for c in perf_json['securityBaseline']['checks']]
     table(doc, 'Hasil Uji Baseline Keamanan pada Server Staging Lokal',
           ['ID', 'Aspek Pengujian Keamanan', 'Expected', 'Hasil Terukur', 'Status'],
-          sec_rows, [1.5, 4.5, 2.8, 3.8, 1.4], font=8.3, status_cols=(4,))
+          sec_rows, [1.5, 4.5, 2.8, 3.8, 1.4], font=8.3, status_cols=(4,), trailing_space=False)
 
     # ================= BAB 10 =================
     heading(doc, 'BAB 10\nKESIMPULAN DAN REKOMENDASI RILIS', level=1, page_break=True)
     body(doc,
-         'Berdasarkan keseluruhan tahapan pengujian pada lingkungan staging lokal, aplikasi **SmartTrade Zone Signal v2.1.0** telah melewati seluruh pengujian struktural dan fungsional '
-         f'dengan tingkat kelulusan 100% pasca-perbaikan (`29/29` unit test, `99,19%` Statement Coverage, `75/75` Newman API assertions, seluruh 12 bug riil ditutup, serta performa P95 = {perf_json["performance"]["overall"]["p95Ms"]} ms pada {perf_json["performance"]["throughputRps"]} req/s).',
+         'Dari rangkaian pengujian di lingkungan staging lokal, aplikasi **SmartTrade Zone Signal v2.1.0** sudah melewati tahap verifikasi teknis dengan hasil `29/29` unit test lulus, `99,19%` Statement Coverage, `75/75` assertions Newman lulus, 12 bug ditutup, dan performa `P95 = ' + str(perf_json["performance"]["overall"]["p95Ms"]) + ' ms` pada `' + str(perf_json["performance"]["throughputRps"]) + ' req/s`. '
+         'Beberapa langkah lanjutan yang masih perlu diselesaikan oleh tim sebelum pengumpulan akhir dan rilis produksi meliputi:',
          indent_first=True, after=6)
     numbered(doc, [
-        '**Sebelum Demo UAS:** Laksanakan sesi pengujian UAT bersama 5 penguji manusia dan pengumpulan minimal 10 kuesioner SUS asli menggunakan `tools/uat-sus-collector.html`, lalu tanda tangani `Berita_Acara_UAT_Siap_Tanda_Tangan.pdf`.',
-        '**Integrasi GitHub Cloud:** Lakukan *push* repositori beserta `.github/workflows/ci.yml` ke akun GitHub kelompok untuk memperoleh tautan publik serta log eksekusi cloud GitHub Actions.',
-        '**Pengujian Produksi Pasca-Deployment:** Setelah berkas `api/*.js` terbaru di-deploy ke Vercel, lakukan *smoke test* read-only ringan pada endpoint `/api/health` dan `/api/signal` tanpa menjalankan beban berat di lingkungan produksi.',
+        'Melakukan pengambilan data UAT langsung bersama 5 pengguna dan menyebar kuesioner SUS ke minimal 10 responden lewat `tools/uat-sus-collector.html`, lalu menandatangani `Berita_Acara_UAT_Siap_Tanda_Tangan.pdf`.',
+        'Memperbarui repo GitHub publik (`https://github.com/Fikriadam38/smarttrade-zone-signal-qa`, yang status GitHub Actions CI-nya sudah tercatat **Success** dalam `46s` dengan `2 Artifacts`) setiap kali ada pembaruan skor UAT/SUS dan identitas kelompok.',
+        'Memecah fungsi `analyzeSMC()` pada iterasi kode berikutnya agar nilai kompleksitas siklomatik `V(G) = 15` turun memenuhi batas `<= 10`, serta melakukan *smoke test* ringan (`/api/health` dan `/api/signal`) setelah update kode terbaru di-deploy ke Vercel.',
     ])
 
     # ================= LAMPIRAN AI & DAFTAR PUSTAKA =================
     heading(doc, 'LAMPIRAN\nTRANSPARANSI PENGGUNAAN ALAT BANTU AI', level=1, page_break=True)
     body(doc,
-         'Mengacu pada ketentuan Etika Akademik Proyek Besar halaman 5 PDF tugas, tabel berikut menjelaskan secara terbuka alat bantu kecerdasan buatan yang digunakan, cakupan bagian yang dibantu, serta verifikasi manusia.',
+         'Sebagai bentuk keterbukaan akademik sesuai aturan proyek besar, tabel berikut mencatat alat bantu AI yang kami pakai beserta bagian dokumen dan cara kami memeriksa kebenarannya.',
          indent_first=True, after=4)
     ai_rows = [
-        ['Asisten Koding AI (Antigravity / model LLM)',
-         'Ekstraksi modul `src/core/*.js`, penyusunan skrip uji `tests/unit/*.test.js`, Postman/Newman suite, skrip pembangkit grafik/CFG, laporan Word/PDF/Excel, serta halaman kolektor UAT/SUS.',
-         'Mempercepat penulisan boilerplate uji dan penyusunan dokumentasi. Seluruh eksekusi test, coverage, log Run 1 vs Run 2, latensi, dan 12 temuan bug berasal murni dari eksekusi nyata di mesin lokal serta diperiksa langsung dari source code; seluruh data responden manusia UAT/SUS dibiarkan kosong untuk pengisian asli.'],
+        ['Asisten Koding AI (Antigravity / LLM)',
+         'Membantu pemisahan modul `src/core/*.js`, penyusunan boilerplate `tests/unit/*.test.js`, skrip grafik/CFG, halaman form `uat-sus-collector.html`, serta pemformatan dokumen Word/Excel/Slide.',
+         'Digunakan sebatas mempercepat penulisan kerangka kode dan dokumen. Semua eksekusi unit test, Newman, log gagal/lulus Git, angka performa, dan 12 temuan bug berasal langsung dari program lokal serta kami periksa ulang; data UAT/SUS tetap kosong menunggu penguji asli.'],
     ]
     table(doc, 'Deklarasi Transparansi Penggunaan Alat Bantu Kecerdasan Buatan',
           ['Alat Bantu AI', 'Bagian yang Dibantu', 'Tujuan & Mekanisme Verifikasi Keaslian Data'],

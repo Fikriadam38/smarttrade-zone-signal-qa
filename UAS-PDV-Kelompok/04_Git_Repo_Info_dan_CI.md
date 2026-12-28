@@ -10,15 +10,16 @@ Seluruh source code aplikasi dan otomasi pengujian tersimpan lengkap di direktor
   - **Run 2 Newman**: **47/47 Passed** (Modul 01-03, avg 3ms) + **28/28 Passed** (CSV DDT 8 rows, avg 1ms) = **75/75 Assertions Lulus**
   - **Bonus Performance & Security (`scripts/run-perf-security-ci.js`)**: **1,500 reqs**, **3446.43 req/s**, **0% Error**, **p95 = 9.33 ms**, Security **5/5 PASS**.
 
-## Cara Push ke GitHub agar Workflow GitHub Actions Aktif Online
-1. Buat repositori baru kosong di GitHub (contoh: `smarttrade-zone-signal-qa`).
-2. Jalankan perintah berikut di terminal folder proyek:
-   ```bash
-   git remote add origin https://github.com/<username>/smarttrade-zone-signal-qa.git
-   git push -u origin main
-   ```
-3. Buka tab **Actions** pada GitHub untuk melihat pipeline `.github/workflows/ci.yml` berjalan otomatis (`unit-and-coverage` -> `api-newman-integration`).
-   *Catatan Keamanan:* `postman/staging.postman_environment.json` dan `src/core/auth.js` hanya memuat kredensial dummy staging (`*.local`), tanpa password maupun API key asli.
+## Status GitHub Repository & GitHub Actions Cloud (Terverifikasi Online)
+- **Tautan Repositori Publik:** `https://github.com/Fikriadam38/smarttrade-zone-signal-qa` (Branch `main`)
+- **Status Workflow CI Cloud:** **Success** (`SmartTrade Zone Signal CI #1` — `18s` job Vitest & V8 Coverage + `17s` job Newman API, total `46s`, `2 Artifacts`)
+- **Perintah Pembaruan (bila ada update data UAT/SUS):**
+  ```bash
+  git add .
+  git commit -m "docs: update hasil UAT dan SUS lapangan"
+  git push
+  ```
+- *Catatan Keamanan:* `postman/staging.postman_environment.json` dan `src/core/auth.js` hanya memuat kredensial dummy staging (`*.local`), tanpa password maupun API key asli.
 
 ## Daftar Berkas Kunci Pengujian di Repositori
 - Unit Tests: `tests/unit/*.test.js`

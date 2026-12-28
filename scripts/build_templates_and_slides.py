@@ -99,7 +99,7 @@ def build_test_plan_pdf():
     meta = [
         ['Atribut Dokumen', 'Detail Resmi'],
         ['Identitas Sistem Uji', 'SmartTrade Zone Signal v2.1.0 (PWA Trading Decision Support & MetaTrader 5 EA Bridge)'],
-        ['Mata Kuliah & Proyek', 'Proyek Besar UAS — Pengujian dan Validasi Perangkat Lunak Terintegrasi (Kelompok [No — Diisi Tim])'],
+        ['Mata Kuliah & Proyek', 'Proyek Besar UAS — Pengujian dan Validasi Perangkat Lunak Terintegrasi (Kelompok 3)'],
         ['Tim Penyusun Kelompok', 'Fikri Adam (4523215001), Havyzulhaq Aulia (4523215002), Audrey Rizki Khafila Wijaksono (4523210025), Aldi Deriansyah (4523215005), Arjuna Satria (4523210021) — Teknik Informatika, Universitas Pancasila (2026)'],
         ['Lingkungan Pengujian', 'Local Staging Server (http://127.0.0.1:3100, STAGING_OFFLINE_MOCK=1) — Tanpa Menyentuh Produksi'],
         ['Baseline & Verifikasi CI', 'Commit Pre-Fix 1638ec1 (Run 1 Failed) -> Commit Post-Fix fa7e01c (Run 2 Passed 100%)'],
@@ -226,7 +226,7 @@ def build_uat_and_member_templates():
         st['body']
     ))
     ident = [
-        ['Kelompok / Kelas', ': Kelompok [____] / Kelas [____]', 'Tanggal Pelaksanaan UAT', ': ____ / ____ / 2026'],
+        ['Kelompok / Kelas', ': Kelompok 3 / Kelas [____]', 'Tanggal Pelaksanaan UAT', ': ____ / ____ / 2026'],
         ['Aplikasi & Versi', ': SmartTrade Zone Signal v2.1.0 (fa7e01c)', 'Lingkungan Pengujian', ': Staging Local / Browser'],
     ]
     s1.append(styled_table(ident, [3.4*cm, 5.6*cm, 4.0*cm, 4.4*cm], st, zebra=False))
@@ -306,7 +306,7 @@ def build_uat_and_member_templates():
     ))
     s3.append(Spacer(1, 0.2*cm))
     s3.append(styled_table([
-        ['Nomor Kelompok', ': Kelompok [____]', 'Judul Aplikasi Diuji', ': SmartTrade Zone Signal v2.1.0'],
+        ['Nomor Kelompok', ': Kelompok 3', 'Judul Aplikasi Diuji', ': SmartTrade Zone Signal v2.1.0'],
         ['Mata Kuliah', ': Pengujian & Validasi Perangkat Lunak', 'Universitas / Tahun', ': Universitas Pancasila — 2026']
     ], [3.5*cm, 5.2*cm, 3.8*cm, 4.9*cm], st, zebra=False))
     s3.append(Spacer(1, 0.3*cm))
@@ -386,15 +386,16 @@ Seluruh source code aplikasi dan otomasi pengujian tersimpan lengkap di direktor
   - **Run 2 Newman**: **47/47 Passed** (Modul 01-03, avg 3ms) + **28/28 Passed** (CSV DDT 8 rows, avg 1ms) = **75/75 Assertions Lulus**
   - **Bonus Performance & Security (`scripts/run-perf-security-ci.js`)**: **1,500 reqs**, **__PERF_RPS__ req/s**, **__PERF_ERR__% Error**, **p95 = __PERF_P95__ ms**, Security **__SEC_PASS__/__SEC_TOTAL__ PASS**.
 
-## Cara Push ke GitHub agar Workflow GitHub Actions Aktif Online
-1. Buat repositori baru kosong di GitHub (contoh: `smarttrade-zone-signal-qa`).
-2. Jalankan perintah berikut di terminal folder proyek:
-   ```bash
-   git remote add origin https://github.com/<username>/smarttrade-zone-signal-qa.git
-   git push -u origin main
-   ```
-3. Buka tab **Actions** pada GitHub untuk melihat pipeline `.github/workflows/ci.yml` berjalan otomatis (`unit-and-coverage` -> `api-newman-integration`).
-   *Catatan Keamanan:* `postman/staging.postman_environment.json` dan `src/core/auth.js` hanya memuat kredensial dummy staging (`*.local`), tanpa password maupun API key asli.
+## Status GitHub Repository & GitHub Actions Cloud (Terverifikasi Online)
+- **Tautan Repositori Publik:** `https://github.com/Fikriadam38/smarttrade-zone-signal-qa` (Branch `main`)
+- **Status Workflow CI Cloud:** **Success** (`SmartTrade Zone Signal CI #1` — `18s` job Vitest & V8 Coverage + `17s` job Newman API, total `46s`, `2 Artifacts`)
+- **Perintah Pembaruan (bila ada update data UAT/SUS):**
+  ```bash
+  git add .
+  git commit -m "docs: update hasil UAT dan SUS lapangan"
+  git push
+  ```
+- *Catatan Keamanan:* `postman/staging.postman_environment.json` dan `src/core/auth.js` hanya memuat kredensial dummy staging (`*.local`), tanpa password maupun API key asli.
 
 ## Daftar Berkas Kunci Pengujian di Repositori
 - Unit Tests: `tests/unit/*.test.js`
