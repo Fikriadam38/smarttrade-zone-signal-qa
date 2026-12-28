@@ -69,22 +69,24 @@ def add_p_border(paragraph, side, color_hex=BORDER_HEX, sz='6'):
     ppr.append(pbdr)
 
 
-def setup_header_footer(section):
+def setup_header_footer(section, doc_label='Deliverable 2: Test Plan (ISO 29119-3)'):
     usable_w = Cm(21.0 - 1.6 - 1.6)
     section.header_distance = Cm(0.8)
     section.footer_distance = Cm(0.8)
 
     hp = section.header.paragraphs[0]
+    hp.style.paragraph_format.tab_stops.clear_all()
     hp.paragraph_format.tab_stops.clear_all()
     hp.paragraph_format.tab_stops.add_tab_stop(usable_w, WD_ALIGN_PARAGRAPH.RIGHT)
     hp.paragraph_format.space_after = Pt(2)
     add_p_border(hp, 'bottom')
-    r1 = hp.add_run('Deliverable 2: Test Plan (ISO 29119-3)\tSmartTrade Zone Signal — UAS PDV')
+    r1 = hp.add_run(f'{doc_label}\tSmartTrade Zone Signal — UAS PDV')
     r1.font.size = Pt(8)
     r1.font.color.rgb = SLATE_RGB
     set_font(r1)
 
     fp = section.footer.paragraphs[0]
+    fp.style.paragraph_format.tab_stops.clear_all()
     fp.paragraph_format.tab_stops.clear_all()
     fp.paragraph_format.tab_stops.add_tab_stop(usable_w, WD_ALIGN_PARAGRAPH.RIGHT)
     fp.paragraph_format.space_before = Pt(2)
